@@ -1,9 +1,9 @@
-"""Готовит логотип 5.png (из Логотипы) для сайта: квадрат по эмблеме + PNG 512/256/128 с корректным альфа-краем."""
+"""Готовит логотип 6.png (из Логотипы) для сайта: квадрат по эмблеме + PNG 512/256/128 с корректным альфа-краем."""
 import os
 import numpy as np
 from PIL import Image
 
-SRC = r"D:\Projects\лазертаг\Логотипы\5.png"
+SRC = r"D:\Projects\лазертаг\Логотипы\6.png"
 OUTS = [r"..\draft\assets\brand", r"..\assets\brand"]
 NAME = "logo-emblem"
 
@@ -38,11 +38,3 @@ for size in (512, 256, 128):
     for d in OUTS:
         out.save(f"{d}\\{NAME}-{size}.png", optimize=True)
     print(f"{NAME}-{size}.png saved")
-
-# удалить прежние файлы логотипа из шапки
-for d in OUTS:
-    for old in ("logo-adrenalin-128.png", "logo-adrenalin-256.png", "logo-adrenalin-512.png"):
-        p = os.path.join(d, old)
-        if os.path.exists(p):
-            os.remove(p)
-            print("removed", p)
