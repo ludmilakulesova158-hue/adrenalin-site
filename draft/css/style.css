@@ -301,7 +301,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(251, 245, 232, 0.9);
+  background: rgba(255, 253, 248, 0.94);
   -webkit-backdrop-filter: saturate(1.2) blur(12px);
   backdrop-filter: saturate(1.2) blur(12px);
   border-bottom: 1px solid rgba(0, 49, 83, 0.07);
@@ -317,49 +317,43 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   flex: none;
   text-decoration: none;
   border-radius: 14px;
 }
 
-.brand__icon {
-  width: 48px;
-  height: 48px;
+.brand__logo {
+  display: block;
+  width: 60px;
+  height: 60px;
   flex: none;
 }
 
 .brand__text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-
-.brand__word {
-  display: block;
-  align-self: flex-start;
-  width: auto;
-  height: 27px;
-  margin-left: -2px;
+  gap: 5px;
 }
 
 .brand__top,
 .brand__sub {
-  color: var(--green-600);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   text-transform: uppercase;
 }
 
 .brand__top {
-  font-size: 0.56rem;
-  letter-spacing: 0.18em;
+  color: var(--green-700);
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
 }
 
 .brand__sub {
-  font-size: 0.5rem;
-  letter-spacing: 0.14em;
+  color: var(--green-600);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
 }
 
 .nav {
@@ -456,7 +450,7 @@ button {
   right: 0;
   display: none;
   padding: 8px var(--gutter) 22px;
-  background: var(--sand-50);
+  background: #FFFDF8;
   border-bottom: 1px solid rgba(0, 49, 83, 0.08);
   box-shadow: 0 30px 50px -30px rgba(0, 49, 83, 0.35);
 }
@@ -1349,26 +1343,22 @@ button {
 
 @media (max-width: 479.98px) {
   .brand {
-    gap: 8px;
+    gap: 9px;
   }
 
-  .brand__icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .brand__word {
-    height: 24px;
+  .brand__logo {
+    width: 48px;
+    height: 48px;
   }
 
   .brand__top {
-    font-size: 0.5rem;
-    letter-spacing: 0.15em;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
   }
 
   .brand__sub {
-    font-size: 0.45rem;
-    letter-spacing: 0.11em;
+    font-size: 0.48rem;
+    letter-spacing: 0.15em;
   }
 
   .header-phone {
@@ -1392,26 +1382,22 @@ button {
   }
 
   .brand {
-    gap: 7px;
+    gap: 8px;
   }
 
-  .brand__icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .brand__word {
-    height: 22px;
+  .brand__logo {
+    width: 42px;
+    height: 42px;
   }
 
   .brand__top {
-    font-size: 0.46rem;
-    letter-spacing: 0.13em;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
   }
 
   .brand__sub {
-    font-size: 0.41rem;
-    letter-spacing: 0.09em;
+    font-size: 0.44rem;
+    letter-spacing: 0.12em;
   }
 
   .site-header__actions {
@@ -1429,23 +1415,19 @@ button {
 }
 
 @media (max-width: 340px) {
-  .brand__icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .brand__word {
-    height: 20px;
+  .brand__logo {
+    width: 38px;
+    height: 38px;
   }
 
   .brand__top {
-    font-size: 0.44rem;
-    letter-spacing: 0.11em;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
   }
 
   .brand__sub {
     font-size: 0.4rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
   }
 
   .header-phone__num {
