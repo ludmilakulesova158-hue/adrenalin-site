@@ -193,15 +193,6 @@ button {
   border-color: rgba(63, 122, 70, 0.28);
 }
 
-.eyebrow--plain {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 0.86rem;
-}
-
 .section-title {
   font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.35rem);
   line-height: 1.12;
@@ -568,7 +559,7 @@ button {
 }
 
 .hero__title {
-  margin-top: 20px;
+  margin-top: 0;
   color: var(--navy);
   font-size: clamp(2rem, 0.9rem + 3.5vw, 4.05rem);
   font-weight: 800;
@@ -602,49 +593,55 @@ button {
   margin-top: 20px;
 }
 
-.facts {
+.hero-bullets {
   display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-bullets--row {
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  max-width: 400px;
-  margin-top: 22px;
+  gap: 9px 26px;
+  margin-top: 10px;
 }
 
-.fact {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.hero-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   color: var(--ink);
-  font-size: 0.96rem;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
 }
 
-.fact__ico {
+.hero-bullet__ico {
   display: grid;
   place-items: center;
   flex: none;
-  width: 27px;
-  height: 27px;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
   border-radius: 50%;
   background: var(--green-100);
 }
 
-.fact__ico svg {
-  width: 17px;
-  height: 17px;
+.hero-bullet__ico svg {
+  width: 15px;
+  height: 15px;
 }
 
-.fact__ico--sun {
+.hero-bullet__ico--sun {
   background: var(--sun-100);
 }
 
-.fact__ico--sky {
+.hero-bullet__ico--sky {
   background: var(--sky-100);
 }
 
-.fact__ico--wood {
+.hero-bullet__ico--wood {
   background: var(--wood-100);
 }
 
@@ -1265,31 +1262,18 @@ button {
     padding-top: 20px;
   }
 
-  .hero__title {
-    margin-top: 16px;
-  }
-
   .hero__lead {
     margin-top: 16px;
   }
 
-  .facts {
-    margin-top: 18px;
-    gap: 8px 16px;
+  .hero-bullets {
+    margin-top: 16px;
+    gap: 8px;
   }
 
-  .fact {
-    font-size: 0.9rem;
-  }
-
-  .fact__ico {
-    width: 24px;
-    height: 24px;
-  }
-
-  .fact__ico svg {
-    width: 15px;
-    height: 15px;
+  .hero-bullets--row {
+    gap: 8px 18px;
+    margin-top: 8px;
   }
 
   .hero__actions {
