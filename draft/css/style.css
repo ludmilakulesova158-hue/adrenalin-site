@@ -489,7 +489,7 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(26px, 3.6vw, 54px) 0 clamp(98px, 9vw, 132px);
+  padding: calc(clamp(26px, 3.6vw, 54px) + 20px) 0 clamp(98px, 9vw, 132px);
   background:
     radial-gradient(880px 560px at 94% 2%, rgba(255, 214, 102, 0.52), transparent 64%),
     radial-gradient(760px 520px at -6% 104%, rgba(197, 224, 172, 0.68), transparent 62%),
@@ -1259,7 +1259,7 @@ button {
 
 @media (max-width: 639.98px) {
   .hero {
-    padding-top: 20px;
+    padding-top: 40px;
   }
 
   .hero__lead {
