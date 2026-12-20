@@ -1,9 +1,9 @@
-"""Готовит логотип 6.png (из Логотипы) для сайта: квадрат по эмблеме + PNG 512/256/128 с корректным альфа-краем."""
+"""Готовит логотип 2.png (из Логотипы) для сайта: квадрат по эмблеме + PNG 512/256/128 с корректным альфа-краем."""
 import os
 import numpy as np
 from PIL import Image
 
-SRC = r"D:\Projects\лазертаг\Логотипы\6.png"
+SRC = r"D:\Projects\лазертаг\Логотипы\2.png"
 OUTS = [r"..\draft\assets\brand", r"..\assets\brand"]
 NAME = "logo-emblem"
 
