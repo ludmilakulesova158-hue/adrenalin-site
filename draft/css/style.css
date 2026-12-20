@@ -385,14 +385,6 @@ button {
   line-height: 1;
 }
 
-.header-phone__label {
-  color: var(--green-600);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .header-phone__num {
   color: var(--navy);
   font-family: var(--font-display);
@@ -484,10 +476,6 @@ button {
   align-items: flex-start;
 }
 
-.header-phone--menu .header-phone__label {
-  display: block;
-}
-
 .header-phone--menu .header-phone__num {
   font-size: 1.04rem;
 }
@@ -571,31 +559,11 @@ button {
 .hero__title {
   margin-top: 20px;
   color: var(--navy);
-  font-size: clamp(2.25rem, 0.9rem + 3.5vw, 4.05rem);
+  font-size: clamp(2rem, 0.9rem + 3.5vw, 4.05rem);
   font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.035em;
   text-wrap: balance;
-}
-
-.hero__title-mark {
-  position: relative;
-  z-index: 0;
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.hero__title-mark::after {
-  content: "";
-  position: absolute;
-  right: -0.06em;
-  bottom: 0.035em;
-  left: -0.06em;
-  z-index: -1;
-  height: 0.34em;
-  border-radius: 99px;
-  background: var(--sun-300);
-  transform: rotate(-1.2deg);
 }
 
 .hero__lead {
@@ -665,22 +633,7 @@ button {
   min-height: 54px;
 }
 
-.hero__phone-note {
-  margin-top: 16px;
-  font-size: var(--text-body);
-  font-weight: var(--weight-text);
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.phone-text {
-  color: var(--ink);
-  font-weight: 800;
-  letter-spacing: 0.005em;
-  white-space: nowrap;
-}
-
-/* Медиа-колонка: солнце, слайдер, наклейка */
+/* Медиа-колонка: солнце и слайдер */
 
 .hero__media {
   position: relative;
@@ -755,42 +708,6 @@ button {
   to {
     transform: scale(1);
   }
-}
-
-.hero-slide__cap {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px 8px 11px;
-  border-radius: 999px;
-  background: rgba(253, 250, 243, 0.93);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.35);
-  color: var(--navy);
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.hero-slide__dot {
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--sun-400);
-}
-
-.hero-slide[data-season="winter"] .hero-slide__dot {
-  background: var(--sky-400);
-}
-
-.hero-slide[data-season="wagon"] .hero-slide__dot {
-  background: var(--wood-500);
 }
 
 /* Слоты под будущие фото (только черновик) */
@@ -943,37 +860,6 @@ button {
 }
 
 /* Наклейка на фото */
-.hero__badge {
-  position: absolute;
-  bottom: 68px;
-  left: -24px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 10px 18px 10px 10px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-  transform: rotate(-3deg);
-}
-
-.hero__badge-ico {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--green-600);
-}
 
 /* Холмы-волна внизу героя */
 .hero__hills {
@@ -1250,26 +1136,6 @@ button {
     width: 190px;
   }
 
-  .hero__badge {
-    bottom: 62px;
-    left: 10px;
-    gap: 8px;
-    padding: 8px 14px 8px 8px;
-    border-radius: 15px;
-    font-size: 0.86rem;
-    transform: rotate(-2deg);
-  }
-
-  .hero__badge-ico {
-    width: 24px;
-    height: 24px;
-  }
-
-  .hero__badge-ico svg {
-    width: 14px;
-    height: 14px;
-  }
-
   .draft-steps {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1324,10 +1190,6 @@ button {
     width: 100%;
   }
 
-  .hero__phone-note {
-    margin-top: 14px;
-  }
-
   .slider {
     padding: 8px 8px 6px;
     border-radius: 30px;
@@ -1344,17 +1206,6 @@ button {
   .slider__btn {
     width: 40px;
     height: 40px;
-  }
-
-  .hero__badge {
-    bottom: 58px;
-  }
-
-  .hero-slide__cap {
-    top: 12px;
-    left: 12px;
-    padding: 7px 12px 7px 10px;
-    font-size: 0.78rem;
   }
 
   .ph::before {
@@ -1388,10 +1239,6 @@ button {
 
   .header-phone {
     gap: 2px;
-  }
-
-  .header-phone__label {
-    display: none;
   }
 
   .header-phone__num {
