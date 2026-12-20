@@ -154,40 +154,56 @@ function pill({ x, y, h, text, font, size, tracking, padX, fill, color }) {
   };
 }
 
-// Horizontal lockup: icon + 3 lines: ЛАЗЕРТАГ / Адреналин / АКТИВНЫЙ ОТДЫХ
-function buildHorizontal({ icon, bottom = 'text', iconSize = 96 }) {
+// Растровое слово «Адреналин» из логотипа ВК, трассированное в вектор (см. trace_wordmark.py)
+const wordData = JSON.parse(fs.readFileSync(path.join(TOOLS, 'word_path.json'), 'utf8'));
+const wordD = wordData.d;
+const WORD_VB = { w: wordData.w, h: wordData.h };
+
+function wordmark({ x, y, width, fill = P.navy }) {
+  const s = width / WORD_VB.w;
+  return {
+    svg: `<path transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})" d="${wordD}" fill="${fill}"/>`,
+    height: WORD_VB.h * s,
+  };
+}
+
+// Horizontal lockup: icon + 3 lines: ЛАЗЕРТАГ / Адреналин (шрифт как в логотипе ВК) / АКТИВНЫЙ ОТДЫХ
+function buildHorizontal({ icon, bottom = 'text', iconSize = 104 }) {
   const padL = 8;
-  const gap = 22;
+  const gap = 20;
   const textX = padL + iconSize + gap;
-  const H = 138;
+  const wordW = 252;
+  const wordX = textX - 3;
+  const wordY = bottom === 'pill' ? 38 : 40;
+  const wm = wordmark({ x: wordX, y: wordY, width: wordW });
+  const H = bottom === 'pill' ? 180 : 172;
   const iconY = Math.round((H - iconSize) / 2);
 
-  const top = textPath(fonts[700], 'ЛАЗЕРТАГ', { x: textX + 1, y: 40, size: 16.5, tracking: 0.2 });
-  const word = textPath(fonts[800], 'Адреналин', { x: textX, y: 90, size: 52, tracking: -0.02 });
+  const top = textPath(fonts[700], 'ЛАЗЕРТАГ', { x: textX + 1, y: 34, size: 16.5, tracking: 0.2 });
 
   let bottomSvg = '';
   let bottomW = 0;
   if (bottom === 'pill') {
-    const p = pill({ x: textX, y: 100, h: 26, text: 'АКТИВНЫЙ ОТДЫХ', font: fonts[700], size: 12.4, tracking: 0.145, padX: 12, fill: P.green, color: P.paper });
+    const p = pill({ x: textX, y: 143, h: 27, text: 'АКТИВНЫЙ ОТДЫХ', font: fonts[700], size: 12.6, tracking: 0.15, padX: 12, fill: P.green, color: P.paper });
     bottomSvg = p.svg;
     bottomW = p.width;
   } else {
-    const b = textPath(fonts[700], 'АКТИВНЫЙ ОТДЫХ', { x: textX + 1, y: 116, size: 14.2, tracking: 0.175 });
+    const b = textPath(fonts[700], 'АКТИВНЫЙ ОТДЫХ', { x: textX + 1, y: 158, size: 14.6, tracking: 0.175 });
     bottomSvg = `<path d="${b.d}" fill="${P.green}"/>`;
     bottomW = b.width;
   }
-  const textW = Math.max(top.width, word.width, bottomW);
+  const textW = Math.max(top.width, wordW, bottomW);
   const W = Math.ceil(textX + textW + 16);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Логотип: Лазертаг, Адреналин, активный отдых">
-  <g transform="translate(${padL}, ${iconY})">${icon}</g>
+  <g transform="translate(${padL}, ${iconY}) scale(${(iconSize / 96).toFixed(4)})">${icon}</g>
   <path d="${top.d}" fill="${P.greenDeep}"/>
-  <path d="${word.d}" fill="${P.navy}"/>
+  ${wm.svg}
   ${bottomSvg}
 </svg>`;
   return { svg, W, H };
 }
 
-// Concept 2: round emblem (light version of the VK logo: arc texts + sun-reticle + wordmark)
+// Concept 2: round emblem (light version of the VK logo: arc texts + sun-reticle + spiky wordmark)
 function buildRoundBadge() {
   const S = 240;
   const cx = 120;
@@ -195,15 +211,14 @@ function buildRoundBadge() {
   const topArc = arcText(fonts[700], 'ЛАЗЕРТАГ', { cx, cy, radius: 74, size: 19, tracking: 0.12, position: 'top', color: P.greenDeep });
   const bottomArc = arcText(fonts[700], 'АКТИВНЫЙ ОТДЫХ', { cx, cy, radius: 92.5, size: 14.4, tracking: 0.105, position: 'bottom', color: P.greenDeep });
 
-  // center wordmark: fit to ~162px width
-  const probe = textPath(fonts[800], 'Адреналин', { x: 0, y: 0, size: 100, tracking: -0.02 });
-  const wordSize = Math.min(40, (166 / probe.width) * 100);
-  const wordP = textPath(fonts[800], 'Адреналин', { x: cx - ((probe.width / 100) * wordSize) / 2, y: 141.5, size: wordSize, tracking: -0.02 });
-
   const iconSvg = iconSunReticle();
-  const iconScale = 44 / 96;
-  const iconX = cx - 22;
+  const iconSize = 38;
+  const iconScale = iconSize / 96;
+  const iconX = cx - iconSize / 2;
   const iconY = 58;
+
+  const wordW = 154;
+  const wm = wordmark({ x: cx - wordW / 2, y: 102, width: wordW });
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="Логотип: Лазертаг, Адреналин, активный отдых">
   <circle cx="${cx}" cy="${cy}" r="113" fill="${P.sun}"/>
@@ -211,17 +226,19 @@ function buildRoundBadge() {
   <circle cx="${cx}" cy="${cy}" r="97" fill="none" stroke="${P.green}" stroke-opacity=".22" stroke-width="1.3"/>
   ${topArc}
   <g transform="translate(${iconX.toFixed(2)}, ${iconY}) scale(${iconScale.toFixed(4)})">${iconSvg}</g>
-  <path d="${wordP.d}" fill="${P.navy}"/>
+  ${wm.svg}
   <g>
-    <circle cx="103" cy="164" r="2.6" fill="${P.sunDeep}"/>
-    <circle cx="120" cy="164" r="2.6" fill="${P.green}"/>
-    <circle cx="137" cy="164" r="2.6" fill="${P.skyDeep}"/>
+    <circle cx="103" cy="178" r="2.6" fill="${P.sunDeep}"/>
+    <circle cx="120" cy="178" r="2.6" fill="${P.green}"/>
+    <circle cx="137" cy="178" r="2.6" fill="${P.skyDeep}"/>
   </g>
   ${bottomArc}
 </svg>`;
   const iconOnly = svg;
   return { svg, iconSvg: iconOnly, W: S, H: S };
 }
+
+const wordSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORD_VB.w} ${WORD_VB.h}" width="${WORD_VB.w}" height="${WORD_VB.h}" role="img" aria-label="Адреналин"><path d="${wordD}" fill="${P.navy}"/></svg>`;
 
 // ---------- build concepts ----------
 const horizontal1 = buildHorizontal({ icon: iconSunReticle(), bottom: 'text' });
@@ -262,6 +279,7 @@ for (const c of concepts) {
   for (const dir of [OUT_DRAFT, OUT_CLEAN]) {
     fs.writeFileSync(path.join(dir, `${c.id}.svg`), c.svg, 'utf8');
     fs.writeFileSync(path.join(dir, `${c.id}-icon.svg`), c.iconSvg, 'utf8');
+    fs.writeFileSync(path.join(dir, 'word-adrenalin.svg'), wordSvg, 'utf8');
   }
   const png = await sharp(Buffer.from(c.svg), { density: 288 }).png().toBuffer();
   fs.writeFileSync(path.join(OUT_DRAFT, `${c.id}.png`), png);

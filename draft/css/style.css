@@ -335,13 +335,12 @@ button {
   gap: 2px;
 }
 
-.brand__name {
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+.brand__word {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  height: 27px;
+  margin-left: -2px;
 }
 
 .brand__top,
@@ -1358,8 +1357,8 @@ button {
     height: 40px;
   }
 
-  .brand__name {
-    font-size: 1.14rem;
+  .brand__word {
+    height: 24px;
   }
 
   .brand__top {
@@ -1401,8 +1400,8 @@ button {
     height: 34px;
   }
 
-  .brand__name {
-    font-size: 1.04rem;
+  .brand__word {
+    height: 22px;
   }
 
   .brand__top {
@@ -1435,8 +1434,8 @@ button {
     height: 32px;
   }
 
-  .brand__name {
-    font-size: 1rem;
+  .brand__word {
+    height: 20px;
   }
 
   .brand__top {
