@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <clipPath id="badgeClip"><circle cx="48" cy="48" r="43"/></clipPath>
+  </defs>
+  <g clip-path="url(#badgeClip)">
+    <rect x="0" y="0" width="96" height="96" fill="#8FCBEA"/>
+    <line x1="59.00" y1="15.50" x2="59.00" y2="9.00" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="70.46" y1="19.22" x2="74.28" y2="13.97" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="77.55" y1="28.97" x2="83.73" y2="26.97" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="77.55" y1="41.03" x2="83.73" y2="43.03" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="70.46" y1="50.78" x2="74.28" y2="56.03" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="59.00" y1="54.50" x2="59.00" y2="61.00" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="47.54" y1="50.78" x2="43.72" y2="56.03" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="40.45" y1="41.03" x2="34.27" y2="43.03" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="40.45" y1="28.97" x2="34.27" y2="26.97" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/><line x1="47.54" y1="19.22" x2="43.72" y2="13.97" stroke="#F4C542" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="59" cy="35" r="14.5" fill="#F4C542"/>
+    <circle cx="59" cy="35" r="7.6" fill="none" stroke="#FFF8E9" stroke-width="2.3"/>
+    <g stroke="#FFF8E9" stroke-width="2.3" stroke-linecap="round">
+      <line x1="59" y1="22.4" x2="59" y2="28.2"/>
+      <line x1="59" y1="41.8" x2="59" y2="47.6"/>
+      <line x1="46.4" y1="35" x2="52.2" y2="35"/>
+      <line x1="65.8" y1="35" x2="71.6" y2="35"/>
+    </g>
+    <circle cx="59" cy="35" r="2" fill="#003153"/>
+    <path d="M-4 60 C14 46 34 44 52 54 C66 62 82 60 100 54 L100 100 L-4 100 Z" fill="#7DB56B"/>
+    <path d="M-2 76 C18 62 38 62 56 70 C72 77 86 74 100 68 L100 100 L-2 100 Z" fill="#3F7A46"/>
+  </g>
+  <circle cx="48" cy="48" r="43" fill="none" stroke="#003153" stroke-width="2.2" opacity=".14"/>
+  </svg>

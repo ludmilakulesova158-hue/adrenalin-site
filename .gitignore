@@ -1,0 +1,10 @@
+# Tools / build artifacts
+_tools/node_modules/
+_tools/Rubik-*.ttf
+_tools/*.png
+_tools/*.txt
+_tools/package-lock.json
+
+# OS
+Thumbs.db
+.DS_Store
