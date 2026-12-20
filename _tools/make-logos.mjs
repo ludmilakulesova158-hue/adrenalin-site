@@ -1,4 +1,5 @@
-﻿// Generates 3 light logo concepts (SVG with outlined text + transparent PNG exports)
+﻿// Generates 3 light logo concepts for «Лазертаг • Адреналин • Активный отдых»
+// (SVG with outlined text + transparent PNG exports)
 import fs from 'node:fs';
 import path from 'node:path';
 import opentype from 'opentype.js';
@@ -44,19 +45,60 @@ function textPath(font, text, { x = 0, y = 0, size = 48, tracking = 0 }) {
   return { d, width: cx - x - tracking * size };
 }
 
+// Text along a circular arc (top or bottom of a round badge)
+function arcText(font, text, { cx, cy, radius, size, tracking = 0, position = 'top', color }) {
+  const scale = size / font.unitsPerEm;
+  const chars = [...text];
+  const items = [];
+  let total = 0;
+  for (const ch of chars) {
+    const glyph = ch === ' ' ? null : font.charToGlyph(ch);
+    const base = ch === ' ' ? font.charToGlyph(' ') : glyph;
+    if (glyph && items.length) {
+      const prev = items[items.length - 1].glyph;
+      if (prev) {
+        try { total += font.getKerningValue(prev, glyph) * scale; } catch {}
+      }
+    }
+    const adv = base.advanceWidth * scale;
+    const advT = adv + tracking * size;
+    items.push({ ch, glyph, adv, advT });
+    total += advT;
+  }
+  total -= tracking * size;
+
+  const totalAngle = total / radius;
+  const dir = position === 'top' ? 1 : -1;
+  const centerAngle = position === 'top' ? -Math.PI / 2 : Math.PI / 2;
+  const startAngle = centerAngle - dir * (totalAngle / 2);
+  let cur = 0;
+  let out = '';
+  for (const it of items) {
+    const mid = startAngle + dir * ((cur + it.adv / 2) / radius);
+    cur += it.advT;
+    if (!it.glyph) continue;
+    const px = cx + Math.cos(mid) * radius;
+    const py = cy + Math.sin(mid) * radius;
+    const rot = position === 'top' ? (mid * 180) / Math.PI + 90 : (mid * 180) / Math.PI - 90;
+    const d = it.glyph.getPath(-it.adv / 2, 0, size).toPathData(2);
+    out += `<path transform="translate(${px.toFixed(2)} ${py.toFixed(2)}) rotate(${rot.toFixed(2)})" d="${d}" fill="${color}"/>`;
+  }
+  return out;
+}
+
 const P = {
   navy: '#003153',
   ink: '#1F1F1F',
   paper: '#FFF8E9',
+  sand: '#FBF5E8',
   green: '#3F7A46',
-  greenDeep: '#2F6B3A',
+  greenDeep: '#2F6338',
   greenLight: '#7DB56B',
-  grass: '#4C8A4F',
   sun: '#F4C542',
-  sunDeep: '#F0B93A',
+  sunDeep: '#E3AC25',
   sky: '#8FCBEA',
   skyDeep: '#5FAED6',
-  wood: '#8A5A36',
+  wood: '#94693F',
 };
 
 // ---------- icons (local 0 0 96 96) ----------
@@ -73,7 +115,7 @@ function rays({ cx, cy, r1, r2, count, start = -90, sweep = 360, color, width = 
   return s;
 }
 
-// Concept 1: sun + reticle
+// Concept 1 icon: sun + reticle
 function iconSunReticle() {
   return `
   <g>
@@ -90,7 +132,7 @@ function iconSunReticle() {
   </g>`;
 }
 
-// Concept 2: sun rising over green hills
+// Concept 3 icon: sun rising over green hills
 function iconMeadow() {
   return `
   <g>
@@ -101,32 +143,6 @@ function iconMeadow() {
   </g>`;
 }
 
-// Concept 3: round landscape sticker with sun-reticle
-function iconSticker() {
-  return `
-  <defs>
-    <clipPath id="badgeClip"><circle cx="48" cy="48" r="43"/></clipPath>
-  </defs>
-  <g clip-path="url(#badgeClip)">
-    <rect x="0" y="0" width="96" height="96" fill="${P.sky}"/>
-    ${rays({ cx: 59, cy: 35, r1: 19.5, r2: 26, count: 10, start: -90, color: P.sun, width: 3.4 })}
-    <circle cx="59" cy="35" r="14.5" fill="${P.sun}"/>
-    <circle cx="59" cy="35" r="7.6" fill="none" stroke="${P.paper}" stroke-width="2.3"/>
-    <g stroke="${P.paper}" stroke-width="2.3" stroke-linecap="round">
-      <line x1="59" y1="22.4" x2="59" y2="28.2"/>
-      <line x1="59" y1="41.8" x2="59" y2="47.6"/>
-      <line x1="46.4" y1="35" x2="52.2" y2="35"/>
-      <line x1="65.8" y1="35" x2="71.6" y2="35"/>
-    </g>
-    <circle cx="59" cy="35" r="2" fill="${P.navy}"/>
-    <path d="M-4 60 C14 46 34 44 52 54 C66 62 82 60 100 54 L100 100 L-4 100 Z" fill="${P.greenLight}"/>
-    <path d="M-2 76 C18 62 38 62 56 70 C72 77 86 74 100 68 L100 100 L-2 100 Z" fill="${P.green}"/>
-  </g>
-  <circle cx="48" cy="48" r="43" fill="none" stroke="${P.navy}" stroke-width="2.2" opacity=".14"/>
-  `;
-}
-
-// ---------- lockups ----------
 function pill({ x, y, h, text, font, size, tracking, padX, fill, color }) {
   const t = textPath(font, text, { x: 0, y: 0, size, tracking });
   const w = t.width + padX * 2;
@@ -138,81 +154,120 @@ function pill({ x, y, h, text, font, size, tracking, padX, fill, color }) {
   };
 }
 
-function buildLogo({ icon, word, wordFont, wordSize, wordTrack, subText, subMode, subFont, subSize, subTrack, colors, iconSize = 96 }) {
+// Horizontal lockup: icon + 3 lines: ЛАЗЕРТАГ / Адреналин / АКТИВНЫЙ ОТДЫХ
+function buildHorizontal({ icon, bottom = 'text', iconSize = 96 }) {
   const padL = 8;
   const gap = 22;
   const textX = padL + iconSize + gap;
-  const wordBaseline = 82;
-  const wordP = textPath(wordFont, word, { x: textX, y: wordBaseline, size: wordSize, tracking: wordTrack });
+  const H = 138;
+  const iconY = Math.round((H - iconSize) / 2);
 
-  let subSvg = '';
-  let subW = 0;
-  let totalH = 132;
-  if (subMode === 'pill') {
-    const pillH = 27;
-    const pillY = 96;
-    const p = pill({ x: textX, y: pillY, h: pillH, text: subText, font: subFont, size: subSize, tracking: subTrack, padX: 13, fill: colors.pillFill, color: colors.pillText });
-    subSvg = p.svg; subW = p.width;
-    totalH = 140;
+  const top = textPath(fonts[700], 'ЛАЗЕРТАГ', { x: textX + 1, y: 40, size: 16.5, tracking: 0.2 });
+  const word = textPath(fonts[800], 'Адреналин', { x: textX, y: 90, size: 52, tracking: -0.02 });
+
+  let bottomSvg = '';
+  let bottomW = 0;
+  if (bottom === 'pill') {
+    const p = pill({ x: textX, y: 100, h: 26, text: 'АКТИВНЫЙ ОТДЫХ', font: fonts[700], size: 12.4, tracking: 0.145, padX: 12, fill: P.green, color: P.paper });
+    bottomSvg = p.svg;
+    bottomW = p.width;
   } else {
-    const sp = textPath(subFont, subText, { x: textX + 1.5, y: 110, size: subSize, tracking: subTrack });
-    subSvg = `<path d="${sp.d}" fill="${colors.sub}"/>`;
-    subW = sp.width;
+    const b = textPath(fonts[700], 'АКТИВНЫЙ ОТДЫХ', { x: textX + 1, y: 116, size: 14.2, tracking: 0.175 });
+    bottomSvg = `<path d="${b.d}" fill="${P.green}"/>`;
+    bottomW = b.width;
   }
-  const textW = Math.max(wordP.width, subW);
-  const W = Math.ceil(textX + textW + 14);
-  const H = totalH;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Логотип: ${word} — ${subText}">
-  <g transform="translate(${padL}, ${subMode === 'pill' ? 16 : 18})">${icon}</g>
-  <path d="${wordP.d}" fill="${colors.word}"/>
-  ${subSvg}
+  const textW = Math.max(top.width, word.width, bottomW);
+  const W = Math.ceil(textX + textW + 16);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Логотип: Лазертаг, Адреналин, активный отдых">
+  <g transform="translate(${padL}, ${iconY})">${icon}</g>
+  <path d="${top.d}" fill="${P.greenDeep}"/>
+  <path d="${word.d}" fill="${P.navy}"/>
+  ${bottomSvg}
 </svg>`;
   return { svg, W, H };
 }
 
-// ---------- concepts ----------
+// Concept 2: round emblem (light version of the VK logo: arc texts + sun-reticle + wordmark)
+function buildRoundBadge() {
+  const S = 240;
+  const cx = 120;
+  const cy = 120;
+  const topArc = arcText(fonts[700], 'ЛАЗЕРТАГ', { cx, cy, radius: 74, size: 19, tracking: 0.12, position: 'top', color: P.greenDeep });
+  const bottomArc = arcText(fonts[700], 'АКТИВНЫЙ ОТДЫХ', { cx, cy, radius: 92.5, size: 14.4, tracking: 0.105, position: 'bottom', color: P.greenDeep });
+
+  // center wordmark: fit to ~162px width
+  const probe = textPath(fonts[800], 'Адреналин', { x: 0, y: 0, size: 100, tracking: -0.02 });
+  const wordSize = Math.min(40, (166 / probe.width) * 100);
+  const wordP = textPath(fonts[800], 'Адреналин', { x: cx - ((probe.width / 100) * wordSize) / 2, y: 141.5, size: wordSize, tracking: -0.02 });
+
+  const iconSvg = iconSunReticle();
+  const iconScale = 44 / 96;
+  const iconX = cx - 22;
+  const iconY = 58;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="Логотип: Лазертаг, Адреналин, активный отдых">
+  <circle cx="${cx}" cy="${cy}" r="113" fill="${P.sun}"/>
+  <circle cx="${cx}" cy="${cy}" r="102" fill="${P.sand}"/>
+  <circle cx="${cx}" cy="${cy}" r="97" fill="none" stroke="${P.green}" stroke-opacity=".22" stroke-width="1.3"/>
+  ${topArc}
+  <g transform="translate(${iconX.toFixed(2)}, ${iconY}) scale(${iconScale.toFixed(4)})">${iconSvg}</g>
+  <path d="${wordP.d}" fill="${P.navy}"/>
+  <g>
+    <circle cx="103" cy="164" r="2.6" fill="${P.sunDeep}"/>
+    <circle cx="120" cy="164" r="2.6" fill="${P.green}"/>
+    <circle cx="137" cy="164" r="2.6" fill="${P.skyDeep}"/>
+  </g>
+  ${bottomArc}
+</svg>`;
+  const iconOnly = svg;
+  return { svg, iconSvg: iconOnly, W: S, H: S };
+}
+
+// ---------- build concepts ----------
+const horizontal1 = buildHorizontal({ icon: iconSunReticle(), bottom: 'text' });
+const round2 = buildRoundBadge();
+const horizontal3 = buildHorizontal({ icon: iconMeadow(), bottom: 'pill' });
+
 const concepts = [
   {
     id: 'concept-1-sun-reticle',
     title: 'Вариант 1. «Солнце-прицел»',
-    icon: iconSunReticle(),
-    word: 'Адреналин', wordFont: fonts[800], wordSize: 57, wordTrack: -0.022,
-    subText: 'ЛАЗЕРТАГ-КЛУБ', subMode: 'text', subFont: fonts[600], subSize: 14.5, subTrack: 0.19,
-    colors: { word: P.navy, sub: P.green },
+    svg: horizontal1.svg,
     iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">${iconSunReticle()}</svg>`,
   },
   {
-    id: 'concept-2-meadow',
-    title: 'Вариант 2. «Поляна»',
-    icon: iconMeadow(),
-    word: 'Адреналин', wordFont: fonts[800], wordSize: 57, wordTrack: -0.022,
-    subText: 'ЛАЗЕРТАГ-КЛУБ', subMode: 'pill', subFont: fonts[700], subSize: 13.2, subTrack: 0.155,
-    colors: { word: P.navy, pillFill: P.green, pillText: P.paper },
-    iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">${iconMeadow()}</svg>`,
+    id: 'concept-2-round-badge',
+    title: 'Вариант 2. «Круглая эмблема»',
+    svg: round2.svg,
+    iconSvg: round2.iconSvg,
   },
   {
-    id: 'concept-3-sticker',
-    title: 'Вариант 3. «Летняя наклейка»',
-    icon: iconSticker(),
-    word: 'АДРЕНАЛИН', wordFont: fonts[900], wordSize: 52, wordTrack: 0.005,
-    subText: 'ЛАЗЕРТАГ-КЛУБ', subMode: 'pill', subFont: fonts[700], subSize: 13.2, subTrack: 0.155,
-    colors: { word: P.navy, pillFill: P.sun, pillText: P.navy },
-    iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">${iconSticker()}</svg>`,
+    id: 'concept-3-meadow',
+    title: 'Вариант 3. «Поляна»',
+    svg: horizontal3.svg,
+    iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">${iconMeadow()}</svg>`,
   },
 ];
 
+// remove old files from previous logo set
+const stale = ['concept-2-meadow.svg', 'concept-2-meadow-icon.svg', 'concept-3-sticker.svg', 'concept-3-sticker-icon.svg', 'concept-2-meadow.png', 'concept-2-meadow-icon.png', 'concept-3-sticker.png', 'concept-3-sticker-icon.png'];
+for (const dir of [OUT_DRAFT, OUT_CLEAN]) {
+  for (const f of stale) {
+    try { fs.unlinkSync(path.join(dir, f)); } catch {}
+  }
+}
+
 const manifest = [];
 for (const c of concepts) {
-  const { svg, W, H } = buildLogo(c);
   for (const dir of [OUT_DRAFT, OUT_CLEAN]) {
-    fs.writeFileSync(path.join(dir, `${c.id}.svg`), svg, 'utf8');
+    fs.writeFileSync(path.join(dir, `${c.id}.svg`), c.svg, 'utf8');
     fs.writeFileSync(path.join(dir, `${c.id}-icon.svg`), c.iconSvg, 'utf8');
   }
-  const png = await sharp(Buffer.from(svg), { density: 288 }).png().toBuffer();
+  const png = await sharp(Buffer.from(c.svg), { density: 288 }).png().toBuffer();
   fs.writeFileSync(path.join(OUT_DRAFT, `${c.id}.png`), png);
   const iconPng = await sharp(Buffer.from(c.iconSvg), { density: 384 }).png().toBuffer();
   fs.writeFileSync(path.join(OUT_DRAFT, `${c.id}-icon.png`), iconPng);
-  manifest.push({ id: c.id, title: c.title, W, H });
-  console.log(c.id, W + 'x' + H);
+  manifest.push({ id: c.id, title: c.title });
+  console.log(c.id, 'ok');
 }
 fs.writeFileSync(path.join(TOOLS, 'logo-manifest.json'), JSON.stringify(manifest, null, 2));

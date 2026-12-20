@@ -116,6 +116,10 @@
   height: auto;
 }
 
+.logo-card__stage img.logo-card__badge {
+  width: min(100%, 250px);
+}
+
 .logo-card__sizes {
   display: flex;
   flex-wrap: wrap;
@@ -199,16 +203,17 @@
 }
 
 .logo-card__list li {
-  display: flex;
-  gap: 8px;
+  position: relative;
+  padding-left: 15px;
 }
 
 .logo-card__list li::before {
   content: "";
-  flex: none;
+  position: absolute;
+  left: 0;
+  top: 0.48em;
   width: 7px;
   height: 7px;
-  margin-top: 0.48em;
   border-radius: 50%;
   background: var(--green-400);
 }
