@@ -634,10 +634,6 @@ button {
   background: var(--sun-100);
 }
 
-.hero-bullet__ico--sky {
-  background: var(--sky-100);
-}
-
 .hero-bullet__ico--wood {
   background: var(--wood-100);
 }
@@ -929,6 +925,196 @@ button {
 }
 
 /* ==========================================================================
+   О клубе
+   ========================================================================== */
+
+.about {
+  position: relative;
+  padding: clamp(36px, 4.6vw, 68px) 0 clamp(54px, 5.6vw, 92px);
+  scroll-margin-top: 78px;
+  background:
+    radial-gradient(760px 460px at 94% 0%, rgba(255, 214, 102, 0.22), transparent 62%),
+    radial-gradient(620px 440px at 4% 100%, rgba(197, 224, 172, 0.5), transparent 65%),
+    #EEF4E4;
+}
+
+.about__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.about__intro {
+  max-width: 620px;
+}
+
+.about__title {
+  margin-top: 14px;
+}
+
+.about__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.about__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.about__lead {
+  max-width: 34em;
+  margin-top: 18px;
+}
+
+/* Фотоколлаж 2×2 в белых рамках */
+.about__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+  padding: 8px 6px;
+}
+
+.about-photo {
+  margin: 0;
+  padding: 8px 8px 10px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.about-photo figcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 4px 0;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about-photo__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-400);
+}
+
+.about-photo--game .about-photo__dot {
+  background: var(--sun-400);
+}
+
+.about-photo--wagon .about-photo__dot {
+  background: var(--wood-500);
+}
+
+.about-photo--stove .about-photo__dot {
+  background: #B5502E;
+}
+
+.about-photo--game {
+  transform: rotate(-1.8deg);
+}
+
+.about-photo--gazebo {
+  transform: rotate(1.5deg) translateY(14px);
+}
+
+.about-photo--wagon {
+  transform: rotate(1.2deg) translateY(-2px);
+}
+
+.about-photo--stove {
+  transform: rotate(-1.6deg) translateY(12px);
+}
+
+/* Карточки «что важно знать» */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: clamp(38px, 4.4vw, 62px);
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 24px 26px;
+  border: 1px solid rgba(0, 49, 83, 0.06);
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: 0 24px 44px -34px rgba(42, 70, 32, 0.55);
+}
+
+.about-card__ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--green-100);
+}
+
+.about-card__ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+.about-card__ico--sky {
+  background: var(--sky-100);
+}
+
+.about-card__ico--sun {
+  background: var(--sun-100);
+}
+
+.about-card__ico--wood {
+  background: var(--wood-100);
+}
+
+.about-card__title {
+  margin-top: 16px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.about-card__text {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
    Черновик: очередь блоков
    ========================================================================== */
 
@@ -1173,6 +1359,24 @@ button {
     transform: rotate(0.9deg);
   }
 
+  .about__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .about__intro {
+    max-width: 660px;
+  }
+
+  .about__gallery {
+    max-width: 560px;
+    justify-self: start;
+  }
+
+  .about-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .draft-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1186,6 +1390,10 @@ button {
 
   .site-header__actions .header-phone {
     display: none;
+  }
+
+  .about {
+    scroll-margin-top: 70px;
   }
 
   .slider {
@@ -1276,6 +1484,61 @@ button {
   .hero__badge {
     top: 12px;
     left: 12px;
+  }
+
+  .about__title {
+    margin-top: 12px;
+  }
+
+  .about__lead {
+    margin-top: 14px;
+  }
+
+  .about__gallery {
+    max-width: 460px;
+    gap: 14px 12px;
+    padding: 6px 4px;
+  }
+
+  .about-photo {
+    padding: 6px 6px 8px;
+    border-radius: 18px;
+  }
+
+  .about-photo img {
+    border-radius: 12px;
+  }
+
+  .about-photo figcaption {
+    gap: 6px;
+    padding: 7px 3px 0;
+    font-size: 0.76rem;
+  }
+
+  .about-photo--game {
+    transform: rotate(-1.4deg);
+  }
+
+  .about-photo--gazebo {
+    transform: rotate(1.2deg);
+  }
+
+  .about-photo--wagon {
+    transform: rotate(1deg);
+  }
+
+  .about-photo--stove {
+    transform: rotate(-1.4deg);
+  }
+
+  .about-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .about-card {
+    padding: 20px 20px 22px;
   }
 
   .ph::before {

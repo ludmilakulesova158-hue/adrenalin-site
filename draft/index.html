@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -109,10 +109,6 @@
               <span class="hero-bullet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.4" r="3.4" stroke="#2F6338" stroke-width="2"/><path d="M4.6 20c.7-3.8 3.6-6 7.4-6s6.7 2.2 7.4 6" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
               <span>от 6 лет</span>
             </li>
-            <li class="hero-bullet">
-              <span class="hero-bullet__ico hero-bullet__ico--sky" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.6" r="3" stroke="#1F5C82" stroke-width="2"/><path d="M3 19c.6-3 2.7-4.8 5.8-4.8 1.6 0 3 .5 4 1.4M15.6 12.8c2.6 0 4.6 1.8 5.2 4.9" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><circle cx="16.4" cy="8.8" r="2.4" stroke="#1F5C82" stroke-width="2"/></svg></span>
-              <span>до 18 игроков</span>
-            </li>
           </ul>
 
           <div class="hero__actions">
@@ -188,23 +184,88 @@
       </div>
     </section>
 
+    <!-- ============ О КЛУБЕ ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__top">
+          <div class="about__intro">
+            <p class="eyebrow eyebrow--green">О клубе</p>
+            <h2 class="section-title about__title" id="about-title">Играем в Витино <span class="about__title-mark">круглый год</span></h2>
+            <p class="lead about__lead">Лазертаг-клуб «Адреналин» — открытая площадка в Витино. Летом собираемся в беседке, в холода — в тёплом вагончике с печкой. Играем командами с 6 лет, а большие классы и компании делим на группы.</p>
+          </div>
+
+          <div class="about__gallery" role="group" aria-label="Фотографии клуба">
+            <figure class="about-photo about-photo--game">
+              <img src="assets/img/about-game.webp" width="900" height="1200" alt="Два игрока с лазерными бластерами на площадке у покрышек" loading="lazy" decoding="async">
+              <figcaption><span class="about-photo__dot"></span>На площадке</figcaption>
+            </figure>
+            <figure class="about-photo about-photo--gazebo">
+              <img src="assets/img/about-gazebo.webp" width="900" height="1200" alt="Дети за столом в беседке под зелёным навесом" loading="lazy" decoding="async">
+              <figcaption><span class="about-photo__dot"></span>Беседка</figcaption>
+            </figure>
+            <figure class="about-photo about-photo--wagon">
+              <img src="assets/img/about-wagon.webp" width="900" height="1200" alt="Внутри вагончика: стол с настольными играми, диванчики и телевизор" loading="lazy" decoding="async">
+              <figcaption><span class="about-photo__dot"></span>Вагончик с печкой</figcaption>
+            </figure>
+            <figure class="about-photo about-photo--stove">
+              <img src="assets/img/about-stove.webp" width="900" height="1200" alt="Кирпичная печь с решёткой для мангала" loading="lazy" decoding="async">
+              <figcaption><span class="about-photo__dot"></span>Печь</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <ul class="about-cards" aria-label="Что важно знать о клубе">
+          <li class="about-card">
+            <span class="about-card__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="17.4" cy="6.6" r="2.5" stroke="#C8911A" stroke-width="2"/><path d="M3 19.4c2.8-3 5.3-3 7.7-.4M10.7 19.4c3-3.6 6.3-3.9 10.3-1.2" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/><path d="M2.8 19.4h18.4" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3 class="about-card__title">Открытая площадка в Витино</h3>
+            <p class="about-card__text">Укрытия, покрышки и окоп под открытым небом. На площадке <span class="nw">18 комплектов</span>, а большие классы и компании делим на группы.</p>
+          </li>
+          <li class="about-card">
+            <span class="about-card__ico about-card__ico--sky" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 5.3 5.9v5c0 4.2 2.6 7.5 6.7 9.8 4.1-2.3 6.7-5.6 6.7-9.8v-5L12 3Z" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="m8.9 11.9 2.2 2.2 4-4.3" stroke="#1F5C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 class="about-card__title">Без боли и синяков</h3>
+            <p class="about-card__text">Только лазерные лучи и датчики попаданий — никакого физического воздействия. Играем с 6 лет.</p>
+          </li>
+          <li class="about-card">
+            <span class="about-card__ico about-card__ico--sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6.2 21V3.8" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/><path d="M6.2 5.2c3.2-1.6 5.5 1.2 8.6-.1l2.6-1v7.2c-2.3 1.4-4.6 1.8-7 .7-1.4-.6-2.8-.8-4.2-.5V5.2Z" fill="#FFD866" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <h3 class="about-card__title">Сценарии на выбор</h3>
+            <p class="about-card__text">Командный бой, захват контрольной точки, закладка бомбы и другие сценарии — список пополняем к сезону.</p>
+          </li>
+          <li class="about-card">
+            <span class="about-card__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5.2 19.2v-5.4M10 19.2V8.6M14.8 19.2v-7.6M19.6 19.2V5.2" stroke="#2F6338" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <h3 class="about-card__title">Статистика и звук</h3>
+            <p class="about-card__text">После игры видно место среди игроков, сколько раз ты убил и сколько раз убили тебя, точность попадания и награды — например, за двойное убийство или раунд без ранения. Голосовые подсказки сообщают о попадании, выбывании и перезарядке.</p>
+          </li>
+          <li class="about-card">
+            <span class="about-card__ico about-card__ico--sky" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="9.2" cy="8.4" r="3.1" stroke="#1F5C82" stroke-width="2"/><path d="M3.4 19.6c.6-3.2 2.9-5.1 5.8-5.1s5.2 1.9 5.8 5.1" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><path d="M15.5 5.7a2.9 2.9 0 0 1 0 5.4M17.8 14.9c1.5.7 2.6 2.2 2.9 4.2" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3 class="about-card__title">Инструкторы рядом</h3>
+            <p class="about-card__text">Проводят инструктаж перед игрой, а в бою помогают и подсказывают.</p>
+          </li>
+          <li class="about-card">
+            <span class="about-card__ico about-card__ico--wood" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.4c.9 2.6 4.2 4.6 4.2 8.6 0 3.5-1.9 5.8-4.2 6.9-2.3-1.1-4.2-3.4-4.2-6.9 0-4 3.3-6 4.2-8.6Z" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/><path d="M12 19.2c-1.1-.7-1.8-1.7-1.8-3 0-1.3.8-2.3 1.8-3.5 1 1.2 1.8 2.2 1.8 3.5 0 1.3-.7 2.3-1.8 3Z" fill="#FFD866" stroke="#B5502E" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <h3 class="about-card__title">Круглый год и мангал</h3>
+            <p class="about-card__text">Летом — беседка, в холод — тёплый вагончик с печкой. Мангал есть, а решётку, уголь и розжиг привозите свои. Чай погреем по просьбе.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============ ЗАГЛУШКА ЧЕРНОВИКА: ОЧЕРЕДЬ БЛОКОВ ============ -->
-    <section class="draft-next" id="about" aria-labelledby="next-title">
+    <section class="draft-next" aria-labelledby="next-title">
       <div class="container">
         <div class="draft-next__head">
-          <p class="eyebrow eyebrow--green">Черновик · КП-1</p>
-          <h2 class="section-title" id="next-title">Первый экран готов. Дальше <span class="nw">— очередь</span> блоков</h2>
-          <p class="lead draft-next__lead">Шапка и главный экран собраны в черновике. В чистовик они попадут после согласования логотипа, палитры и первого экрана. Ниже <span class="nw">— блоки,</span> которые собираем следующими.</p>
+          <p class="eyebrow eyebrow--green">Черновик · дальше</p>
+          <h2 class="section-title" id="next-title">Блок «О клубе» готов. Дальше <span class="nw">— очередь</span> блоков</h2>
+          <p class="lead draft-next__lead">Блок «О клубе» добавлен в черновик и ждёт согласования. Ниже <span class="nw">— блоки,</span> которые собираем следующими.</p>
           <a class="btn btn--ghost" href="brand.html">
-            <span class="btn__label">Логотипы и палитра <span class="nw">— презентация</span> для согласования</span>
+            <span class="btn__label">Логотипы и палитра <span class="nw">— презентация</span></span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5.5-5.5L18 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
 
         <ol class="draft-steps">
-          <li class="draft-step is-done"><span class="draft-step__num">0–1</span><span class="draft-step__name">Шапка и главный экран</span><span class="draft-step__status">На согласовании</span></li>
-          <li class="draft-step"><span class="draft-step__num">2–3</span><span class="draft-step__name">О клубе и форматы</span><span class="draft-step__status">Далее</span></li>
-          <li class="draft-step"><span class="draft-step__num">4–5</span><span class="draft-step__name">Как проходит игра и цены</span><span class="draft-step__status">Далее</span></li>
+          <li class="draft-step is-done"><span class="draft-step__num">0–1</span><span class="draft-step__name">Шапка и главный экран</span><span class="draft-step__status">Готово</span></li>
+          <li class="draft-step is-done"><span class="draft-step__num">2</span><span class="draft-step__name">О клубе</span><span class="draft-step__status">На согласовании</span></li>
+          <li class="draft-step"><span class="draft-step__num">3–5</span><span class="draft-step__name">Форматы, игра и цены</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step"><span class="draft-step__num">6–7</span><span class="draft-step__name">Фото локации и квесты</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step"><span class="draft-step__num">8–10</span><span class="draft-step__name">Отзывы, вопросы, контакты</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step"><span class="draft-step__num">11</span><span class="draft-step__name">Подвал, SEO и админка</span><span class="draft-step__status">Далее</span></li>
@@ -224,10 +285,10 @@
         <a class="footer-link" href="https://vk.ru/club225649604" target="_blank" rel="noopener">ВКонтакте</a>
       </div>
     </div>
-    <div class="container site-footer__note">Черновик · КП-1 · шапка, первый экран, логотип и палитра</div>
+    <div class="container site-footer__note">Черновик · шапка, первый экран, логотип, палитра и блок «О клубе»</div>
   </footer>
 
-  <div class="draft-chip" aria-hidden="true"><span></span>Черновик · КП-1</div>
+  <div class="draft-chip" aria-hidden="true"><span></span>Черновик · О клубе</div>
 
   <script src="js/main.js?v=4" defer></script>
 </body>
