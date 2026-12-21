@@ -1151,6 +1151,38 @@ button {
   line-height: 1.4;
 }
 
+/* Общие строки двух колонок: заголовки, пары пунктов, разделители и низ колонок — на одной линии */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    .about-facts {
+      row-gap: 0;
+    }
+
+    .about-facts__col {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .about-facts__col:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1 / span 4;
+    }
+
+    .about-facts__col:nth-child(2) {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+    }
+
+    .about-facts__list {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      margin-top: 0;
+    }
+  }
+}
+
 /* ==========================================================================
    Черновик: очередь блоков
    ========================================================================== */
