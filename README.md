@@ -49,14 +49,11 @@ python -m http.server 8787 --bind 127.0.0.1
 # чистовик:     http://127.0.0.1:8787/
 ```
 
-## Главный экран: как добавить зиму и вагончик
+## Главный экран: как заменить или добавить фото слайда
 
-В `draft/index.html` в `.slider__viewport` уже стоят два слота `.hero-slide.is-placeholder`:
+В `draft/index.html` в `.slider__viewport` сейчас 5 реальных слайдов `.hero-slide` (без заглушек): 4 летних (`hero-shields`, `hero-field`, `hero-trench`, `hero-tower` — 1280×960) и вертикальный «Вагончик с печкой» (`hero-wagon`, 1086×1448, кадрируется через `--focus: 50% 66%`).
 
-- `data-season="winter"`, `data-caption="Зима на площадке"` — слот под зимнее фото;
-- `data-season="wagon"`, `data-caption="Вагончик с печкой"` — слот под фото вагончика.
-
-Когда фото придут: положить WebP в `draft/assets/img/` (1280×960, q≈78), заменить содержимое `<figure>` на `<img src="assets/img/…" width="1280" height="960" alt="…" loading="lazy">` (плашек с названием на фото нет — название только в `data-caption`), убрать класс `is-placeholder`, при необходимости задать `--focus` (например, `--focus: 50% 60%`) и поправить `data-caption`. Точки и счётчик пересчитываются сами.
+Чтобы добавить или заменить слайд: положить WebP в `draft/assets/img/`, добавить/поправить `<figure class="hero-slide" data-season="…" data-caption="Название" style="--focus: 50% 50%">` с `<img src="assets/img/…" width="…" height="…" alt="…" loading="lazy" decoding="async">` (плашек с названием на фото нет — название только в `data-caption`). Для вертикальных фото кадрирование задаётся `--focus` (например, `50% 66%`). Точки, счётчик и aria-label пересчитываются сами; обновите начальное значение счётчика в разметке (`1 / N`).
 
 ## Типографика (переносы)
 
@@ -72,6 +69,9 @@ python _tools\nbsp.py draft\index.html draft\brand.html
 
 - `make-logos.mjs`, `preview-logos.mjs` — генерация 3 вариантов логотипа (SVG с текстом в кривых + PNG). Шрифт Rubik TTF кладётся в `_tools/` и инстанцируется через fontTools.
 - `prep_photos.py` — конвертация исходных летних фото в WebP (`draft/assets/img/hero-*.webp`).
+- `prep_hero_wagon.py` — вертикальное фото вагончика для слайдера (`hero-wagon.webp`).
+- `prep_about_photos.py` — 8 фото блока «О клубе» (`about-*.webp`).
+- `prep_logo.py` — вырезка эмблемы логотипа и PNG 128/256/512.
 - `nbsp.py` — неразрывные пробелы.
 - `wrap_dash.py` — обёртка «— слово» в `<span class="nw">`.
 - `fix_btn.py` — служебный патч кнопки черновика.

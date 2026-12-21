@@ -726,73 +726,6 @@ button {
   }
 }
 
-/* Слоты под будущие фото (только черновик) */
-.ph {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 28px;
-  text-align: center;
-}
-
-.ph::before {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 2px dashed rgba(0, 49, 83, 0.24);
-  border-radius: 22px;
-  pointer-events: none;
-}
-
-.ph--winter {
-  background: linear-gradient(160deg, #EAF6FC 0%, #C9E6F5 55%, #F4FBFF 100%);
-  color: var(--navy);
-}
-
-.ph--wagon {
-  background: linear-gradient(160deg, #F7ECDC 0%, #EAD4B6 60%, #F9F1E5 100%);
-  color: var(--wood-700);
-}
-
-.ph--wagon::before {
-  border-color: rgba(107, 74, 45, 0.32);
-}
-
-.ph__title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.ph__note {
-  max-width: 27ch;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.35;
-  opacity: 0.88;
-}
-
-.hero-slide.is-placeholder::after {
-  content: "слот черновика";
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
-  padding: 5px 9px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--navy);
-  font-size: 0.66rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 /* Управление слайдером */
 .slider__ui {
   display: flex;
@@ -1628,10 +1561,6 @@ button {
 
   .about-fact__title {
     font-size: 1.04rem;
-  }
-
-  .ph::before {
-    inset: 10px;
   }
 
   .site-footer__inner {
