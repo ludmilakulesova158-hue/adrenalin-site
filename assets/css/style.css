@@ -1513,6 +1513,86 @@ html.lightbox-open {
   font-weight: 600;
 }
 
+/* Заглушки будущих блоков на чистовике */
+.soon {
+  padding: clamp(22px, 2.6vw, 34px) 0;
+  border-top: 1px solid rgba(0, 49, 83, 0.07);
+  background: var(--sand-50);
+  scroll-margin-top: 78px;
+}
+
+.soon__inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: center;
+}
+
+.soon__head {
+  grid-column: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.soon__title {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.05rem + 1.2vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.soon__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(63, 122, 70, 0.28);
+  border-radius: 999px;
+  background: var(--green-50);
+  color: var(--green-700);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.soon__text {
+  grid-column: 3 / -1;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+@media (max-width: 1023.98px) {
+  .soon__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .soon__head,
+  .soon__text {
+    grid-column: auto;
+  }
+
+  .soon__text {
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .soon {
+    scroll-margin-top: 70px;
+  }
+}
+
 /* Плашка «Черновик» */
 .draft-chip {
   position: fixed;
