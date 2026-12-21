@@ -212,4 +212,129 @@
     render();
     startAutoplay();
   }
+
+  /* ---------- Лайтбокс фото блока «О клубе» ---------- */
+  var lightbox = document.querySelector('[data-lightbox]');
+  var lbItems = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
+
+  if (lightbox && lbItems.length) {
+    var lbImg = lightbox.querySelector('[data-lightbox-img]');
+    var lbCap = lightbox.querySelector('[data-lightbox-cap]');
+    var lbCounter = lightbox.querySelector('[data-lightbox-counter]');
+    var lbClose = lightbox.querySelector('[data-lightbox-close]');
+    var lbPrev = lightbox.querySelector('[data-lightbox-prev]');
+    var lbNext = lightbox.querySelector('[data-lightbox-next]');
+    var lbIndex = 0;
+    var lbOpener = null;
+    var lbTotal = lbItems.length;
+
+    var renderLightbox = function (index) {
+      lbIndex = ((index % lbTotal) + lbTotal) % lbTotal;
+      var item = lbItems[lbIndex];
+      var img = item.querySelector('img');
+      var cap = item.querySelector('figcaption');
+      if (img) {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+      }
+      lbCap.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + lbTotal;
+    };
+
+    var openLightbox = function (index, opener) {
+      lbOpener = opener || null;
+      renderLightbox(index);
+      if (typeof lightbox.showModal === 'function') {
+        if (!lightbox.open) {
+          lightbox.showModal();
+        }
+      } else {
+        lightbox.setAttribute('open', '');
+      }
+      document.documentElement.classList.add('lightbox-open');
+      lbClose.focus();
+    };
+
+    var closeLightbox = function () {
+      if (typeof lightbox.close === 'function' && lightbox.open) {
+        lightbox.close();
+      } else {
+        lightbox.removeAttribute('open');
+        document.documentElement.classList.remove('lightbox-open');
+        if (lbOpener) {
+          lbOpener.focus();
+          lbOpener = null;
+        }
+      }
+    };
+
+    lbItems.forEach(function (item, index) {
+      var zoomBtn = item.querySelector('[data-lightbox-open]');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', function () {
+          openLightbox(index, zoomBtn);
+        });
+      }
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', function () {
+      renderLightbox(lbIndex - 1);
+    });
+    lbNext.addEventListener('click', function () {
+      renderLightbox(lbIndex + 1);
+    });
+
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    lightbox.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') {
+        renderLightbox(lbIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        renderLightbox(lbIndex + 1);
+      }
+    });
+
+    lightbox.addEventListener('close', function () {
+      document.documentElement.classList.remove('lightbox-open');
+      if (lbOpener) {
+        lbOpener.focus();
+        lbOpener = null;
+      }
+    });
+
+    /* Свайп по фото в лайтбоксе */
+    var lbStartX = 0;
+    var lbStartY = 0;
+    var lbTracking = false;
+
+    lightbox.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') {
+        return;
+      }
+      lbTracking = true;
+      lbStartX = event.clientX;
+      lbStartY = event.clientY;
+    });
+
+    lightbox.addEventListener('pointerup', function (event) {
+      if (!lbTracking) {
+        return;
+      }
+      lbTracking = false;
+      var dx = event.clientX - lbStartX;
+      var dy = event.clientY - lbStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        renderLightbox(lbIndex + (dx < 0 ? 1 : -1));
+      }
+    });
+
+    lightbox.addEventListener('pointercancel', function () {
+      lbTracking = false;
+    });
+  }
 })();
