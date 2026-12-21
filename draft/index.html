@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -131,19 +131,15 @@
             <div class="slider__viewport" data-slider-viewport>
               <figure class="hero-slide is-active" data-season="summer" data-caption="Лето на площадке" style="--focus: 52% 46%">
                 <img src="assets/img/hero-shields.webp?v=2" width="1280" height="960" alt="Два игрока в камуфляже выглядывают из-за зелёного и коричневого щитов на солнечной поляне" fetchpriority="high" decoding="async">
-                <figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>Лето на площадке</figcaption>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="Поле и укрытия" style="--focus: 50% 55%">
                 <img src="assets/img/hero-field.webp?v=2" width="1280" height="960" alt="Открытая площадка в Витино: разноцветные щиты, покрышки и деревянные укрытия на зелёном поле" loading="lazy" decoding="async">
-                <figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>Поле и укрытия</figcaption>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="Окоп и укрытия" style="--focus: 50% 50%">
                 <img src="assets/img/hero-trench.webp?v=2" width="1280" height="960" alt="Два игрока с лазерными бластерами на площадке с окопом, укрытиями и лесом на горизонте" loading="lazy" decoding="async">
-                <figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>Окоп и укрытия</figcaption>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="Жёлтое укрытие" style="--focus: 50% 42%">
                 <img src="assets/img/hero-tower.webp?v=2" width="1280" height="960" alt="Юный игрок с лазерным бластером за жёлтым укрытием, на заднем плане — поле с щитами и покрышками" loading="lazy" decoding="async">
-                <figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>Жёлтое укрытие</figcaption>
               </figure>
 
               <!-- Слоты под будущие фото (зима и вагончик). В чистовик попадут только с реальными снимками. -->
@@ -153,7 +149,6 @@
                   <span class="ph__title">Слот для зимнего фото</span>
                   <span class="ph__note">«Зима на площадке» <span class="nw">— добавим,</span> когда выпадет снег</span>
                 </div>
-                <figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>Зима на площадке</figcaption>
               </figure>
               <figure class="hero-slide is-placeholder" data-season="wagon" data-caption="Вагончик с печкой" style="--focus: 50% 50%" aria-hidden="true">
                 <div class="ph ph--wagon">
@@ -161,8 +156,12 @@
                   <span class="ph__title">Слот для фото вагончика</span>
                   <span class="ph__note">Тёплый вагончик с печкой <span class="nw">— фото</span> добавим после съёмки</span>
                 </div>
-                <figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>Вагончик с печкой</figcaption>
               </figure>
+
+              <p class="hero__badge">
+                <span class="hero__badge-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.4 4.3L19 6.6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Без боли и синяков
+              </p>
             </div>
 
             <div class="slider__ui">
@@ -178,11 +177,6 @@
               </div>
             </div>
           </div>
-
-          <p class="hero__badge">
-            <span class="hero__badge-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.4 4.3L19 6.6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            Без боли и синяков
-          </p>
         </div>
       </div>
 
@@ -235,6 +229,6 @@
 
   <div class="draft-chip" aria-hidden="true"><span></span>Черновик · КП-1</div>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

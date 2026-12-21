@@ -56,7 +56,7 @@ python -m http.server 8787 --bind 127.0.0.1
 - `data-season="winter"`, `data-caption="Зима на площадке"` — слот под зимнее фото;
 - `data-season="wagon"`, `data-caption="Вагончик с печкой"` — слот под фото вагончика.
 
-Когда фото придут: положить WebP в `draft/assets/img/` (1280×960, q≈78), заменить содержимое `<figure>` на `<img src="assets/img/…" width="1280" height="960" alt="…" loading="lazy">` и `<figcaption class="hero-slide__cap"><span class="hero-slide__dot"></span>…</figcaption>`, убрать класс `is-placeholder`, при необходимости задать `--focus` (например, `--focus: 50% 60%`) и поправить `data-caption`. Точки и счётчик пересчитываются сами.
+Когда фото придут: положить WebP в `draft/assets/img/` (1280×960, q≈78), заменить содержимое `<figure>` на `<img src="assets/img/…" width="1280" height="960" alt="…" loading="lazy">` (плашек с названием на фото нет — название только в `data-caption`), убрать класс `is-placeholder`, при необходимости задать `--focus` (например, `--focus: 50% 60%`) и поправить `data-caption`. Точки и счётчик пересчитываются сами.
 
 ## Типографика (переносы)
 

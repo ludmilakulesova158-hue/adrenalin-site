@@ -54,8 +54,7 @@
     var dots = [];
 
     function captionOf(slide) {
-      var cap = slide.querySelector('.hero-slide__cap');
-      return (slide.getAttribute('data-caption') || (cap ? cap.textContent.trim() : '')).trim();
+      return (slide.getAttribute('data-caption') || '').trim();
     }
 
     function render() {
