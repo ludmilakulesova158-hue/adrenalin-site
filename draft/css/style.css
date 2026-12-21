@@ -641,33 +641,6 @@ button {
   min-height: 54px;
 }
 
-.hero__rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 14px;
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-
-.hero__rating svg {
-  flex: none;
-}
-
-.hero__rating:hover {
-  color: var(--green-700);
-}
-
-.hero__rating:hover span {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* Медиа-колонка: солнце, слайдер, наклейка */
 
 .hero__media {
