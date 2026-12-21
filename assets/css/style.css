@@ -906,7 +906,7 @@ button {
 .about__head {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
+  align-items: start;
   column-gap: var(--col-gap);
   row-gap: 18px;
 }
@@ -957,7 +957,7 @@ button {
 .about__lead {
   grid-column: 3 / -1;
   max-width: none;
-  padding-bottom: 3px;
+  padding-bottom: 0;
 }
 
 .about__lead-line {
@@ -1565,6 +1565,23 @@ html.lightbox-open {
   }
 }
 
+@media (max-width: 1099.98px) {
+  .about__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .about__heading,
+  .about__lead {
+    grid-column: auto;
+  }
+
+  .about__lead {
+    max-width: 660px;
+    padding-bottom: 0;
+  }
+}
+
 @media (max-width: 1023.98px) {
   .hero {
     padding-bottom: clamp(92px, 12vw, 122px);
@@ -1600,21 +1617,6 @@ html.lightbox-open {
 
   .slider {
     --tilt: 0.9deg;
-  }
-
-  .about__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .about__heading,
-  .about__lead {
-    grid-column: auto;
-  }
-
-  .about__lead {
-    max-width: 660px;
-    padding-bottom: 0;
   }
 
   .about-facts {
