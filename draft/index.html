@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -187,65 +187,104 @@
     <!-- ============ О КЛУБЕ ============ -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container">
-        <div class="about__top">
-          <div class="about__intro">
-            <p class="eyebrow eyebrow--green">О клубе</p>
-            <h2 class="section-title about__title" id="about-title">Играем в Витино <span class="about__title-mark">круглый год</span></h2>
-            <p class="lead about__lead">Лазертаг-клуб «Адреналин» — открытая площадка в Витино. Летом собираемся в беседке, в холода — в тёплом вагончике с печкой. Играем командами с 6 лет, а большие классы и компании делим на группы.</p>
+        <div class="about__head">
+          <div class="about__heading">
+            <h2 class="about__title" id="about-title">О клубе</h2>
+            <h3 class="about__tagline">Играем в Витино <span class="about__title-mark">круглый год</span></h3>
           </div>
-
-          <div class="about__gallery" role="group" aria-label="Фотографии клуба">
-            <figure class="about-photo about-photo--game">
-              <img src="assets/img/about-game.webp" width="900" height="1200" alt="Два игрока с лазерными бластерами на площадке у покрышек" loading="lazy" decoding="async">
-              <figcaption><span class="about-photo__dot"></span>На площадке</figcaption>
-            </figure>
-            <figure class="about-photo about-photo--gazebo">
-              <img src="assets/img/about-gazebo.webp" width="900" height="1200" alt="Дети за столом в беседке под зелёным навесом" loading="lazy" decoding="async">
-              <figcaption><span class="about-photo__dot"></span>Беседка</figcaption>
-            </figure>
-            <figure class="about-photo about-photo--wagon">
-              <img src="assets/img/about-wagon.webp" width="900" height="1200" alt="Внутри вагончика: стол с настольными играми, диванчики и телевизор" loading="lazy" decoding="async">
-              <figcaption><span class="about-photo__dot"></span>Вагончик с печкой</figcaption>
-            </figure>
-            <figure class="about-photo about-photo--stove">
-              <img src="assets/img/about-stove.webp" width="900" height="1200" alt="Кирпичная печь с решёткой для мангала" loading="lazy" decoding="async">
-              <figcaption><span class="about-photo__dot"></span>Печь</figcaption>
-            </figure>
-          </div>
+          <p class="lead about__lead">Лазертаг-клуб «Адреналин» — открытая площадка в Витино. Летом собираемся в беседке, в холода — в тёплом вагончике с печкой. Играем командами с <span class="nw">6 лет</span>, а большие классы и компании делим на группы.</p>
         </div>
 
-        <ul class="about-cards" aria-label="Что важно знать о клубе">
-          <li class="about-card">
-            <span class="about-card__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="17.4" cy="6.6" r="2.5" stroke="#C8911A" stroke-width="2"/><path d="M3 19.4c2.8-3 5.3-3 7.7-.4M10.7 19.4c3-3.6 6.3-3.9 10.3-1.2" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/><path d="M2.8 19.4h18.4" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <h3 class="about-card__title">Открытая площадка в Витино</h3>
-            <p class="about-card__text">Укрытия, покрышки и окоп под открытым небом. На площадке <span class="nw">18 комплектов</span>, а большие классы и компании делим на группы.</p>
-          </li>
-          <li class="about-card">
-            <span class="about-card__ico about-card__ico--sky" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 5.3 5.9v5c0 4.2 2.6 7.5 6.7 9.8 4.1-2.3 6.7-5.6 6.7-9.8v-5L12 3Z" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="m8.9 11.9 2.2 2.2 4-4.3" stroke="#1F5C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 class="about-card__title">Без боли и синяков</h3>
-            <p class="about-card__text">Только лазерные лучи и датчики попаданий — никакого физического воздействия. Играем с 6 лет.</p>
-          </li>
-          <li class="about-card">
-            <span class="about-card__ico about-card__ico--sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6.2 21V3.8" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/><path d="M6.2 5.2c3.2-1.6 5.5 1.2 8.6-.1l2.6-1v7.2c-2.3 1.4-4.6 1.8-7 .7-1.4-.6-2.8-.8-4.2-.5V5.2Z" fill="#FFD866" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <h3 class="about-card__title">Сценарии на выбор</h3>
-            <p class="about-card__text">Командный бой, захват контрольной точки, закладка бомбы и другие сценарии — список пополняем к сезону.</p>
-          </li>
-          <li class="about-card">
-            <span class="about-card__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5.2 19.2v-5.4M10 19.2V8.6M14.8 19.2v-7.6M19.6 19.2V5.2" stroke="#2F6338" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-            <h3 class="about-card__title">Статистика и звук</h3>
-            <p class="about-card__text">После игры видно место среди игроков, сколько раз ты убил и сколько раз убили тебя, точность попадания и награды — например, за двойное убийство или раунд без ранения. Голосовые подсказки сообщают о попадании, выбывании и перезарядке.</p>
-          </li>
-          <li class="about-card">
-            <span class="about-card__ico about-card__ico--sky" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="9.2" cy="8.4" r="3.1" stroke="#1F5C82" stroke-width="2"/><path d="M3.4 19.6c.6-3.2 2.9-5.1 5.8-5.1s5.2 1.9 5.8 5.1" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><path d="M15.5 5.7a2.9 2.9 0 0 1 0 5.4M17.8 14.9c1.5.7 2.6 2.2 2.9 4.2" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <h3 class="about-card__title">Инструкторы рядом</h3>
-            <p class="about-card__text">Проводят инструктаж перед игрой, а в бою помогают и подсказывают.</p>
-          </li>
-          <li class="about-card">
-            <span class="about-card__ico about-card__ico--wood" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.4c.9 2.6 4.2 4.6 4.2 8.6 0 3.5-1.9 5.8-4.2 6.9-2.3-1.1-4.2-3.4-4.2-6.9 0-4 3.3-6 4.2-8.6Z" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/><path d="M12 19.2c-1.1-.7-1.8-1.7-1.8-3 0-1.3.8-2.3 1.8-3.5 1 1.2 1.8 2.2 1.8 3.5 0 1.3-.7 2.3-1.8 3Z" fill="#FFD866" stroke="#B5502E" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-            <h3 class="about-card__title">Круглый год и мангал</h3>
-            <p class="about-card__text">Летом — беседка, в холод — тёплый вагончик с печкой. Мангал есть, а решётку, уголь и розжиг привозите свои. Чай погреем по просьбе.</p>
-          </li>
-        </ul>
+        <div class="about__gallery" role="group" aria-label="Фотографии клуба">
+          <figure class="about-photo about-photo--game">
+            <img src="assets/img/about-game.webp" width="900" height="1200" alt="Два игрока с лазерными бластерами на площадке у покрышек" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>На площадке</figcaption>
+          </figure>
+          <figure class="about-photo about-photo--gazebo">
+            <img src="assets/img/about-gazebo.webp" width="900" height="1200" alt="Дети за столом в беседке под зелёным навесом" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Беседка</figcaption>
+          </figure>
+          <figure class="about-photo about-photo--wagon">
+            <img src="assets/img/about-wagon.webp" width="900" height="1200" alt="Внутри вагончика: стол с настольными играми, диванчики и телевизор" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Вагончик с печкой</figcaption>
+          </figure>
+          <figure class="about-photo about-photo--stove">
+            <img src="assets/img/about-stove.webp" width="900" height="1200" alt="Кирпичная печь с решёткой для мангала" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Печь</figcaption>
+          </figure>
+          <!-- Временный кадр: заменить на фото мангала, когда Юлия пришлёт его. -->
+          <figure class="about-photo about-photo--games">
+            <img src="assets/img/about-games.webp" width="900" height="1200" alt="Стол в вагончике с настольными играми: лабиринт, шашки, головоломки и деревянные фигурки" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Настольные игры</figcaption>
+          </figure>
+          <figure class="about-photo about-photo--hide">
+            <img src="assets/img/about-game-2.webp" width="900" height="1200" alt="Юный игрок с лазерным бластером выглядывает из-за большой деревянной катушки" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>В укрытии</figcaption>
+          </figure>
+          <figure class="about-photo about-photo--play">
+            <img src="assets/img/about-game-3.webp" width="900" height="1200" alt="Мальчик в шлеме с лазерным бластером на площадке среди укрытий" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>На игре</figcaption>
+          </figure>
+          <figure class="about-photo about-photo--tires">
+            <img src="assets/img/about-game-4.webp" width="900" height="1200" alt="Юный игрок с лазерным бластером за стопкой покрышек" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>За покрышками</figcaption>
+          </figure>
+        </div>
+
+        <div class="about-facts">
+          <div class="about-facts__col">
+            <h3 class="about-facts__head">На площадке</h3>
+            <ul class="about-facts__list">
+              <li class="about-fact">
+                <span class="about-fact__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="17.4" cy="6.6" r="2.5" stroke="#C8911A" stroke-width="2"/><path d="M3 19.4c2.8-3 5.3-3 7.7-.4M10.7 19.4c3-3.6 6.3-3.9 10.3-1.2" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/><path d="M2.8 19.4h18.4" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Открытая площадка в Витино</h4>
+                  <p class="about-fact__text">Укрытия, покрышки и окоп под открытым небом. На площадке <span class="nw">18 комплектов</span>, а большие классы и компании делим на группы.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 5.3 5.9v5c0 4.2 2.6 7.5 6.7 9.8 4.1-2.3 6.7-5.6 6.7-9.8v-5L12 3Z" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="m8.9 11.9 2.2 2.2 4-4.3" stroke="#1F5C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Без боли и синяков</h4>
+                  <p class="about-fact__text">Только лазерные лучи и датчики попаданий — никакого физического воздействия. Играем с 6 лет.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--wood" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3.4c.9 2.6 4.2 4.6 4.2 8.6 0 3.5-1.9 5.8-4.2 6.9-2.3-1.1-4.2-3.4-4.2-6.9 0-4 3.3-6 4.2-8.6Z" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/><path d="M12 19.2c-1.1-.7-1.8-1.7-1.8-3 0-1.3.8-2.3 1.8-3.5 1 1.2 1.8 2.2 1.8 3.5 0 1.3-.7 2.3-1.8 3Z" fill="#FFD866" stroke="#B5502E" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Круглый год и мангал</h4>
+                  <p class="about-fact__text">Летом — беседка, в холод — тёплый вагончик с печкой. Мангал есть, а решётку, уголь и розжиг привозите свои. Чай погреем по просьбе.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="about-facts__col">
+            <h3 class="about-facts__head">В игре</h3>
+            <ul class="about-facts__list">
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--sun" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6.2 21V3.8" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/><path d="M6.2 5.2c3.2-1.6 5.5 1.2 8.6-.1l2.6-1v7.2c-2.3 1.4-4.6 1.8-7 .7-1.4-.6-2.8-.8-4.2-.5V5.2Z" fill="#FFD866" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Сценарии на выбор</h4>
+                  <p class="about-fact__text">Командный бой, захват контрольной точки, закладка бомбы и другие сценарии — список пополняем к сезону.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5.2 19.2v-5.4M10 19.2V8.6M14.8 19.2v-7.6M19.6 19.2V5.2" stroke="#2F6338" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Статистика и звук</h4>
+                  <p class="about-fact__text">После игры видно место среди игроков, сколько раз ты убил и сколько раз убили тебя, точность попадания и награды — например, за двойное убийство или раунд без ранения. Голосовые подсказки сообщают о попадании, выбывании и перезарядке.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9.2" cy="8.4" r="3.1" stroke="#1F5C82" stroke-width="2"/><path d="M3.4 19.6c.6-3.2 2.9-5.1 5.8-5.1s5.2 1.9 5.8 5.1" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><path d="M15.5 5.7a2.9 2.9 0 0 1 0 5.4M17.8 14.9c1.5.7 2.6 2.2 2.9 4.2" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Инструкторы рядом</h4>
+                  <p class="about-fact__text">Проводят инструктаж перед игрой, а в бою помогают и подсказывают.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 

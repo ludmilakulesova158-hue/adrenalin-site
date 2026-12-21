@@ -938,19 +938,31 @@ button {
     #EEF4E4;
 }
 
-.about__top {
+/* Шапка блока: крупный «О клубе» + подзаголовок слева, лид справа */
+.about__head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
-  align-items: center;
-  gap: clamp(28px, 4vw, 56px);
-}
-
-.about__intro {
-  max-width: 620px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 18px clamp(28px, 4vw, 56px);
 }
 
 .about__title {
-  margin-top: 14px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.5rem + 3.4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.about__tagline {
+  margin-top: 12px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.05rem + 1.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .about__title-mark {
@@ -974,19 +986,18 @@ button {
 }
 
 .about__lead {
-  max-width: 34em;
-  margin-top: 18px;
+  max-width: 32em;
+  padding-bottom: 3px;
 }
 
-/* Фотоколлаж 2×2 в белых рамках */
+/* Фото-стена: 4×2 на десктопе и планшете, 2×4 на мобильном */
 .about__gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 1.9vw, 24px) clamp(12px, 1.6vw, 20px);
   width: 100%;
-  max-width: 500px;
-  justify-self: end;
-  padding: 8px 6px;
+  margin-top: clamp(26px, 3.2vw, 42px);
+  padding: 4px 0 22px;
 }
 
 .about-photo {
@@ -1036,78 +1047,104 @@ button {
   background: #B5502E;
 }
 
-.about-photo--game {
-  transform: rotate(-1.8deg);
+.about-photo--games .about-photo__dot {
+  background: var(--sun-500);
 }
 
-.about-photo--gazebo {
-  transform: rotate(1.5deg) translateY(14px);
+.about-photo--play .about-photo__dot {
+  background: var(--wood-500);
 }
 
-.about-photo--wagon {
-  transform: rotate(1.2deg) translateY(-2px);
+.about-photo--tires .about-photo__dot {
+  background: var(--sky-400);
 }
 
-.about-photo--stove {
-  transform: rotate(-1.6deg) translateY(12px);
+.about-photo:nth-child(4n + 1) {
+  transform: rotate(-1.4deg);
 }
 
-/* Карточки «что важно знать» */
-.about-cards {
+.about-photo:nth-child(4n + 2) {
+  transform: translateY(16px) rotate(1.1deg);
+}
+
+.about-photo:nth-child(4n + 3) {
+  transform: rotate(1.2deg);
+}
+
+.about-photo:nth-child(4n + 4) {
+  transform: translateY(16px) rotate(-1.1deg);
+}
+
+/* Факты о клубе: две смысловые колонки без карточек */
+.about-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: clamp(38px, 4.4vw, 62px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 4.4vw, 68px);
+  margin-top: clamp(38px, 4.6vw, 66px);
 }
 
-.about-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 24px 24px 26px;
-  border: 1px solid rgba(0, 49, 83, 0.06);
-  border-radius: var(--r-md);
-  background: #fff;
-  box-shadow: 0 24px 44px -34px rgba(42, 70, 32, 0.55);
+.about-facts__head {
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid rgba(0, 49, 83, 0.16);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-.about-card__ico {
+.about-facts__list {
+  margin-top: 4px;
+}
+
+.about-fact {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid rgba(0, 49, 83, 0.1);
+}
+
+.about-fact:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.about-fact__ico {
   display: grid;
   place-items: center;
-  flex: none;
   width: 46px;
   height: 46px;
   border-radius: 50%;
   background: var(--green-100);
 }
 
-.about-card__ico svg {
+.about-fact__ico--sky {
+  background: var(--sky-100);
+}
+
+.about-fact__ico--sun {
+  background: var(--sun-100);
+}
+
+.about-fact__ico--wood {
+  background: var(--wood-100);
+}
+
+.about-fact__ico svg {
   width: 24px;
   height: 24px;
 }
 
-.about-card__ico--sky {
-  background: var(--sky-100);
-}
-
-.about-card__ico--sun {
-  background: var(--sun-100);
-}
-
-.about-card__ico--wood {
-  background: var(--wood-100);
-}
-
-.about-card__title {
-  margin-top: 16px;
-  font-size: 1.12rem;
+.about-fact__title {
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 
-.about-card__text {
-  margin-top: 8px;
+.about-fact__text {
+  margin-top: 7px;
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
@@ -1359,22 +1396,20 @@ button {
     transform: rotate(0.9deg);
   }
 
-  .about__top {
+  .about__head {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+    gap: 16px;
   }
 
-  .about__intro {
+  .about__lead {
     max-width: 660px;
+    padding-bottom: 0;
   }
 
-  .about__gallery {
-    max-width: 560px;
-    justify-self: start;
-  }
-
-  .about-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .about-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    max-width: 660px;
   }
 
   .draft-steps {
@@ -1394,6 +1429,29 @@ button {
 
   .about {
     scroll-margin-top: 70px;
+  }
+
+  .about__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    margin-top: 24px;
+    padding-bottom: 16px;
+  }
+
+  .about-photo:nth-child(4n + 1) {
+    transform: rotate(-1.1deg);
+  }
+
+  .about-photo:nth-child(4n + 2) {
+    transform: translateY(10px) rotate(0.9deg);
+  }
+
+  .about-photo:nth-child(4n + 3) {
+    transform: rotate(1deg);
+  }
+
+  .about-photo:nth-child(4n + 4) {
+    transform: translateY(10px) rotate(-0.9deg);
   }
 
   .slider {
@@ -1486,18 +1544,14 @@ button {
     left: 12px;
   }
 
-  .about__title {
-    margin-top: 12px;
-  }
-
-  .about__lead {
-    margin-top: 14px;
+  .about__tagline {
+    margin-top: 8px;
   }
 
   .about__gallery {
-    max-width: 460px;
-    gap: 14px 12px;
-    padding: 6px 4px;
+    gap: 12px 10px;
+    margin-top: 22px;
+    padding-bottom: 14px;
   }
 
   .about-photo {
@@ -1512,33 +1566,36 @@ button {
   .about-photo figcaption {
     gap: 6px;
     padding: 7px 3px 0;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 
-  .about-photo--game {
-    transform: rotate(-1.4deg);
+  .about-facts {
+    margin-top: 32px;
+    gap: 26px;
   }
 
-  .about-photo--gazebo {
-    transform: rotate(1.2deg);
+  .about-facts__head {
+    padding-bottom: 11px;
   }
 
-  .about-photo--wagon {
-    transform: rotate(1deg);
+  .about-fact {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 13px;
+    padding: 17px 0 19px;
   }
 
-  .about-photo--stove {
-    transform: rotate(-1.4deg);
+  .about-fact__ico {
+    width: 42px;
+    height: 42px;
   }
 
-  .about-cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin-top: 34px;
+  .about-fact__ico svg {
+    width: 22px;
+    height: 22px;
   }
 
-  .about-card {
-    padding: 20px 20px 22px;
+  .about-fact__title {
+    font-size: 1.04rem;
   }
 
   .ph::before {
