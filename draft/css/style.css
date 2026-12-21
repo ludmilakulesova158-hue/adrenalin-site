@@ -506,6 +506,7 @@ button {
 .hero__dot {
   position: absolute;
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .hero__dot--1 {
@@ -516,9 +517,20 @@ button {
   background: var(--sun-400);
 }
 
+.hero__dot--2 {
+  left: clamp(12px, calc((100vw - 1304px) / 4 + 12px), 50px);
+  top: 47%;
+  width: 9px;
+  height: 9px;
+  background: var(--sky-400);
+  opacity: 0.85;
+}
+
+/* Зелёная точка и прицел живут внутри .hero__media и привязаны к карточке слайдера */
 .hero__dot--3 {
-  left: 48%;
-  bottom: 22%;
+  left: calc(-1 * clamp(40px, 5.6vw, 82px));
+  bottom: 22px;
+  z-index: 0;
   width: 17px;
   height: 17px;
   background: var(--green-200);
@@ -526,12 +538,14 @@ button {
 
 .hero__doodle {
   position: absolute;
-  left: 49%;
-  top: 54%;
+  top: 59%;
+  left: clamp(-84px, -5.9vw, -56px);
+  z-index: 0;
   width: clamp(84px, 7.2vw, 116px);
   height: auto;
   opacity: 0.38;
   transform: rotate(-10deg);
+  pointer-events: none;
 }
 
 .hero__inner {
@@ -1367,9 +1381,31 @@ button {
     max-width: 640px;
   }
 
-  .hero__doodle,
   .hero__dot--1 {
-    display: none;
+    left: auto;
+    top: 16px;
+    right: 9%;
+    opacity: 0.6;
+  }
+
+  .hero__dot--2 {
+    left: 7%;
+    top: 24px;
+    opacity: 0.6;
+  }
+
+  .hero__dot--3 {
+    left: 4px;
+    bottom: -27px;
+    opacity: 0.6;
+  }
+
+  .hero__doodle {
+    top: -26px;
+    left: auto;
+    right: 2%;
+    width: clamp(56px, 8.4vw, 76px);
+    opacity: 0.36;
   }
 
   .slider {
