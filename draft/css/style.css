@@ -548,19 +548,13 @@ button {
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  grid-template-areas:
-    "intro media"
-    "actions media"
-    "facts facts";
-  grid-template-rows: auto 1fr auto;
-  align-items: start;
-  column-gap: clamp(28px, 4vw, 58px);
+  align-items: center;
+  gap: clamp(28px, 4vw, 58px);
 }
 
-.hero__intro {
+.hero__content {
   position: relative;
   z-index: 2;
-  grid-area: intro;
   max-width: 620px;
 }
 
@@ -599,19 +593,20 @@ button {
   margin-top: 20px;
 }
 
-.hero-facts {
-  grid-area: facts;
+.hero-bullets {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 28px;
-  margin-top: 34px;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-bullets--club {
+  margin-top: 10px;
 }
 
 .hero-bullet {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   color: var(--ink);
   font-size: var(--text-body);
@@ -625,6 +620,7 @@ button {
   flex: none;
   width: 24px;
   height: 24px;
+  margin-top: -1px;
   border-radius: 50%;
   background: var(--green-100);
 }
@@ -647,7 +643,6 @@ button {
 }
 
 .hero__actions {
-  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -663,8 +658,6 @@ button {
 .hero__media {
   position: relative;
   z-index: 1;
-  grid-area: media;
-  align-self: center;
   justify-self: end;
   width: 100%;
   max-width: 600px;
@@ -1196,29 +1189,16 @@ button {
 
   .hero__inner {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "intro"
-      "facts"
-      "actions"
-      "media";
-    grid-template-rows: auto;
+    gap: 36px;
   }
 
-  .hero__intro {
+  .hero__content {
     max-width: 660px;
-  }
-
-  .hero-facts {
-    justify-content: flex-start;
-    gap: 8px 20px;
-    max-width: 600px;
-    margin-top: 18px;
   }
 
   .hero__media {
     justify-self: center;
     max-width: 640px;
-    margin-top: 36px;
   }
 
   .hero__doodle {
@@ -1294,9 +1274,13 @@ button {
     margin-top: 16px;
   }
 
-  .hero-facts {
-    gap: 8px 18px;
+  .hero-bullets {
     margin-top: 16px;
+    gap: 8px;
+  }
+
+  .hero-bullets--club {
+    margin-top: 8px;
   }
 
   .hero__actions {

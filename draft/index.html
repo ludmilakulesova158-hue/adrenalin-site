@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -88,37 +88,40 @@
       </div>
 
       <div class="container hero__inner">
-        <div class="hero__intro">
+        <div class="hero__content">
           <h1 class="hero__title" id="hero-title">Лазертаг на свежем воздухе <span class="hero__title-mark">в Витино</span></h1>
 
           <p class="lead hero__lead">Дни рождения, выпускные классы и корпоративы на открытой площадке.</p>
-        </div>
 
-        <ul class="hero-facts" aria-label="Условия на площадке">
-          <li class="hero-bullet">
-            <span class="hero-bullet__ico hero-bullet__ico--sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.4" fill="#E3AC25"/><g stroke="#C98F12" stroke-width="2" stroke-linecap="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></svg></span>
-            <span>Летом — беседка.</span>
-          </li>
-          <li class="hero-bullet">
-            <span class="hero-bullet__ico hero-bullet__ico--wood" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20h-5.2v-5.2H9.2V20H4v-8.5Z" stroke="#6B4A2D" stroke-width="2" stroke-linejoin="round"/><path d="M16.4 8.4c.9-1 .2-2 .7-3M19 10c.9-1 .2-2 .7-3" stroke="#B5502E" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg></span>
-            <span>В холод — тёплый вагончик с печкой.</span>
-          </li>
-          <li class="hero-bullet">
-            <span class="hero-bullet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.4" r="3.4" stroke="#2F6338" stroke-width="2"/><path d="M4.6 20c.7-3.8 3.6-6 7.4-6s6.7 2.2 7.4 6" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <span>от 6 лет</span>
-          </li>
-          <li class="hero-bullet">
-            <span class="hero-bullet__ico hero-bullet__ico--sky" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.6" r="3" stroke="#1F5C82" stroke-width="2"/><path d="M3 19c.6-3 2.7-4.8 5.8-4.8 1.6 0 3 .5 4 1.4M15.6 12.8c2.6 0 4.6 1.8 5.2 4.9" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><circle cx="16.4" cy="8.8" r="2.4" stroke="#1F5C82" stroke-width="2"/></svg></span>
-            <span>до 18 игроков</span>
-          </li>
-        </ul>
+          <ul class="hero-bullets" aria-label="Условия на площадке">
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico hero-bullet__ico--sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.4" fill="#E3AC25"/><g stroke="#C98F12" stroke-width="2" stroke-linecap="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></svg></span>
+              <span>Летом — беседка.</span>
+            </li>
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico hero-bullet__ico--wood" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20h-5.2v-5.2H9.2V20H4v-8.5Z" stroke="#6B4A2D" stroke-width="2" stroke-linejoin="round"/><path d="M16.4 8.4c.9-1 .2-2 .7-3M19 10c.9-1 .2-2 .7-3" stroke="#B5502E" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg></span>
+              <span>В холод — тёплый вагончик с печкой.</span>
+            </li>
+          </ul>
 
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="https://vk.ru/club225649604" target="_blank" rel="noopener">
-            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
-            Записаться в ВК
-          </a>
-          <a class="btn btn--ghost" href="#prices">Посмотреть цены</a>
+          <ul class="hero-bullets hero-bullets--club" aria-label="Коротко о клубе">
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.4" r="3.4" stroke="#2F6338" stroke-width="2"/><path d="M4.6 20c.7-3.8 3.6-6 7.4-6s6.7 2.2 7.4 6" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span>от 6 лет</span>
+            </li>
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico hero-bullet__ico--sky" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.6" r="3" stroke="#1F5C82" stroke-width="2"/><path d="M3 19c.6-3 2.7-4.8 5.8-4.8 1.6 0 3 .5 4 1.4M15.6 12.8c2.6 0 4.6 1.8 5.2 4.9" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><circle cx="16.4" cy="8.8" r="2.4" stroke="#1F5C82" stroke-width="2"/></svg></span>
+              <span>до 18 игроков</span>
+            </li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://vk.ru/club225649604" target="_blank" rel="noopener">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
+              Записаться в ВК
+            </a>
+            <a class="btn btn--ghost" href="#prices">Посмотреть цены</a>
+          </div>
         </div>
 
         <div class="hero__media">
