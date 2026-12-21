@@ -1,19 +1,23 @@
-﻿from PIL import Image, ImageEnhance
+﻿"""Готовит обработанные фото площадки для слайдера: 1280×960, WebP."""
 from pathlib import Path
-src = Path(r"D:\Projects\лазертаг\фото лето")
-out = Path(r"D:\Projects\лазертаг\adrenalin-site\draft\assets\img")
-out.mkdir(parents=True, exist_ok=True)
-mapping = {
-    "7dd42dff-99b1-49c1-b427-65bd32c3e1fc.jpg": "hero-shields",
-    "b257d235-c7f7-4e41-b45f-1abf6b24e359.jpg": "hero-field",
-    "077a58b6-99a1-406b-a471-7ab20881525f.jpg": "hero-trench",
-    "5a0172e9-fd00-45b0-919e-d2a2b7f627ee.jpg": "hero-tower",
-}
-for fn, name in mapping.items():
-    im = Image.open(src / fn).convert("RGB")
-    # gentle enhancement: a touch of contrast and saturation
-    im = ImageEnhance.Contrast(im).enhance(1.04)
-    im = ImageEnhance.Color(im).enhance(1.03)
-    im.save(out / f"{name}.webp", "WEBP", quality=78, method=6)
-    print(name, im.size, (out / f"{name}.webp").stat().st_size // 1024, "KB")
+from PIL import Image
 
+SRC = Path(r"D:\Projects\лазертаг\фото лето\обработанные фото")
+OUT = Path(r"D:\Projects\лазертаг\adrenalin-site\draft\assets\img")
+OUT.mkdir(parents=True, exist_ok=True)
+
+# файл клиента -> имя слайда
+mapping = {
+    "Пейнтбольная битва под открытым небом.png": "hero-shields",   # слайд 1: два игрока за щитами, небо
+    "Пейнтбольное поле под облачным небом.png": "hero-field",      # слайд 2: поле с покрышками и щитами
+    "Детская игра в пейнтбол на природе.png": "hero-trench",        # слайд 3: игроки на поле с окопом
+    "Пейнтбольное поле из жёлтого укрытия.png": "hero-tower",      # слайд 4: вид из-за жёлтого укрытия
+}
+
+for fn, name in mapping.items():
+    im = Image.open(SRC / fn).convert("RGB")
+    if im.size != (1280, 960):
+        im = im.resize((1280, 960), Image.LANCZOS)
+    out = OUT / f"{name}.webp"
+    im.save(out, "WEBP", quality=80, method=6)
+    print(f"{fn} -> {out.name}: {out.stat().st_size // 1024} KB")
