@@ -1033,13 +1033,6 @@ button {
   transform: none;
 }
 
-@media (hover: none) {
-  .about-photo__ico {
-    opacity: 0.95;
-    transform: none;
-  }
-}
-
 .about-photo__dot {
   flex: none;
   width: 7px;
