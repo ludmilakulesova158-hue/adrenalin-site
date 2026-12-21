@@ -519,7 +519,7 @@ button {
 
 .hero__dot--2 {
   right: calc(-1 * clamp(18px, 1.6vw, 26px));
-  top: 22%;
+  top: 63%;
   z-index: 0;
   width: 9px;
   height: 9px;
