@@ -247,13 +247,13 @@ button {
 
 .btn--ghost {
   background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(0, 49, 83, 0.16);
+  border-color: rgba(0, 49, 83, 0.26);
   color: var(--navy);
 }
 
 .btn--ghost:hover {
   background: #fff;
-  border-color: rgba(0, 49, 83, 0.34);
+  border-color: rgba(0, 49, 83, 0.44);
   transform: translateY(-2px);
   box-shadow: 0 14px 26px -18px rgba(0, 49, 83, 0.35);
 }
@@ -516,15 +516,6 @@ button {
   background: var(--sun-400);
 }
 
-.hero__dot--2 {
-  left: 3.5%;
-  top: 47%;
-  width: 9px;
-  height: 9px;
-  background: var(--sky-400);
-  opacity: 0.85;
-}
-
 .hero__dot--3 {
   left: 48%;
   bottom: 22%;
@@ -535,12 +526,12 @@ button {
 
 .hero__doodle {
   position: absolute;
-  left: 44.5%;
-  top: 47%;
-  width: clamp(84px, 7.6vw, 122px);
+  left: 49%;
+  top: 54%;
+  width: clamp(84px, 7.2vw, 116px);
   height: auto;
-  opacity: 0.5;
-  transform: rotate(-12deg);
+  opacity: 0.38;
+  transform: rotate(-10deg);
 }
 
 .hero__inner {
@@ -591,6 +582,7 @@ button {
 .hero__lead {
   max-width: 34em;
   margin-top: 20px;
+  text-wrap: balance;
 }
 
 .hero-bullets {
@@ -649,6 +641,33 @@ button {
   min-height: 54px;
 }
 
+.hero__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.hero__rating svg {
+  flex: none;
+}
+
+.hero__rating:hover {
+  color: var(--green-700);
+}
+
+.hero__rating:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Медиа-колонка: солнце, слайдер, наклейка */
 
 .hero__media {
@@ -672,13 +691,21 @@ button {
 }
 
 .slider {
+  --tilt: 1.3deg;
   position: relative;
   z-index: 1;
   padding: 10px 10px 8px;
   border-radius: var(--r-xl);
   background: #fff;
   box-shadow: var(--shadow-soft);
-  transform: rotate(1.3deg);
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slider:hover {
+    transform: translateY(-2px) rotate(var(--tilt));
+  }
 }
 
 .slider__viewport {
@@ -739,7 +766,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
 }
 
 .slider__dot {
@@ -749,7 +776,7 @@ button {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--sand-300);
+  background: #C3A472;
   cursor: pointer;
   transition: width 0.25s ease, background-color 0.2s ease;
 }
@@ -757,7 +784,11 @@ button {
 .slider__dot::before {
   content: "";
   position: absolute;
-  inset: -11px -5px;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 12px);
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .slider__dot:hover {
@@ -787,8 +818,8 @@ button {
 .slider__btn {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1.5px solid rgba(0, 49, 83, 0.14);
   border-radius: 50%;
@@ -1358,7 +1389,7 @@ button {
   }
 
   .slider {
-    transform: rotate(0.9deg);
+    --tilt: 0.9deg;
   }
 
   .about__head {
@@ -1420,7 +1451,7 @@ button {
   }
 
   .slider {
-    transform: none;
+    --tilt: 0deg;
   }
 
   .hero__sun {
@@ -1497,11 +1528,7 @@ button {
 
   .slider__ui {
     padding: 10px 6px 4px 12px;
-  }
-
-  .slider__btn {
-    width: 40px;
-    height: 40px;
+    gap: 10px;
   }
 
   .hero__badge {
@@ -1635,6 +1662,23 @@ button {
   .burger {
     width: 36px;
     height: 36px;
+  }
+
+  .hero__badge {
+    gap: 7px;
+    padding: 7px 12px 7px 7px;
+    border-radius: 13px;
+    font-size: 0.8rem;
+  }
+
+  .hero__badge-ico {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero__badge-ico svg {
+    width: 13px;
+    height: 13px;
   }
 }
 

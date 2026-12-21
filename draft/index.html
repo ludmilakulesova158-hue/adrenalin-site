@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -79,7 +79,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__deco" aria-hidden="true">
         <span class="hero__dot hero__dot--1"></span>
-        <span class="hero__dot hero__dot--2"></span>
         <span class="hero__dot hero__dot--3"></span>
         <svg class="hero__doodle" viewBox="0 0 120 120" fill="none">
           <circle cx="60" cy="60" r="44" stroke="#3F7A46" stroke-width="2.4" stroke-dasharray="4 10" stroke-linecap="round"/>
@@ -116,8 +115,15 @@
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
               Записаться в ВК
             </a>
-            <a class="btn btn--ghost" href="#prices">Посмотреть цены</a>
+            <a class="btn btn--ghost" href="#prices">Посмотреть цены
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13m-5.2-5.2L12 18l5.2-5.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
+
+          <a class="hero__rating" href="https://vk.ru/club225649604" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.93l-5.3 2.78 1.01-5.9L3.42 9.63l5.93-.86L12 3.4Z" fill="#F4C542"/></svg>
+            <span>5,0 в ВК · 17 отзывов</span>
+          </a>
         </div>
 
         <div class="hero__media">
@@ -138,7 +144,7 @@
                 <img src="assets/img/hero-tower.webp?v=2" width="1280" height="960" alt="Юный игрок с лазерным бластером за жёлтым укрытием, на заднем плане — поле с щитами и покрышками" loading="lazy" decoding="async">
               </figure>
 
-              <figure class="hero-slide" data-season="wagon" data-caption="Вагончик с печкой" style="--focus: 50% 66%">
+              <figure class="hero-slide" data-season="wagon" data-caption="Вагончик с печкой" style="--focus: 50% 76%">
                 <img src="assets/img/hero-wagon.webp?v=1" width="1086" height="1448" alt="Внутри вагончика: деревянные стены, стол с настольными играми, диванчики и телевизор" loading="lazy" decoding="async">
               </figure>
 
@@ -151,7 +157,7 @@
             <div class="slider__ui">
               <div class="slider__dots" role="group" aria-label="Выбор слайда"></div>
               <div class="slider__controls">
-                <span class="slider__counter" data-slider-counter aria-live="polite">1 / 5</span>
+                <span class="slider__counter" data-slider-counter>1 / 5</span>
                 <button class="slider__btn" type="button" data-slider-prev aria-label="Предыдущее фото">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
