@@ -518,8 +518,9 @@ button {
 }
 
 .hero__dot--2 {
-  left: clamp(12px, calc((100vw - 1304px) / 4 + 12px), 50px);
-  top: 47%;
+  right: calc(-1 * clamp(18px, 1.6vw, 26px));
+  top: 22%;
+  z-index: 0;
   width: 9px;
   height: 9px;
   background: var(--sky-400);
@@ -1381,31 +1382,16 @@ button {
     max-width: 640px;
   }
 
-  .hero__dot--1 {
-    left: auto;
-    top: 16px;
-    right: 9%;
-    opacity: 0.6;
-  }
-
-  .hero__dot--2 {
-    left: 7%;
-    top: 24px;
-    opacity: 0.6;
+  .hero__dot--1,
+  .hero__dot--2,
+  .hero__doodle {
+    display: none;
   }
 
   .hero__dot--3 {
     left: 4px;
     bottom: -27px;
     opacity: 0.6;
-  }
-
-  .hero__doodle {
-    top: -26px;
-    left: auto;
-    right: 2%;
-    width: clamp(56px, 8.4vw, 76px);
-    opacity: 0.36;
   }
 
   .slider {
