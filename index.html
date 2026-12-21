@@ -3,45 +3,324 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Лазертаг-клуб «Адреналин» — сайт скоро появится</title>
-  <meta name="description" content="Лазертаг-клуб «Адреналин» в д. Витино Ломоносовского района. Сайт скоро появится.">
+  <title>Лазертаг на свежем воздухе в Витино — лазертаг-клуб «Адреналин»</title>
+  <meta name="description" content="Лазертаг-клуб «Адреналин» в д. Витино Ломоносовского района: дни рождения, выпускные, классы и корпоративы на открытой площадке. Круглый год, от 6 лет.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FBF5E8">
   <link rel="icon" type="image/svg+xml" href="assets/brand/concept-1-sun-reticle-icon.svg">
-  <style>
-    @font-face{font-family:'Rubik';font-style:normal;font-weight:400 900;font-display:swap;src:url('assets/fonts/rubik-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-    @font-face{font-family:'Rubik';font-style:normal;font-weight:400 900;font-display:swap;src:url('assets/fonts/rubik-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-    @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url('assets/fonts/nunitosans-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-    @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url('assets/fonts/nunitosans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-    *,*::before,*::after{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;display:grid;place-items:center;padding:24px;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1.02rem;font-weight:500;line-height:1.45;color:#1F1F1F;background:radial-gradient(820px 520px at 92% 4%,rgba(255,214,102,.55),transparent 64%),radial-gradient(700px 480px at 4% 100%,rgba(197,224,172,.7),transparent 62%),#FBF5E8;overflow-x:hidden}
-    .card{width:min(100%,620px);padding:clamp(26px,5vw,48px);text-align:center;background:rgba(255,255,255,.78);border:1px solid rgba(0,49,83,.08);border-radius:36px;box-shadow:0 34px 70px -34px rgba(63,86,48,.45)}
-    .card__logo{width:min(100%,230px);height:auto;margin:0 auto}
-    h1{margin:22px 0 0;color:#003153;font-family:'Rubik',system-ui,sans-serif;font-weight:800;font-size:clamp(1.8rem,1.1rem+2.4vw,2.6rem);line-height:1.08;letter-spacing:-.03em}
-    p{margin:14px auto 0;max-width:34em;font-size:clamp(0.95rem,0.5vw + 0.85rem,1.125rem);line-height:1.55;font-weight:500;color:#1F1F1F}
-    .contacts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin-top:26px}
-    .phone{font-family:'Rubik',system-ui,sans-serif;font-weight:700;font-size:1.05rem;color:#1F1F1F;white-space:nowrap;cursor:text}
-    .vk{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;background:#3F7A46;color:#fff;font-family:'Rubik',system-ui,sans-serif;font-weight:600;font-size:.98rem;line-height:1;text-decoration:none;box-shadow:0 16px 30px -16px rgba(47,107,58,.75)}
-    .vk:hover{background:#2F6338}
-    .vk:focus-visible{outline:3px solid #F4C542;outline-offset:3px}
-    .vk svg{flex:none}
-    .note{margin-top:22px;font-size:.86rem;font-weight:600;line-height:1.4;color:#1F1F1F;opacity:.72}
-  </style>
+  <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
 </head>
-<body>
-  <main class="card">
-    <img class="card__logo" src="assets/brand/logo-emblem-512.png?v=7" width="512" height="512" alt="Лазертаг. Адреналин. Активный отдых">
-    <h1>Сайт скоро появится</h1>
-    <p>Лазертаг-клуб «Адреналин» в&nbsp;д.&nbsp;Витино Ломоносовского района: открытая площадка, игры круглый год, дни рождения, выпускные и&nbsp;корпоративы.</p>
-    <div class="contacts">
-      <span class="phone">+7&nbsp;(911)&nbsp;728-29-76</span>
-      <a class="vk" href="https://vk.ru/club225649604" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
-        Мы во&nbsp;ВКонтакте
+<body class="page">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Лазертаг-клуб «Адреналин» — на главную">
+        <img class="brand__logo" src="assets/brand/logo-emblem-128.png?v=7" width="60" height="60" alt="">
+        <span class="brand__text">
+          <span class="brand__kicker">Лазертаг-клуб</span>
+          <span class="brand__name">«Адреналин»</span>
+        </span>
       </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#about">О клубе</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <span class="header-phone">
+          <span class="header-phone__num">+7 (911) 728-29-76</span>
+        </span>
+        <a class="btn btn--vk btn--sm" href="https://vk.ru/club225649604" target="_blank" rel="noopener">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
+          <span>ВКонтакте</span>
+        </a>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
     </div>
-    <p class="note">Здесь появятся только готовые и&nbsp;утверждённые блоки сайта.</p>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu__nav" aria-label="Меню на телефоне">
+        <a href="#about">О клубе</a>
+      </nav>
+      <div class="mobile-menu__contacts">
+        <span class="header-phone header-phone--menu">
+          <span class="header-phone__num">+7 (911) 728-29-76</span>
+        </span>
+        <a class="btn btn--vk btn--sm" href="https://vk.ru/club225649604" target="_blank" rel="noopener">Мы во ВКонтакте</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__deco" aria-hidden="true">
+        <span class="hero__dot hero__dot--1"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">Лазертаг на свежем воздухе <span class="hero__title-mark">в Витино</span></h1>
+
+          <p class="lead hero__lead">Дни рождения, выпускные классы<br>и корпоративы на открытой площадке.</p>
+
+          <ul class="hero-bullets" aria-label="Условия на площадке">
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico hero-bullet__ico--sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.4" fill="#E3AC25"/><g stroke="#C98F12" stroke-width="2" stroke-linecap="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></svg></span>
+              <span>Летом — беседка.</span>
+            </li>
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico hero-bullet__ico--wood" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20h-5.2v-5.2H9.2V20H4v-8.5Z" stroke="#6B4A2D" stroke-width="2" stroke-linejoin="round"/><path d="M16.4 8.4c.9-1 .2-2 .7-3M19 10c.9-1 .2-2 .7-3" stroke="#B5502E" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg></span>
+              <span>В холод — тёплый вагончик с печкой.</span>
+            </li>
+          </ul>
+
+          <ul class="hero-bullets hero-bullets--club" aria-label="Коротко о клубе">
+            <li class="hero-bullet">
+              <span class="hero-bullet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.4" r="3.4" stroke="#2F6338" stroke-width="2"/><path d="M4.6 20c.7-3.8 3.6-6 7.4-6s6.7 2.2 7.4 6" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span>от 6 лет</span>
+            </li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://vk.ru/club225649604" target="_blank" rel="noopener">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
+              Записаться в ВК
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <span class="hero__sun" aria-hidden="true"></span>
+          <span class="hero__dot hero__dot--2" aria-hidden="true"></span>
+          <svg class="hero__doodle" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="44" stroke="#3F7A46" stroke-width="2.4" stroke-dasharray="4 10" stroke-linecap="round"/>
+            <path d="M60 32v56M32 60h56" stroke="#3F7A46" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span class="hero__dot hero__dot--3" aria-hidden="true"></span>
+
+          <div class="slider" data-slider aria-roledescription="карусель" aria-label="Фотографии площадки">
+            <div class="slider__viewport" data-slider-viewport>
+              <figure class="hero-slide is-active" data-season="summer" data-caption="Лето на площадке" style="--focus: 52% 46%">
+                <img src="assets/img/hero-shields.webp?v=2" width="1280" height="960" alt="Два игрока в камуфляже выглядывают из-за зелёного и коричневого щитов на солнечной поляне" fetchpriority="high" decoding="async">
+              </figure>
+              <figure class="hero-slide" data-season="summer" data-caption="Поле и укрытия" style="--focus: 50% 55%">
+                <img src="assets/img/hero-field.webp?v=2" width="1280" height="960" alt="Открытая площадка в Витино: разноцветные щиты, покрышки и деревянные укрытия на зелёном поле" loading="lazy" decoding="async">
+              </figure>
+              <figure class="hero-slide" data-season="summer" data-caption="Окоп и укрытия" style="--focus: 50% 50%">
+                <img src="assets/img/hero-trench.webp?v=2" width="1280" height="960" alt="Два игрока с лазерными бластерами на площадке с окопом, укрытиями и лесом на горизонте" loading="lazy" decoding="async">
+              </figure>
+              <figure class="hero-slide" data-season="summer" data-caption="Жёлтое укрытие" style="--focus: 50% 42%">
+                <img src="assets/img/hero-tower.webp?v=2" width="1280" height="960" alt="Юный игрок с лазерным бластером за жёлтым укрытием, на заднем плане — поле с щитами и покрышками" loading="lazy" decoding="async">
+              </figure>
+
+              <figure class="hero-slide" data-season="wagon" data-caption="Вагончик с печкой" style="--focus: 50% 76%">
+                <img src="assets/img/hero-wagon.webp?v=1" width="1086" height="1448" alt="Внутри вагончика: деревянные стены, стол с настольными играми, диванчики и телевизор" loading="lazy" decoding="async">
+              </figure>
+
+              <p class="hero__badge">
+                <span class="hero__badge-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.4 4.3L19 6.6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Без боли и синяков
+              </p>
+            </div>
+
+            <div class="slider__ui">
+              <div class="slider__dots" role="group" aria-label="Выбор слайда"></div>
+              <div class="slider__controls">
+                <span class="slider__counter" data-slider-counter>1 / 5</span>
+                <button class="slider__btn" type="button" data-slider-prev aria-label="Предыдущее фото">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="slider__btn" type="button" data-slider-next aria-label="Следующее фото">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__hills" aria-hidden="true">
+        <svg viewBox="0 0 1440 128" preserveAspectRatio="none" focusable="false">
+          <path d="M0 68 C210 14 420 104 720 58 C980 18 1200 86 1440 44 L1440 128 L0 128 Z" fill="#DCEBCB"/>
+          <path d="M0 98 C250 56 500 122 800 88 C1060 58 1270 104 1440 80 L1440 128 L0 128 Z" fill="#EEF4E4"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ О КЛУБЕ ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__head">
+          <div class="about__heading">
+            <h2 class="about__title" id="about-title">О клубе</h2>
+            <h3 class="about__tagline">Играем в Витино <span class="about__title-mark">круглый год</span></h3>
+          </div>
+          <p class="lead about__lead">
+            <span class="about__lead-line">Лазертаг-клуб «Адреналин» — открытая площадка в Витино.</span>
+            <span class="about__lead-line">Летом собираемся в беседке,<br>в холода — в тёплом вагончике с печкой.</span>
+            <span class="about__lead-line">Играем командами с <span class="nw">6 лет</span>,<br>а большие классы и компании делим на группы.</span>
+          </p>
+        </div>
+
+        <div class="about__gallery" role="group" aria-label="Фотографии клуба">
+          <figure class="about-photo about-photo--game">
+            <img src="assets/img/about-game.webp" width="900" height="1200" alt="Два игрока с лазерными бластерами на площадке у покрышек" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>На площадке</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: На площадке">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <figure class="about-photo about-photo--gazebo">
+            <img src="assets/img/about-gazebo.webp" width="900" height="1200" alt="Дети за столом в беседке под зелёным навесом" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Беседка</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Беседка">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <figure class="about-photo about-photo--wagon">
+            <img src="assets/img/about-wagon.webp" width="900" height="1200" alt="Внутри вагончика: стол с настольными играми, диванчики и телевизор" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Вагончик с печкой</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Вагончик с печкой">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <figure class="about-photo about-photo--stove">
+            <img src="assets/img/about-stove.webp" width="900" height="1200" alt="Кирпичная печь с решёткой для мангала" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Печь</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Печь">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <!-- Временный кадр: заменить на фото мангала, когда Юлия пришлёт его. -->
+          <figure class="about-photo about-photo--games">
+            <img src="assets/img/about-games.webp" width="900" height="1200" alt="Стол в вагончике с настольными играми: лабиринт, шашки, головоломки и деревянные фигурки" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>Настольные игры</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Настольные игры">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <figure class="about-photo about-photo--hide">
+            <img src="assets/img/about-game-2.webp" width="900" height="1200" alt="Юный игрок с лазерным бластером выглядывает из-за большой деревянной катушки" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>В укрытии</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: В укрытии">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <figure class="about-photo about-photo--play">
+            <img src="assets/img/about-game-3.webp" width="900" height="1200" alt="Мальчик в шлеме с лазерным бластером на площадке среди укрытий" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>На игре</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: На игре">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+          <figure class="about-photo about-photo--tires">
+            <img src="assets/img/about-game-4.webp" width="900" height="1200" alt="Юный игрок с лазерным бластером за стопкой покрышек" loading="lazy" decoding="async">
+            <figcaption><span class="about-photo__dot"></span>За покрышками</figcaption>
+            <button class="about-photo__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: За покрышками">
+              <span class="about-photo__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+          </figure>
+        </div>
+
+        <div class="about-facts">
+          <div class="about-facts__col">
+            <h3 class="about-facts__head">На площадке</h3>
+            <ul class="about-facts__list">
+              <li class="about-fact">
+                <span class="about-fact__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="17.4" cy="6.6" r="2.5" stroke="#C8911A" stroke-width="2"/><path d="M3 19.4c2.8-3 5.3-3 7.7-.4M10.7 19.4c3-3.6 6.3-3.9 10.3-1.2" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/><path d="M2.8 19.4h18.4" stroke="#2F6338" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Открытая площадка в Витино</h4>
+                  <p class="about-fact__text">Укрытия, покрышки и окоп под открытым небом. На площадке <span class="nw">18 комплектов</span>, а большие классы и компании делим на группы.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 5.3 5.9v5c0 4.2 2.6 7.5 6.7 9.8 4.1-2.3 6.7-5.6 6.7-9.8v-5L12 3Z" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="m8.9 11.9 2.2 2.2 4-4.3" stroke="#1F5C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Без боли и синяков</h4>
+                  <p class="about-fact__text">Только лазерные лучи и датчики попаданий — никакого физического воздействия. Играем с 6 лет.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--wood" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3.4c.9 2.6 4.2 4.6 4.2 8.6 0 3.5-1.9 5.8-4.2 6.9-2.3-1.1-4.2-3.4-4.2-6.9 0-4 3.3-6 4.2-8.6Z" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/><path d="M12 19.2c-1.1-.7-1.8-1.7-1.8-3 0-1.3.8-2.3 1.8-3.5 1 1.2 1.8 2.2 1.8 3.5 0 1.3-.7 2.3-1.8 3Z" fill="#FFD866" stroke="#B5502E" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Тепло в любую погоду</h4>
+                  <p class="about-fact__text">Летом можно отдохнуть в беседке, <span class="nw">в холода — в тёплом</span> вагончике с печкой. Мангал наш, а решётку, уголь и розжиг возьмите с собой.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="about-facts__col">
+            <h3 class="about-facts__head">В игре</h3>
+            <ul class="about-facts__list">
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--sun" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6.2 21V3.8" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/><path d="M6.2 5.2c3.2-1.6 5.5 1.2 8.6-.1l2.6-1v7.2c-2.3 1.4-4.6 1.8-7 .7-1.4-.6-2.8-.8-4.2-.5V5.2Z" fill="#FFD866" stroke="#B5502E" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Сценарии на выбор</h4>
+                  <p class="about-fact__text">Командный бой, захват контрольной точки, закладка бомбы и другие сценарии — список пополняем к сезону.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5.2 19.2v-5.4M10 19.2V8.6M14.8 19.2v-7.6M19.6 19.2V5.2" stroke="#2F6338" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Статистика и звук</h4>
+                  <p class="about-fact__text">После игры видно место среди игроков, точность попаданий и награды. Голосовые подсказки сообщают о попадании, выбывании и перезарядке.</p>
+                </div>
+              </li>
+              <li class="about-fact">
+                <span class="about-fact__ico about-fact__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9.2" cy="8.4" r="3.1" stroke="#1F5C82" stroke-width="2"/><path d="M3.4 19.6c.6-3.2 2.9-5.1 5.8-5.1s5.2 1.9 5.8 5.1" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><path d="M15.5 5.7a2.9 2.9 0 0 1 0 5.4M17.8 14.9c1.5.7 2.6 2.2 2.9 4.2" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <div class="about-fact__body">
+                  <h4 class="about-fact__title">Инструкторы рядом</h4>
+                  <p class="about-fact__text">Проводят инструктаж перед игрой, а в бою помогают и подсказывают.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-footer__logo" src="assets/brand/logo-emblem-128.png?v=7" width="48" height="48" alt="">
+        <span>Лазертаг-клуб «Адреналин»<small>д. Витино, Ломоносовский район</small></span>
+      </div>
+      <div class="site-footer__contacts">
+        <span class="footer-phone">+7 (911) 728-29-76</span>
+        <a class="footer-link" href="https://vk.ru/club225649604" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <dialog class="lightbox" data-lightbox aria-label="Просмотр фотографий клуба">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть просмотр">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" data-lightbox-img width="900" height="1200" alt="">
+      <figcaption class="lightbox__meta"><span data-lightbox-cap></span><span class="lightbox__counter" data-lightbox-counter></span></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Предыдущее фото">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Следующее фото">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </dialog>
+
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
