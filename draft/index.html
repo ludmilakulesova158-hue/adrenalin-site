@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=44">
+  <link rel="stylesheet" href="css/style.css?v=45">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -218,8 +218,8 @@
             <li class="about-fact">
               <span class="about-fact__ico about-fact__ico--wood" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s6.4-5.3 6.4-10.2A6.4 6.4 0 0 0 5.6 10.8C5.6 15.7 12 21 12 21Z" stroke="#6B4A2D" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10.7" r="2.3" stroke="#6B4A2D" stroke-width="2"/></svg></span>
               <div class="about-fact__body">
-                <h4 class="about-fact__title">Площадка и выезд</h4>
-                <p class="about-fact__text">Своя площадка или выезд в радиусе 40 км от неё.</p>
+                <h4 class="about-fact__title">Своя площадка</h4>
+                <p class="about-fact__text">Играем на своей площадке в д. Витино.</p>
               </div>
             </li>
           </ul>
@@ -286,13 +286,70 @@
       </div>
     </section>
 
+    <!-- ============ ФОРМАТЫ ============ -->
+    <section class="formats" id="formats" aria-labelledby="formats-title">
+      <div class="formats__deco" aria-hidden="true">
+        <span class="formats__sun"></span>
+        <svg class="formats__reticle" viewBox="0 0 120 120" fill="none" focusable="false">
+          <circle cx="60" cy="60" r="44" stroke="#3F7A46" stroke-width="2.4" stroke-dasharray="4 10" stroke-linecap="round"/>
+          <path d="M60 32v56M32 60h56" stroke="#3F7A46" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="formats__dot formats__dot--1"></span>
+        <span class="formats__dot formats__dot--2"></span>
+        <span class="formats__dot formats__dot--3"></span>
+      </div>
+
+      <div class="container formats__inner">
+        <div class="formats__head">
+          <h2 class="formats__title" id="formats-title">Форматы</h2>
+          <p class="formats__tagline">На <span class="formats__title-mark">любой повод</span></p>
+        </div>
+
+        <ul class="formats__list">
+          <li class="format-card format-card--birthday">
+            <span class="format-card__ico format-card__ico--sun" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.4" stroke="#C8911A" stroke-width="2"/><path d="M12 10v10M4 14h16" stroke="#C8911A" stroke-width="2"/><path d="M12 10c-1.2-3.4-5.6-4-5.6-1.6 0 1.6 2.6 1.6 5.6 1.6Zm0 0c1.2-3.4 5.6-4 5.6-1.6 0 1.6-2.6 1.6-5.6 1.6Z" stroke="#C8911A" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <div class="format-card__body">
+              <h3 class="format-card__title">День рождения</h3>
+              <p class="format-card__text">Активный праздник на площадке для друзей и семьи.</p>
+            </div>
+          </li>
+          <li class="format-card format-card--prom">
+            <span class="format-card__ico format-card__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9.5 12 4.6l9 4.9-9 4.9-9-4.9Z" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="M7 12.2v4.4c1.4 1.3 3.1 2 5 2s3.6-.7 5-2v-4.4M21 9.5v5.7" stroke="#1F5C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="format-card__body">
+              <h3 class="format-card__title">Выпускные классы</h3>
+              <p class="format-card__text">Игра для класса в честь выпускного.</p>
+            </div>
+          </li>
+          <li class="format-card format-card--corp">
+            <span class="format-card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="8" width="16.8" height="11" rx="2.6" stroke="#2F6338" stroke-width="2"/><path d="M8.8 8V6.4c0-1 .8-1.8 1.8-1.8h2.8c1 0 1.8.8 1.8 1.8V8M3.6 13.2h16.8M10.4 13.2v2.4h3.2v-2.4" stroke="#2F6338" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="format-card__body">
+              <h3 class="format-card__title">Корпоратив</h3>
+              <p class="format-card__text">Командная игра для коллег. Можно в семейном формате — с детьми <span class="nw">и мангалом.</span></p>
+            </div>
+          </li>
+          <li class="format-card format-card--team">
+            <span class="format-card__ico format-card__ico--wood" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="2.8" stroke="#6B4A2D" stroke-width="2"/><path d="M3.8 19c.5-3 2.6-4.8 5.2-4.8s4.7 1.8 5.2 4.8" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/><path d="M17 8.2v5.2M14.4 10.8h5.2" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <div class="format-card__body">
+              <h3 class="format-card__title">Сборная игра</h3>
+              <p class="format-card__text">Можно прийти одному или небольшой компанией — команды собираем сами. Открытые игры по выходным.</p>
+            </div>
+          </li>
+          <li class="format-card format-card--trip">
+            <span class="format-card__ico format-card__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4.2 15.4v-2.6l1.7-4.1A2.2 2.2 0 0 1 7.9 7.3h8.2a2.2 2.2 0 0 1 2 1.4l1.7 4.1v2.6" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="M3.4 15.4h17.2" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><circle cx="7.4" cy="16.4" r="1.9" stroke="#1F5C82" stroke-width="2"/><circle cx="16.6" cy="16.4" r="1.9" stroke="#1F5C82" stroke-width="2"/><path d="M6.3 12.8h11.4" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3 class="format-card__title">Выезд</h3>
+            <p class="format-card__text">Выездной лазертаг в радиусе не более 40 км от Витино. Подойдут парки, посадки и частные дома <span class="nw">с двором — с хозпостройками,</span> бочками или ограждениями.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============ ЗАГЛУШКА ЧЕРНОВИКА: ОЧЕРЕДЬ БЛОКОВ ============ -->
     <section class="draft-next" aria-labelledby="next-title">
       <div class="container">
         <div class="draft-next__head">
           <p class="eyebrow eyebrow--green">Черновик · дальше</p>
-          <h2 class="section-title" id="next-title">Блок «О клубе» готов. Дальше <span class="nw">— очередь</span> блоков</h2>
-          <p class="lead draft-next__lead">Блок «О клубе» добавлен в черновик и ждёт согласования. Ниже <span class="nw">— блоки,</span> которые собираем следующими.</p>
+          <h2 class="section-title" id="next-title">Блок «Форматы» готов. Дальше <span class="nw">— очередь</span> блоков</h2>
+          <p class="lead draft-next__lead">Блок «Форматы» добавлен в черновик и ждёт согласования. Ниже <span class="nw">— блоки,</span> которые собираем следующими.</p>
           <a class="btn btn--ghost" href="brand.html">
             <span class="btn__label">Логотипы и палитра <span class="nw">— презентация</span></span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5.5-5.5L18 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -302,7 +359,8 @@
         <ol class="draft-steps">
           <li class="draft-step is-done"><span class="draft-step__num">0–1</span><span class="draft-step__name">Шапка и главный экран</span><span class="draft-step__status">Готово</span></li>
           <li class="draft-step is-done"><span class="draft-step__num">2</span><span class="draft-step__name">О клубе</span><span class="draft-step__status">На согласовании</span></li>
-          <li class="draft-step"><span class="draft-step__num">3–5</span><span class="draft-step__name">Форматы, игра и цены</span><span class="draft-step__status">Далее</span></li>
+          <li class="draft-step is-done"><span class="draft-step__num">3</span><span class="draft-step__name">Форматы</span><span class="draft-step__status">На согласовании</span></li>
+          <li class="draft-step"><span class="draft-step__num">4–5</span><span class="draft-step__name">Как проходит игра и цены</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step"><span class="draft-step__num">6–7</span><span class="draft-step__name">Фото локации и квесты</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step"><span class="draft-step__num">8–10</span><span class="draft-step__name">Отзывы, вопросы, контакты</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step"><span class="draft-step__num">11</span><span class="draft-step__name">Подвал, SEO и админка</span><span class="draft-step__status">Далее</span></li>
@@ -322,10 +380,10 @@
         <a class="footer-link" href="https://vk.ru/club225649604" target="_blank" rel="noopener">ВКонтакте</a>
       </div>
     </div>
-    <div class="container site-footer__note">Черновик · шапка, первый экран, логотип, палитра и блок «О клубе»</div>
+    <div class="container site-footer__note">Черновик · шапка, первый экран, логотип, палитра, блоки «О клубе» и «Форматы»</div>
   </footer>
 
-  <div class="draft-chip" aria-hidden="true"><span></span>Черновик · О клубе</div>
+  <div class="draft-chip" aria-hidden="true"><span></span>Черновик · Форматы</div>
 
   <dialog class="lightbox" data-lightbox aria-label="Просмотр фотографий клуба">
     <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть просмотр">

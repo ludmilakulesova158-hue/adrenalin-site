@@ -1367,6 +1367,248 @@ html.lightbox-open {
 }
 
 /* ==========================================================================
+   Форматы (блок 3, черновик)
+   ========================================================================== */
+.formats {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background:
+    radial-gradient(680px 460px at 96% 0%, rgba(255, 214, 102, 0.22), transparent 62%),
+    radial-gradient(560px 420px at 0% 100%, rgba(197, 224, 172, 0.5), transparent 65%),
+    var(--sand-50);
+  scroll-margin-top: 60px;
+}
+
+.formats__deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.formats__sun {
+  position: absolute;
+  top: -90px;
+  right: -60px;
+  width: clamp(200px, 20vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, rgba(255, 227, 143, 0.9) 0%, rgba(244, 197, 66, 0.35) 68%);
+  opacity: 0.5;
+}
+
+.formats__reticle {
+  position: absolute;
+  top: clamp(18px, 2.4vw, 34px);
+  right: clamp(24px, 7vw, 110px);
+  width: clamp(86px, 9vw, 128px);
+  height: auto;
+  opacity: 0.16;
+  transform: rotate(10deg);
+}
+
+.formats__dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.42;
+}
+
+.formats__dot--1 {
+  left: 49%;
+  top: clamp(26px, 3vw, 42px);
+  width: 10px;
+  height: 10px;
+  background: var(--sky-400);
+}
+
+.formats__dot--2 {
+  right: 5%;
+  top: 44%;
+  width: 8px;
+  height: 8px;
+  background: var(--sun-400);
+}
+
+.formats__dot--3 {
+  left: 3%;
+  bottom: 18%;
+  width: 9px;
+  height: 9px;
+  background: var(--green-400);
+}
+
+.formats__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.formats__head {
+  margin-bottom: clamp(20px, 2.2vw, 30px);
+}
+
+.formats__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.formats__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.formats__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.formats__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.formats__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.format-card {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 49, 83, 0.14);
+}
+
+.format-card__ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green-100);
+}
+
+.format-card__ico--sun {
+  background: var(--sun-100);
+}
+
+.format-card__ico--sky {
+  background: var(--sky-100);
+}
+
+.format-card__ico--wood {
+  background: var(--wood-100);
+}
+
+.format-card__ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.format-card__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.format-card__text {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+/* «Выезд» — широкой строкой на все 4 колонки: иконка + заголовок слева, текст справа по направляющей 3-й колонки */
+.format-card--trip {
+  grid-column: 1 / -1;
+  grid-template-columns: 40px minmax(0, calc((100% + var(--col-gap)) / 2 - 64px)) minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.format-card--trip .format-card__title {
+  align-self: start;
+}
+
+.format-card--trip .format-card__text {
+  margin-top: 0;
+}
+
+@media (max-width: 1023.98px) {
+  .formats__list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+    row-gap: 12px;
+  }
+
+  .format-card {
+    grid-column: auto;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 11px;
+    padding-top: 12px;
+  }
+
+  .format-card__ico {
+    width: 36px;
+    height: 36px;
+  }
+
+  .format-card__ico svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .format-card__title {
+    font-size: 1.02rem;
+  }
+
+  .format-card--trip {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 6px 11px;
+  }
+
+  .format-card--trip .format-card__title,
+  .format-card--trip .format-card__text {
+    grid-column: 2;
+  }
+
+  .formats__reticle,
+  .formats__dot {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Черновик: очередь блоков
    ========================================================================== */
 
