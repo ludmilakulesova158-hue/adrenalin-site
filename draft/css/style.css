@@ -608,7 +608,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .hero-bullets--club {
@@ -658,22 +658,28 @@ button {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: 26px;
 }
 
 .hero__actions .btn {
   min-height: 54px;
 }
 
-/* На десктопе буллеты ровно посередине между лидом и кнопками:
-   свободное место делится поровну (auto-отступы сверху и снизу) */
+/* На десктопе буллеты ближе к лиду и дальше от кнопок:
+   сверху фиксированный отступ, снизу — остаток высоты (auto) */
 @media (min-width: 1024px) {
   .hero-bullets:not(.hero-bullets--club) {
-    margin-top: auto;
+    margin-top: 26px;
   }
 
   .hero__actions {
     padding-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-bullets:not(.hero-bullets--club) {
+    margin-top: 48px;
   }
 }
 
@@ -1716,7 +1722,7 @@ html.lightbox-open {
   }
 
   .hero-bullets {
-    margin-top: 20px;
+    margin-top: 16px;
     gap: 8px;
   }
 
@@ -1727,7 +1733,7 @@ html.lightbox-open {
   .hero__actions {
     flex-direction: column;
     align-items: stretch;
-    padding-top: 20px;
+    padding-top: 26px;
   }
 
   .hero__actions .btn {
