@@ -927,7 +927,7 @@ button {
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
   scroll-margin-top: 60px;
   background:
-    radial-gradient(760px 460px at 94% 0%, rgba(255, 214, 102, 0.22), transparent 62%),
+    radial-gradient(760px 460px at 94% 32%, rgba(255, 214, 102, 0.22), transparent 62%),
     radial-gradient(620px 440px at 4% 100%, rgba(197, 224, 172, 0.5), transparent 65%),
     #EEF4E4;
 }
