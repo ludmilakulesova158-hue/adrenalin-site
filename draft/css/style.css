@@ -1121,7 +1121,7 @@ button {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--col-gap);
   align-items: start;
-  margin-top: 16px;
+  margin-top: clamp(22px, 2.2vw, 28px);
 }
 
 .about-part__aside {
@@ -1138,7 +1138,8 @@ button {
 
 /* Часть 2: «Зона отдыха» */
 .about-part--rest {
-  margin-top: clamp(32px, 3.2vw, 40px);
+  margin-top: clamp(34px, 3.6vw, 48px);
+  padding-top: 18px;
 }
 
 .about-rest__title {
@@ -1150,7 +1151,7 @@ button {
 .about-facts__list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1161,6 +1162,7 @@ button {
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
+  padding-top: 12px;
 }
 
 .about-fact__ico {
@@ -1207,7 +1209,7 @@ button {
 
 /* Зона отдыха: пункты слева, один под одним, с коротким дополнением */
 .about-rest__list {
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1218,6 +1220,7 @@ button {
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
+  padding-top: 12px;
 }
 
 .about-rest__ico {
@@ -1359,12 +1362,28 @@ button {
     display: flex;
     flex-direction: column;
     gap: 22px;
+    margin-top: 16px;
   }
 
   .about-part__aside,
   .about-gallery {
     grid-column: auto;
     width: 100%;
+  }
+
+  .about-part--rest {
+    margin-top: 32px;
+    padding-top: 0;
+  }
+
+  .about-facts__list,
+  .about-rest__list {
+    gap: 16px;
+  }
+
+  .about-fact,
+  .about-rest__item {
+    padding-top: 0;
   }
 
   .about-gallery__bar {
@@ -2226,10 +2245,6 @@ html.lightbox-open {
     gap: 6px;
     padding: 7px 3px 0;
     font-size: 0.75rem;
-  }
-
-  .about-facts {
-    margin-top: 22px;
   }
 
   .about-fact {
