@@ -45,12 +45,15 @@
     var counter = slider.querySelector('[data-slider-counter]');
     var prevBtn = slider.querySelector('[data-slider-prev]');
     var nextBtn = slider.querySelector('[data-slider-next]');
+    var pauseBtn = slider.querySelector('[data-slider-pause]');
     var total = slides.length;
     var current = Math.max(0, slides.findIndex(function (s) { return s.classList.contains('is-active'); }));
     var timer = null;
     var DELAY = 6000;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var paused = false;
+    var userPaused = false;
+    var hoverPaused = false;
+    var focusPaused = false;
     var dots = [];
 
     function captionOf(slide) {
@@ -99,7 +102,7 @@
     }
 
     function startAutoplay() {
-      if (reduced || paused || document.hidden || total < 2) {
+      if (reduced || userPaused || hoverPaused || focusPaused || document.hidden || total < 2) {
         return;
       }
       stopAutoplay();
@@ -111,6 +114,15 @@
     function restartAutoplay() {
       stopAutoplay();
       startAutoplay();
+    }
+
+    function syncPauseButton() {
+      if (!pauseBtn) {
+        return;
+      }
+      pauseBtn.setAttribute('data-paused', userPaused ? 'true' : 'false');
+      pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Запустить автопрокрутку' : 'Пауза автопрокрутки');
     }
 
     /* Точки-индикаторы */
@@ -138,6 +150,25 @@
       });
     }
 
+    if (pauseBtn) {
+      if (reduced || total < 2) {
+        pauseBtn.hidden = true;
+      } else {
+        pauseBtn.addEventListener('click', function () {
+          userPaused = !userPaused;
+          // Явный «плей» снимает паузу от наведения/фокуса на кнопке
+          hoverPaused = false;
+          focusPaused = false;
+          syncPauseButton();
+          if (userPaused) {
+            stopAutoplay();
+          } else {
+            restartAutoplay();
+          }
+        });
+      }
+    }
+
     slider.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowLeft') {
         prev(true);
@@ -147,23 +178,29 @@
     });
 
     /* Пауза при наведении и фокусе */
-    slider.addEventListener('pointerenter', function () {
-      paused = true;
+    slider.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'mouse') {
+        return;
+      }
+      hoverPaused = true;
       stopAutoplay();
     });
 
-    slider.addEventListener('pointerleave', function () {
-      paused = false;
+    slider.addEventListener('pointerleave', function (event) {
+      if (event.pointerType !== 'mouse') {
+        return;
+      }
+      hoverPaused = false;
       startAutoplay();
     });
 
     slider.addEventListener('focusin', function () {
-      paused = true;
+      focusPaused = true;
       stopAutoplay();
     });
 
     slider.addEventListener('focusout', function () {
-      paused = false;
+      focusPaused = false;
       startAutoplay();
     });
 
@@ -210,6 +247,7 @@
     });
 
     render();
+    syncPauseButton();
     startAutoplay();
   }
 
