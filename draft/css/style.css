@@ -1145,27 +1145,15 @@ button {
   margin-top: clamp(20px, 2.2vw, 28px);
 }
 
-.about-part--rest .about-part__aside {
-  justify-content: center;
-}
-
 .about-rest__title {
   margin-top: 0;
   white-space: nowrap;
 }
 
-/* Факты: столбец слева, распределён по высоте правой фото-сетки 2×2 */
-.about-facts {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
+/* Факты: столбец слева, с верхнего края (без растягивания по высоте фото) */
 .about-facts__list {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -1179,14 +1167,6 @@ button {
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid rgba(0, 49, 83, 0.14);
-}
-
-/* Приоритетный пункт: своя оборудованная площадка — акцентная плашка */
-.about-fact--site {
-  padding: 16px 20px 18px;
-  border-top: 0;
-  border-radius: 20px;
-  background: var(--wood-100);
 }
 
 .about-fact__ico {
@@ -1210,10 +1190,6 @@ button {
   background: var(--wood-100);
 }
 
-.about-fact--site .about-fact__ico {
-  background: rgba(255, 255, 255, 0.62);
-}
-
 .about-fact__ico svg {
   width: 22px;
   height: 22px;
@@ -1226,31 +1202,9 @@ button {
   letter-spacing: -0.015em;
 }
 
-.about-fact--site .about-fact__title {
-  font-size: 1.12rem;
-}
-
 .about-fact__text {
+  max-width: 23em;
   margin-top: 5px;
-  color: var(--ink);
-  font-size: var(--text-body);
-  font-weight: var(--weight-text);
-  line-height: 1.4;
-}
-
-.about-fact__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 9px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about-fact__tag {
-  padding: 4px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.68);
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
@@ -1302,6 +1256,7 @@ button {
 }
 
 .about-rest__text {
+  max-width: 23em;
   margin-top: 5px;
   color: var(--ink);
   font-size: var(--text-body);
@@ -1327,25 +1282,11 @@ button {
     gap: 12px;
   }
 
-  .about-part--rest .about-part__aside {
-    justify-content: flex-start;
-  }
-
   .about-rest__list {
     gap: 12px;
   }
 }
 
-@media (max-width: 639.98px) {
-  .about-fact--site {
-    padding: 14px 16px 16px;
-    border-radius: 18px;
-  }
-
-  .about-fact--site .about-fact__title {
-    font-size: 1.05rem;
-  }
-}
 
 /* ==========================================================================
    Лайтбокс фото «О клубе»
@@ -2228,15 +2169,6 @@ html.lightbox-open {
 
   .about-fact__title {
     font-size: 1.02rem;
-  }
-
-  .about-fact--site {
-    padding: 14px 16px 16px;
-    border-radius: 18px;
-  }
-
-  .about-fact--site .about-fact__title {
-    font-size: 1.05rem;
   }
 
   .lightbox__img {
