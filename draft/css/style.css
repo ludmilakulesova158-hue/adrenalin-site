@@ -1447,7 +1447,7 @@ html.lightbox-open {
 
 .formats__list {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);
   row-gap: 16px;
   margin: 0;
@@ -1455,14 +1455,25 @@ html.lightbox-open {
   list-style: none;
 }
 
-/* Цветные плашки: верхний ряд — три по 2 колонки, нижний — две по 3 колонки */
+/* «Бенто»: высокая плашка слева на два ряда, справа 4+4 сверху и 3+5 снизу */
+.format-card--birthday { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+.format-card--corp { grid-column: 5 / span 4; grid-row: 1; }
+.format-card--team { grid-column: 9 / span 4; grid-row: 1; }
+.format-card--prom { grid-column: 5 / span 3; grid-row: 2; }
+.format-card--trip { grid-column: 8 / span 5; grid-row: 2; }
+
 .format-card {
-  grid-column: span 2;
+  --pad: clamp(20px, 1.7vw, 24px);
+  --art-w: 0px;
+  --art-r: 0px;
+  --art-gap: 14px;
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-height: 196px;
-  padding: clamp(18px, 1.7vw, 24px);
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 184px;
+  padding: var(--pad);
   border: 1px solid rgba(0, 49, 83, 0.06);
   border-radius: 24px;
   background: var(--green-100);
@@ -1470,65 +1481,101 @@ html.lightbox-open {
 }
 
 .format-card--birthday {
+  --art-w: clamp(192px, 16.5vw, 238px);
+  --art-r: -14px;
   background: var(--sun-100);
 }
 
 .format-card--prom {
+  --art-w: clamp(48px, 3.6vw, 54px);
+  --art-r: clamp(14px, 1.4vw, 20px);
+  --art-gap: 10px;
   background: var(--sky-100);
 }
 
 .format-card--corp {
+  --art-w: clamp(72px, 6.6vw, 96px);
+  --art-r: clamp(14px, 1.5vw, 22px);
   background: var(--green-100);
 }
 
 .format-card--team {
-  grid-column: span 3;
+  --art-w: clamp(76px, 6.9vw, 100px);
+  --art-r: clamp(14px, 1.5vw, 22px);
   background: var(--wood-100);
 }
 
-/* «Выезд» — тёмно-синяя плашка во втором ряду, рядом со «Сборной игрой» */
 .format-card--trip {
-  grid-column: span 3;
+  --art-w: clamp(88px, 7.8vw, 112px);
+  --art-r: clamp(14px, 1.5vw, 22px);
   background: var(--navy);
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 20px 36px -24px rgba(0, 49, 83, 0.6);
+}
+
+.format-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .format-card__ico {
   display: grid;
   place-items: center;
   flex: none;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 14px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.62);
 }
 
 .format-card__ico svg {
-  width: 24px;
-  height: 24px;
-}
-
-.format-card__body {
-  min-width: 0;
+  width: 22px;
+  height: 22px;
 }
 
 .format-card__title {
   color: var(--navy);
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 
 .format-card__text {
+  position: relative;
+  z-index: 1;
   margin-top: 6px;
+  padding-right: calc(var(--art-w) + var(--art-r) + var(--art-gap) - var(--pad));
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
   line-height: 1.4;
+}
+
+.format-card--birthday .format-card__text {
+  padding-right: 0;
+}
+
+/* Крупные контурные иллюстрации на плашках */
+.format-card__art {
+  position: absolute;
+  top: 50%;
+  right: var(--art-r);
+  z-index: 0;
+  width: var(--art-w);
+  height: auto;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.format-card--birthday .format-card__art {
+  top: auto;
+  bottom: -12px;
+  transform: none;
 }
 
 .format-card--trip .format-card__ico {
@@ -1554,10 +1601,16 @@ html.lightbox-open {
     row-gap: 12px;
   }
 
-  .format-card,
+  .format-card--birthday,
+  .format-card--corp,
   .format-card--team,
+  .format-card--prom,
   .format-card--trip {
     grid-column: auto;
+    grid-row: auto;
+  }
+
+  .format-card {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr);
     column-gap: 11px;
@@ -1569,21 +1622,24 @@ html.lightbox-open {
     border-radius: 18px;
   }
 
+  .format-card__art {
+    display: none;
+  }
+
+  .format-card__head {
+    display: contents;
+  }
+
   .format-card__ico {
     grid-column: 1;
     grid-row: 1;
     width: 36px;
     height: 36px;
-    margin-bottom: 0;
   }
 
   .format-card__ico svg {
     width: 20px;
     height: 20px;
-  }
-
-  .format-card__body {
-    display: contents;
   }
 
   .format-card__title {
@@ -1597,6 +1653,7 @@ html.lightbox-open {
     grid-column: 2;
     grid-row: 2;
     margin-top: 2px;
+    padding-right: 0;
   }
 }
 
