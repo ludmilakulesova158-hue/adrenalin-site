@@ -395,7 +395,84 @@ button {
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  cursor: text;
+}
+
+/* Мессенджеры в шапке и мобильном меню: единые круглые иконки */
+.header-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-social {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(0, 49, 83, 0.12);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 8px 18px -14px rgba(0, 49, 83, 0.4);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.header-social:hover {
+  background: var(--sky-50);
+  border-color: rgba(0, 49, 83, 0.28);
+  transform: translateY(-1px);
+}
+
+.header-social:active {
+  transform: translateY(0);
+}
+
+.header-social:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 2px;
+}
+
+.header-social__icon {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.header-social--max .header-social__icon {
+  width: 21px;
+  height: 21px;
+}
+
+.header-social--tg .header-social__icon {
+  width: 19px;
+  height: 19px;
+  margin-left: -1px;
+}
+
+.header-socials--menu .header-social {
+  width: 44px;
+  height: 44px;
+}
+
+/* Телефон в шапке и подвале — кликабельная ссылка tel: */
+a.header-phone {
+  text-decoration: none;
+}
+
+.header-phone:hover .header-phone__num {
+  color: var(--green-700);
+}
+
+a.footer-phone {
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a.footer-phone:hover {
+  color: #FFE08A;
 }
 
 .burger {
@@ -2737,7 +2814,6 @@ html.lightbox-open {
   font-size: 1.05rem;
   font-weight: 700;
   white-space: nowrap;
-  cursor: text;
 }
 
 .footer-link {
@@ -2876,6 +2952,10 @@ html.lightbox-open {
     display: none;
   }
 
+  .site-header__actions .header-socials {
+    display: none;
+  }
+
   .about {
     scroll-margin-top: 60px;
   }
@@ -2892,12 +2972,6 @@ html.lightbox-open {
 
   .draft-steps {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 699.98px) {
-  .site-header__actions > .btn--vk {
-    display: none;
   }
 }
 
