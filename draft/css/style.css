@@ -1598,7 +1598,7 @@ html.lightbox-open {
   .formats__list {
     grid-template-columns: minmax(0, 1fr);
     max-width: 660px;
-    row-gap: 12px;
+    row-gap: 14px;
   }
 
   .format-card--birthday,
@@ -1610,49 +1610,86 @@ html.lightbox-open {
     grid-row: auto;
   }
 
+  /* На планшете и телефоне — те же плашки с иллюстрациями, только в одну колонку */
   .format-card {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 11px;
-    row-gap: 0;
-    align-items: start;
-    align-content: start;
+    --pad: clamp(18px, 3.2vw, 24px);
     min-height: 0;
-    padding: 14px 16px;
-    border-radius: 18px;
+    border-radius: 22px;
   }
 
-  .format-card__art {
-    display: none;
+  .format-card--corp {
+    --art-w: clamp(72px, 11vw, 96px);
   }
 
-  .format-card__head {
-    display: contents;
+  .format-card--team {
+    --art-w: clamp(76px, 11.5vw, 100px);
   }
 
-  .format-card__ico {
-    grid-column: 1;
-    grid-row: 1;
-    width: 36px;
-    height: 36px;
+  .format-card--prom {
+    --art-w: clamp(48px, 7vw, 54px);
   }
 
-  .format-card__ico svg {
-    width: 20px;
-    height: 20px;
+  .format-card--trip {
+    --art-w: clamp(88px, 12vw, 112px);
   }
 
-  .format-card__title {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: 1.02rem;
-    align-self: center;
+  /* «День рождения»: большая иллюстрация внизу справа, в потоке карточки */
+  .format-card--birthday .format-card__art {
+    position: static;
+    order: 3;
+    align-self: flex-end;
+    width: clamp(184px, 52vw, 232px);
+    margin: 8px -6px -10px 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  /* Планшет: «бенто» в две колонки — высокая слева, две справа, две широкие снизу */
+  .formats__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "b p"
+      "b c"
+      "t t"
+      "r r";
+    max-width: none;
+    column-gap: var(--col-gap);
+    row-gap: 16px;
   }
 
-  .format-card__text {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 2px;
+  .format-card--birthday { grid-area: b; }
+  .format-card--prom { grid-area: p; }
+  .format-card--corp { grid-area: c; }
+  .format-card--team { grid-area: t; }
+  .format-card--trip { grid-area: r; }
+
+  .format-card--trip .format-card__art {
+    top: 50%;
+    right: var(--art-r);
+    transform: translateY(-50%);
+  }
+
+  .format-card--trip .format-card__text {
+    margin-top: 6px;
+    padding-right: calc(var(--art-w) + var(--art-r) + var(--art-gap) - var(--pad));
+  }
+}
+
+@media (max-width: 639.98px) {
+  /* «Выезд»: иллюстрация рядом с заголовком, текст на всю ширину плашки */
+  .format-card--trip {
+    --art-w: 80px;
+  }
+
+  .format-card--trip .format-card__art {
+    top: calc(var(--pad) - 4px);
+    right: var(--art-r);
+    transform: none;
+  }
+
+  .format-card--trip .format-card__text {
+    margin-top: 17px;
     padding-right: 0;
   }
 }
