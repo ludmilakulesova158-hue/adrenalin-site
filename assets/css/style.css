@@ -611,9 +611,6 @@ button {
   margin-top: 16px;
 }
 
-.hero-bullets--club {
-  margin-top: 9px;
-}
 
 .hero-bullet {
   display: flex;
@@ -665,20 +662,20 @@ button {
   min-height: 54px;
 }
 
-/* На десктопе буллеты ближе к лиду и дальше от кнопок:
-   сверху фиксированный отступ, снизу — остаток высоты (auto) */
+/* На десктопе буллеты ближе к лиду, кнопки — сразу за списком (не прижаты к низу слайдера) */
 @media (min-width: 1024px) {
-  .hero-bullets:not(.hero-bullets--club) {
+  .hero-bullets {
     margin-top: 26px;
   }
 
   .hero__actions {
-    padding-top: 0;
+    margin-top: 0;
+    padding-top: 30px;
   }
 }
 
 @media (min-width: 1280px) {
-  .hero-bullets:not(.hero-bullets--club) {
+  .hero-bullets {
     margin-top: 48px;
   }
 }
@@ -905,39 +902,6 @@ button {
   transform: translateY(0);
 }
 
-/* Наклейка на фото — в левом верхнем углу, на месте прежней подписи слайда */
-.hero__badge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 10px 18px 10px 10px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-  transform: rotate(-3deg);
-}
-
-.hero__badge-ico {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--green-600);
-}
-
 /* Холмы-волна внизу героя */
 .hero__hills {
   position: absolute;
@@ -1012,13 +976,13 @@ button {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-стена: 4×2 на десктопе и планшете, 2×4 на мобильном */
+/* Фото-галереи: по три фото в ряд (3×2 — игра, 3×1 — зона отдыха); на телефоне — по два */
 .about__gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.5vw, 18px) var(--col-gap);
   width: 100%;
-  margin-top: clamp(26px, 2.8vw, 38px);
+  margin: 0;
   padding: 2px 0 0;
 }
 
@@ -1048,6 +1012,15 @@ button {
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+/* На 1024–1279 карточки уже (3 в ряд) — подписи чуть мельче, чтобы оставались в одну строку */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .about-photo figcaption {
+    gap: 5px;
+    padding: 7px 2px 0;
+    font-size: 0.72rem;
+  }
 }
 
 /* Увеличить фото по клику */
@@ -1125,45 +1098,77 @@ button {
   background: var(--sky-400);
 }
 
-.about-photo:nth-child(4n + 1) {
-  transform: rotate(-1.4deg);
+.about-photo--winter-wood .about-photo__dot {
+  background: var(--sky-600);
 }
 
-.about-photo:nth-child(4n + 2) {
-  transform: translateY(10px) rotate(1.1deg);
+.about-photo--winter-tires .about-photo__dot {
+  background: var(--wood-500);
 }
 
-.about-photo:nth-child(4n + 3) {
-  transform: rotate(1.2deg);
-}
-
-.about-photo:nth-child(4n + 4) {
-  transform: translateY(10px) rotate(-1.1deg);
-}
-
-/* Факты о клубе: один плоский список 2×2 без заголовков-групп */
-.about-facts {
-  margin-top: clamp(22px, 2.4vw, 32px);
-}
-
-.about-facts__list {
+/* Две части «О клубе»: слева пункты, справа фото по три в ряд (4-колоночная сетка) */
+.about-part__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--col-gap);
-  row-gap: 16px;
+  align-items: start;
+  margin-top: clamp(22px, 2.2vw, 28px);
+}
+
+.about-part__aside {
+  grid-column: 1 / span 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-gallery {
+  grid-column: 3 / span 2;
+  min-width: 0;
+}
+
+/* Часть 2: «Зона отдыха»; на десктопе — маленький разделитель-«трасса с мишенью» */
+.about-part--rest {
+  margin-top: clamp(28px, 2.8vw, 34px);
+  padding-top: 0;
+}
+
+.about-part__divider {
+  display: block;
+  width: 88px;
+  height: 20px;
+  margin: 0 0 8px;
+  color: var(--green-600);
+  opacity: 0.36;
+}
+
+.about-part__divider svg {
+  display: block;
+  width: 88px;
+  height: 20px;
+}
+
+.about-rest__title {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+/* Факты: столбец слева, с верхнего края (без растягивания по высоте фото) */
+.about-facts__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .about-fact {
-  grid-column: span 2;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(0, 49, 83, 0.14);
+  padding-top: 12px;
 }
 
 .about-fact__ico {
@@ -1200,35 +1205,226 @@ button {
 }
 
 .about-fact__text {
-  margin-top: 5px;
+  max-width: 22em;
+  margin-top: 4px;
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
   line-height: 1.4;
 }
 
+/* Зона отдыха: пункты слева, один под одним, с коротким дополнением */
+.about-rest__list {
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-rest__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.about-rest__ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sun-100);
+}
+
+.about-rest__ico--wood {
+  background: var(--wood-100);
+}
+
+.about-rest__ico--sky {
+  background: var(--sky-100);
+}
+
+.about-rest__ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+.about-rest__item-title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.about-rest__text {
+  max-width: 22em;
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+/* Мобильная галерея «О клубе»: панель управления над лентой (на десктопе скрыта) */
+.about-gallery__bar {
+  display: none;
+}
+
+.about-gallery__bar[hidden] {
+  display: none !important;
+}
+
+.about-gallery__dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: auto;
+}
+
+.about-gallery__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #B08D57;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.about-gallery__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 12px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.about-gallery__dot:hover {
+  background: var(--green-400);
+}
+
+.about-gallery__dot[aria-current="true"] {
+  width: 26px;
+  background: var(--green-600);
+}
+
+.about-gallery__counter {
+  min-width: 40px;
+  color: rgba(0, 49, 83, 0.78);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-gallery__arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-gallery__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-600);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.about-gallery__btn:hover {
+  background: var(--green-700);
+}
+
+.about-gallery__btn:active {
+  transform: scale(0.94);
+}
+
+.about-gallery__btn:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 2px;
+}
+
+.about-gallery__btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
 @media (max-width: 1023.98px) {
-  .about-facts__list {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 660px;
-    row-gap: 12px;
+  .about-part__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 16px;
   }
 
-  .about-fact {
+  .about-part__aside,
+  .about-gallery {
     grid-column: auto;
+    width: 100%;
+  }
+
+  .about-part--rest {
+    margin-top: 32px;
+    padding-top: 0;
+  }
+
+  .about-part__divider {
+    display: none;
+  }
+
+  .about-facts__list,
+  .about-rest__list {
+    gap: 16px;
+  }
+
+  .about-fact,
+  .about-rest__item {
+    padding-top: 0;
+  }
+
+  .about-gallery__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .about__gallery {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .about__gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-photo {
+    flex: 0 0 clamp(232px, 78vw, 520px);
+    scroll-snap-align: start;
   }
 }
 
-/* Десктоп: шахматный порядок цветов — 3-й и 4-й факты меняются местами визуально */
-@media (min-width: 1024px) {
-  .about-fact:nth-child(3) {
-    order: 4;
-  }
-
-  .about-fact:nth-child(4) {
-    order: 3;
-  }
-}
 
 /* ==========================================================================
    Лайтбокс фото «О клубе»
@@ -1364,6 +1560,334 @@ html.lightbox-open {
 
 .lightbox__nav:active {
   transform: translateY(-50%) scale(0.94);
+}
+
+/* ==========================================================================
+   Форматы (блок 3, черновик)
+   ========================================================================== */
+.formats {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background:
+    radial-gradient(680px 460px at 96% 0%, rgba(255, 214, 102, 0.18), transparent 62%),
+    radial-gradient(560px 420px at 0% 100%, rgba(197, 224, 172, 0.42), transparent 65%),
+    var(--sand-50);
+  scroll-margin-top: 60px;
+}
+
+.formats__deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Одна бледная мишень справа вверху, по правой направляющей контейнера */
+.formats__reticle {
+  position: absolute;
+  top: clamp(14px, 2vw, 26px);
+  right: max(var(--gutter), calc((100% - var(--container)) / 2));
+  width: clamp(88px, 9vw, 128px);
+  height: auto;
+  opacity: 0.14;
+}
+
+.formats__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.formats__head {
+  margin-bottom: clamp(20px, 2.2vw, 30px);
+}
+
+.formats__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.formats__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.formats__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.formats__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.formats__list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* «Бенто»: высокая плашка слева на два ряда, справа 4+4 сверху и 3+5 снизу */
+.format-card--birthday { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+.format-card--corp { grid-column: 5 / span 4; grid-row: 1; }
+.format-card--team { grid-column: 9 / span 4; grid-row: 1; }
+.format-card--prom { grid-column: 5 / span 3; grid-row: 2; }
+.format-card--trip { grid-column: 8 / span 5; grid-row: 2; }
+
+.format-card {
+  --pad: clamp(20px, 1.7vw, 24px);
+  --art-w: 0px;
+  --art-r: 0px;
+  --art-gap: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 184px;
+  padding: var(--pad);
+  border: 1px solid rgba(0, 49, 83, 0.06);
+  border-radius: 24px;
+  background: var(--green-100);
+  box-shadow: 0 16px 30px -24px rgba(0, 49, 83, 0.32);
+}
+
+.format-card--birthday {
+  --art-w: clamp(192px, 16.5vw, 238px);
+  --art-r: -14px;
+  background: var(--sun-100);
+}
+
+.format-card--prom {
+  --art-w: clamp(48px, 3.6vw, 54px);
+  --art-r: clamp(14px, 1.4vw, 20px);
+  --art-gap: 10px;
+  background: var(--sky-100);
+}
+
+.format-card--corp {
+  --art-w: clamp(72px, 6.6vw, 96px);
+  --art-r: clamp(14px, 1.5vw, 22px);
+  background: var(--green-100);
+}
+
+.format-card--team {
+  --art-w: clamp(76px, 6.9vw, 100px);
+  --art-r: clamp(14px, 1.5vw, 22px);
+  background: var(--wood-100);
+}
+
+.format-card--trip {
+  --art-w: clamp(88px, 7.8vw, 112px);
+  --art-r: clamp(14px, 1.5vw, 22px);
+  background: var(--navy);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 36px -24px rgba(0, 49, 83, 0.6);
+}
+
+.format-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.format-card__ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.format-card__ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.format-card__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.format-card__text {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  padding-right: calc(var(--art-w) + var(--art-r) + var(--art-gap) - var(--pad));
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.format-card--birthday .format-card__text {
+  padding-right: 0;
+}
+
+/* Крупные контурные иллюстрации на плашках */
+.format-card__art {
+  position: absolute;
+  top: 50%;
+  right: var(--art-r);
+  z-index: 0;
+  width: var(--art-w);
+  height: auto;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.format-card--birthday .format-card__art {
+  top: auto;
+  bottom: -12px;
+  transform: none;
+}
+
+.format-card--trip .format-card__ico {
+  background: rgba(251, 245, 232, 0.12);
+}
+
+.format-card--trip .format-card__title {
+  color: #FBF5E8;
+}
+
+.format-card--trip .format-card__text {
+  color: rgba(251, 245, 232, 0.9);
+}
+
+@media (max-width: 1023.98px) {
+  .formats__reticle {
+    display: none;
+  }
+
+  .formats__list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+    row-gap: 14px;
+  }
+
+  .format-card--birthday,
+  .format-card--corp,
+  .format-card--team,
+  .format-card--prom,
+  .format-card--trip {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* На планшете и телефоне — те же плашки с иллюстрациями, только в одну колонку */
+  .format-card {
+    --pad: clamp(18px, 3.2vw, 24px);
+    min-height: 0;
+    border-radius: 22px;
+  }
+
+  .format-card--corp {
+    --art-w: clamp(72px, 11vw, 96px);
+  }
+
+  .format-card--team {
+    --art-w: clamp(76px, 11.5vw, 100px);
+  }
+
+  .format-card--prom {
+    --art-w: clamp(48px, 7vw, 54px);
+  }
+
+  .format-card--trip {
+    --art-w: clamp(88px, 12vw, 112px);
+  }
+
+  /* «День рождения»: большая иллюстрация внизу справа, в потоке карточки */
+  .format-card--birthday .format-card__art {
+    position: static;
+    order: 3;
+    align-self: flex-end;
+    width: clamp(184px, 52vw, 232px);
+    margin: 8px -6px -10px 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  /* Планшет: «бенто» в две колонки — высокая слева, две справа, две широкие снизу */
+  .formats__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "b p"
+      "b c"
+      "t t"
+      "r r";
+    max-width: none;
+    column-gap: var(--col-gap);
+    row-gap: 16px;
+  }
+
+  .format-card--birthday { grid-area: b; }
+  .format-card--prom { grid-area: p; }
+  .format-card--corp { grid-area: c; }
+  .format-card--team { grid-area: t; }
+  .format-card--trip { grid-area: r; }
+
+  .format-card--trip .format-card__art {
+    top: 50%;
+    right: var(--art-r);
+    transform: translateY(-50%);
+  }
+
+  .format-card--trip .format-card__text {
+    margin-top: 6px;
+    padding-right: calc(var(--art-w) + var(--art-r) + var(--art-gap) - var(--pad));
+  }
+}
+
+@media (max-width: 639.98px) {
+  /* «Выезд»: иллюстрация рядом с заголовком, текст на всю ширину плашки */
+  .format-card--trip {
+    --art-w: 80px;
+  }
+
+  .format-card--trip .format-card__art {
+    top: calc(var(--pad) - 4px);
+    right: var(--art-r);
+    transform: none;
+  }
+
+  .format-card--trip .format-card__text {
+    margin-top: 17px;
+    padding-right: 0;
+  }
 }
 
 /* ==========================================================================
@@ -1650,29 +2174,6 @@ html.lightbox-open {
     scroll-margin-top: 60px;
   }
 
-  .about__gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 12px;
-    margin-top: 24px;
-    padding-bottom: 16px;
-  }
-
-  .about-photo:nth-child(4n + 1) {
-    transform: rotate(-1.1deg);
-  }
-
-  .about-photo:nth-child(4n + 2) {
-    transform: translateY(10px) rotate(0.9deg);
-  }
-
-  .about-photo:nth-child(4n + 3) {
-    transform: rotate(1deg);
-  }
-
-  .about-photo:nth-child(4n + 4) {
-    transform: translateY(10px) rotate(-0.9deg);
-  }
-
   .slider {
     --tilt: 0deg;
   }
@@ -1681,24 +2182,6 @@ html.lightbox-open {
     top: -26px;
     right: -18px;
     width: 190px;
-  }
-
-  .hero__badge {
-    gap: 8px;
-    padding: 8px 14px 8px 8px;
-    border-radius: 15px;
-    font-size: 0.86rem;
-    transform: rotate(-2deg);
-  }
-
-  .hero__badge-ico {
-    width: 24px;
-    height: 24px;
-  }
-
-  .hero__badge-ico svg {
-    width: 14px;
-    height: 14px;
   }
 
   .draft-steps {
@@ -1726,10 +2209,6 @@ html.lightbox-open {
     gap: 8px;
   }
 
-  .hero-bullets--club {
-    margin-top: 8px;
-  }
-
   .hero__actions {
     flex-direction: column;
     align-items: stretch;
@@ -1754,11 +2233,6 @@ html.lightbox-open {
     gap: 10px;
   }
 
-  .hero__badge {
-    top: 12px;
-    left: 12px;
-  }
-
   .slider__pause {
     top: 12px;
     right: 12px;
@@ -1766,12 +2240,6 @@ html.lightbox-open {
 
   .about__tagline {
     margin-top: 8px;
-  }
-
-  .about__gallery {
-    gap: 12px 10px;
-    margin-top: 22px;
-    padding-bottom: 14px;
   }
 
   .about-photo {
@@ -1789,14 +2257,9 @@ html.lightbox-open {
     font-size: 0.75rem;
   }
 
-  .about-facts {
-    margin-top: 22px;
-  }
-
   .about-fact {
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 11px;
-    padding-top: 12px;
   }
 
   .about-fact__ico {
@@ -1911,22 +2374,6 @@ html.lightbox-open {
     height: 36px;
   }
 
-  .hero__badge {
-    gap: 7px;
-    padding: 7px 12px 7px 7px;
-    border-radius: 13px;
-    font-size: 0.8rem;
-  }
-
-  .hero__badge-ico {
-    width: 22px;
-    height: 22px;
-  }
-
-  .hero__badge-ico svg {
-    width: 13px;
-    height: 13px;
-  }
 }
 
 @media (max-width: 340px) {
