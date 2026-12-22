@@ -1127,19 +1127,25 @@ button {
   min-width: 0;
 }
 
-/* Часть 2: «Зона отдыха»; на десктопе — маленький разделитель-«трасса с мишенью» */
+/* Часть 2: «Зона отдыха»; на десктопе разделитель-«трасса с мишенью» стоит между галереями справа */
 .about-part--rest {
-  margin-top: clamp(28px, 2.8vw, 34px);
+  position: relative;
+  margin-top: clamp(52px, 4.4vw, 62px);
   padding-top: 0;
 }
 
 .about-part__divider {
+  position: absolute;
+  top: -10px;
+  left: calc(75% + var(--col-gap) * 0.25);
+  transform: translateX(-50%);
   display: block;
   width: 88px;
   height: 20px;
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--green-600);
   opacity: 0.36;
+  pointer-events: none;
 }
 
 .about-part__divider svg {
