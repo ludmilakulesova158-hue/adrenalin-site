@@ -650,15 +650,6 @@ button {
   background: var(--sky-100);
 }
 
-.hero-bullet__ico--check {
-  background: var(--green-600);
-}
-
-.hero-bullet__ico--check svg {
-  width: 14px;
-  height: 14px;
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
