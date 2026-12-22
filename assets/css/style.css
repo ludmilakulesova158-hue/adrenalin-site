@@ -1512,6 +1512,10 @@ html.lightbox-open {
   text-align: center;
 }
 
+.lightbox__meta [data-lightbox-cap]:empty {
+  display: none;
+}
+
 .lightbox__counter {
   color: rgba(255, 255, 255, 0.72);
   font-variant-numeric: tabular-nums;
@@ -2092,6 +2096,316 @@ html.lightbox-open {
 @media (max-width: 639.98px) {
   .draft-chip {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Квесты (блок 4; в чистовике и черновике)
+   ========================================================================== */
+
+.quests {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background:
+    radial-gradient(640px 460px at 94% 74%, rgba(255, 214, 102, 0.17), transparent 66%),
+    radial-gradient(560px 420px at 4% 100%, rgba(197, 224, 172, 0.42), transparent 65%),
+    #EEF4E4;
+  scroll-margin-top: 60px;
+}
+
+.quests__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.quests__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+
+.quests__info {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+
+.quests__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.quests__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.quests__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.quests__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.quests__lead {
+  max-width: 34em;
+  margin-top: clamp(14px, 1.4vw, 18px);
+  color: var(--ink);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-text);
+  line-height: 1.55;
+}
+
+.quests__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: clamp(18px, 1.9vw, 24px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quests-fact {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.quests-fact__ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green-100);
+}
+
+.quests-fact__ico--sun {
+  background: var(--sun-100);
+}
+
+.quests-fact__ico--sky {
+  background: var(--sky-100);
+}
+
+.quests-fact__ico--wood {
+  background: var(--wood-100);
+}
+
+.quests-fact__ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.quests-fact__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.quests-fact__text {
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.quests__names {
+  margin-top: clamp(16px, 1.6vw, 20px);
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.quests__names-label {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Коллаж: высокая плитка на два ряда, широкое фото и четыре портретных */
+.quests__collage {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "a b b c"
+    "a d e f";
+  grid-auto-rows: clamp(168px, 15vw, 216px);
+  gap: clamp(10px, 0.9vw, 12px);
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quests__tile {
+  min-width: 0;
+  margin: 0;
+}
+
+.quests__tile--a { grid-area: a; }
+.quests__tile--b { grid-area: b; }
+.quests__tile--c { grid-area: c; }
+.quests__tile--d { grid-area: d; }
+.quests__tile--e { grid-area: e; }
+.quests__tile--f { grid-area: f; }
+
+.quests-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--sand-100);
+  box-shadow: 0 18px 34px -20px rgba(42, 70, 32, 0.55), 0 6px 14px -10px rgba(42, 70, 32, 0.22);
+}
+
+.quests-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.quests__tile--a img { object-position: center 52%; }
+.quests__tile--b img { object-position: center 50%; }
+.quests__tile--c img { object-position: center 45%; }
+.quests__tile--d img { object-position: center 45%; }
+.quests__tile--e img { object-position: center 58%; }
+.quests__tile--f img { object-position: center 45%; }
+
+.quests-photo__zoom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--navy);
+  cursor: zoom-in;
+}
+
+.quests-photo__zoom:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+}
+
+.quests-photo__ico {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.quests-photo:hover .quests-photo__ico,
+.quests-photo__zoom:focus-visible .quests-photo__ico {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1023.98px) {
+  .quests__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .quests__info {
+    max-width: 660px;
+  }
+
+  .quests__collage {
+    width: 100%;
+    max-width: 720px;
+    grid-auto-rows: clamp(168px, 24vw, 200px);
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .quests__grid {
+    gap: 20px;
+  }
+
+  .quests-fact {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .quests-fact__ico {
+    width: 36px;
+    height: 36px;
+  }
+
+  .quests-fact__ico svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .quests__collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "a c"
+      "a d"
+      "b b"
+      "e f";
+    grid-auto-rows: clamp(128px, 40vw, 168px);
+    gap: 10px;
+  }
+
+  .quests-photo {
+    border-radius: 18px;
+  }
+
+  .quests-photo__ico {
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
   }
 }
 

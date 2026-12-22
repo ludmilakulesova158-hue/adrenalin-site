@@ -377,24 +377,27 @@
     setState(0);
   });
 
-  /* ---------- Лайтбокс фото блока «О клубе» ---------- */
+  /* ---------- Лайтбокс: фото «О клубе» и «Квестов» ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
-  var lbItems = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
+  var lbAbout = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
+  var lbQuests = Array.prototype.slice.call(document.querySelectorAll('.quests__collage .quests-photo'));
+  var lbAll = lbAbout.concat(lbQuests);
 
-  if (lightbox && lbItems.length) {
+  if (lightbox && lbAll.length) {
     var lbImg = lightbox.querySelector('[data-lightbox-img]');
     var lbCap = lightbox.querySelector('[data-lightbox-cap]');
     var lbCounter = lightbox.querySelector('[data-lightbox-counter]');
     var lbClose = lightbox.querySelector('[data-lightbox-close]');
     var lbPrev = lightbox.querySelector('[data-lightbox-prev]');
     var lbNext = lightbox.querySelector('[data-lightbox-next]');
+    var lbActive = lbAll;
     var lbIndex = 0;
     var lbOpener = null;
-    var lbTotal = lbItems.length;
 
     var renderLightbox = function (index) {
-      lbIndex = ((index % lbTotal) + lbTotal) % lbTotal;
-      var item = lbItems[lbIndex];
+      var total = lbActive.length;
+      lbIndex = ((index % total) + total) % total;
+      var item = lbActive[lbIndex];
       var img = item.querySelector('img');
       var cap = item.querySelector('figcaption');
       if (img) {
@@ -402,10 +405,14 @@
         lbImg.alt = img.alt || '';
       }
       lbCap.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
-      lbCounter.textContent = (lbIndex + 1) + ' / ' + lbTotal;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + total;
     };
 
-    var openLightbox = function (index, opener) {
+    var openLightbox = function (group, index, opener) {
+      if (!group || !group.length) {
+        return;
+      }
+      lbActive = group;
       lbOpener = opener || null;
       renderLightbox(index);
       if (typeof lightbox.showModal === 'function') {
@@ -432,11 +439,13 @@
       }
     };
 
-    lbItems.forEach(function (item, index) {
+    lbAll.forEach(function (item) {
       var zoomBtn = item.querySelector('[data-lightbox-open]');
       if (zoomBtn) {
         zoomBtn.addEventListener('click', function () {
-          openLightbox(index, zoomBtn);
+          var isQuest = item.classList.contains('quests-photo');
+          var group = isQuest ? lbQuests : lbAbout;
+          openLightbox(group, group.indexOf(item), zoomBtn);
         });
       }
     });
