@@ -1245,6 +1245,11 @@ a.footer-phone:hover {
   min-width: 0;
 }
 
+/* Часть 1: на десктопе зеркальный разделитель-«трасса с мишенью» над галереей */
+.about-part--game {
+  position: relative;
+}
+
 /* Часть 2: «Зона отдыха»; на десктопе разделитель-«трасса с мишенью» стоит между галереями справа */
 .about-part--rest {
   position: relative;
@@ -1264,6 +1269,12 @@ a.footer-phone:hover {
   color: var(--green-600);
   opacity: 0.36;
   pointer-events: none;
+}
+
+.about-part__divider--top {
+  top: 4px;
+  transform: translateX(-50%) scaleX(-1);
+  opacity: 0.30;
 }
 
 .about-part__divider svg {
