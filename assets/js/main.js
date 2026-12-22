@@ -264,7 +264,7 @@
     if (!track || !dotsBox || !counter || !prevBtn || !nextBtn) {
       return;
     }
-    var items = Array.prototype.slice.call(track.querySelectorAll('.about-photo'));
+    var items = Array.prototype.slice.call(track.querySelectorAll('.about-photo, .review-card'));
     var total = items.length;
     if (!total) {
       return;
@@ -331,9 +331,13 @@
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'about-gallery__dot';
-      var cap = item.querySelector('figcaption');
-      var capText = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
-      dot.setAttribute('aria-label', 'Фото ' + (index + 1) + (capText ? ': ' + capText : ''));
+      var label = item.getAttribute('data-gallery-label');
+      if (!label) {
+        var cap = item.querySelector('figcaption');
+        var capText = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+        label = 'Фото ' + (index + 1) + (capText ? ': ' + capText : '');
+      }
+      dot.setAttribute('aria-label', label);
       dot.addEventListener('click', function () {
         goTo(index);
       });

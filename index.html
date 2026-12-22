@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
 </head>
 <body class="page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -580,6 +580,120 @@
       </div>
     </section>
 
+    <!-- ============ ОТЗЫВЫ ============ -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews__deco" aria-hidden="true">
+        <svg class="reviews__bubbles" viewBox="0 0 132 112" fill="none" focusable="false">
+          <path d="M24 12h52c11 0 20 8.6 20 19.2v13.6C96 55.4 87 64 76 64H46l-16 11V64h-6C13 64 4 55.4 4 44.8V31.2C4 20.6 13 12 24 12Z" stroke="#3F7A46" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="32" cy="38" r="2.4" fill="#3F7A46"/><circle cx="50" cy="38" r="2.4" fill="#3F7A46"/><circle cx="68" cy="38" r="2.4" fill="#3F7A46"/>
+          <path d="M82 58h22c9.4 0 17 7.2 17 16v4c0 8.8-7.6 16-17 16h-6l-11 9v-9h-5c-9.4 0-17-7.2-17-16v-4c0-8.8 7.6-16 17-16Z" fill="#FBF5E8" stroke="#3F7A46" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M92 76h24M92 84h16" stroke="#3F7A46" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="container reviews__inner">
+        <div class="reviews__head">
+          <div class="reviews__heading">
+            <h2 class="reviews__title" id="reviews-title">Отзывы</h2>
+            <p class="reviews__tagline">Что <span class="reviews__title-mark">говорят гости</span></p>
+          </div>
+          <div class="reviews__aside">
+            <p class="reviews__lead">Настоящие отзывы гостей клуба — из ВКонтакте, <span class="nw">Яндекс Карт</span> и Авито.</p>
+            <ul class="reviews__sources" aria-label="Где ещё почитать отзывы">
+              <li><a class="reviews__source" href="https://vk.ru/reviews-225649604" target="_blank" rel="noopener noreferrer"><span class="reviews__dot reviews__dot--vk" aria-hidden="true"></span>ВКонтакте<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li><a class="reviews__source" href="https://yandex.ru/maps/org/adrenalin/135927781946/reviews/" target="_blank" rel="noopener noreferrer"><span class="reviews__dot reviews__dot--yandex" aria-hidden="true"></span>Яндекс Карты<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li><a class="reviews__source" href="https://www.avito.ru/zhabino/predlozheniya_uslug/lazertag_i_kvesty_3784174960" target="_blank" rel="noopener noreferrer"><span class="reviews__dot reviews__dot--avito" aria-hidden="true"></span>Авито<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reviews__gallery" data-gallery>
+          <div class="about-gallery__bar" hidden>
+            <div class="about-gallery__dots" data-gallery-dots role="group" aria-label="Выбор отзыва"></div>
+            <span class="about-gallery__counter" data-gallery-counter aria-hidden="true">1 / 6</span>
+            <div class="about-gallery__arrows">
+              <button class="about-gallery__btn" type="button" data-gallery-prev aria-label="Предыдущий отзыв" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="about-gallery__btn" type="button" data-gallery-next aria-label="Следующий отзыв"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
+          <ul class="reviews__list" data-gallery-track>
+            <li class="review-card" data-gallery-label="Отзыв: Надюшка Милашка">
+              <blockquote class="review-card__text">
+                <p>Очень здорово и эмоционально провели день. … Вагончик с квестами в перерывах боев был не только местом обогрева, но и местом бурного обсуждения снежных баталий.</p>
+              </blockquote>
+              <div class="review-card__author">
+                <span class="review-card__avatar review-card__avatar--sun" aria-hidden="true">НМ</span>
+                <div class="review-card__who">
+                  <p class="review-card__name">Надюшка Милашка</p>
+                  <p class="review-card__meta"><span class="reviews__dot reviews__dot--vk" aria-hidden="true"></span>ВКонтакте</p>
+                </div>
+              </div>
+            </li>
+            <li class="review-card" data-gallery-label="Отзыв: Елена Попова">
+              <blockquote class="review-card__text">
+                <p>Отмечали сегодня выпускной дети в полном восторге! … Организация супер, все объясняют, помогают. Есть беседка для отдыха и перекуса.</p>
+              </blockquote>
+              <div class="review-card__author">
+                <span class="review-card__avatar review-card__avatar--sky" aria-hidden="true">ЕП</span>
+                <div class="review-card__who">
+                  <p class="review-card__name">Елена Попова</p>
+                  <p class="review-card__meta"><span class="reviews__dot reviews__dot--vk" aria-hidden="true"></span>ВКонтакте</p>
+                </div>
+              </div>
+            </li>
+            <li class="review-card" data-gallery-label="Отзыв: Юлия Водянова">
+              <blockquote class="review-card__text">
+                <p>Спасибо команде за веселый праздник в нашей усадьбе! Мы пригласили ребят к себе и ни на минуту об этом не пожалели!</p>
+              </blockquote>
+              <div class="review-card__author">
+                <span class="review-card__avatar review-card__avatar--wood" aria-hidden="true">ЮВ</span>
+                <div class="review-card__who">
+                  <p class="review-card__name">Юлия Водянова</p>
+                  <p class="review-card__meta"><span class="reviews__dot reviews__dot--vk" aria-hidden="true"></span>ВКонтакте</p>
+                </div>
+              </div>
+            </li>
+            <li class="review-card" data-gallery-label="Отзыв: Дарья">
+              <blockquote class="review-card__text">
+                <p>Замечательное место. Отмечали сына день рождения, все детки были в восторге. Спасибо большое!</p>
+              </blockquote>
+              <div class="review-card__author">
+                <span class="review-card__avatar review-card__avatar--green" aria-hidden="true">Д</span>
+                <div class="review-card__who">
+                  <p class="review-card__name">Дарья</p>
+                  <p class="review-card__meta"><span class="reviews__dot reviews__dot--yandex" aria-hidden="true"></span>Яндекс Карты</p>
+                </div>
+              </div>
+            </li>
+            <li class="review-card" data-gallery-label="Отзыв: Интилектуалъ">
+              <blockquote class="review-card__text">
+                <p>Отличное место для активного отдыха. Отмечали день рождения младшего брата — место для этого самое подходящее.</p>
+              </blockquote>
+              <div class="review-card__author">
+                <span class="review-card__avatar review-card__avatar--sun" aria-hidden="true">И</span>
+                <div class="review-card__who">
+                  <p class="review-card__name">Интилектуалъ</p>
+                  <p class="review-card__meta"><span class="reviews__dot reviews__dot--yandex" aria-hidden="true"></span>Яндекс Карты</p>
+                </div>
+              </div>
+            </li>
+            <li class="review-card" data-gallery-label="Отзыв: Елена">
+              <blockquote class="review-card__text">
+                <p>Ребята молодцы! Всё объяснили, рассказали, провели игру. Дети в восторге, взрослые тоже получили массу позитивных эмоций. … Спасибо вам большое!</p>
+              </blockquote>
+              <div class="review-card__author">
+                <span class="review-card__avatar review-card__avatar--sky" aria-hidden="true">Е</span>
+                <div class="review-card__who">
+                  <p class="review-card__name">Елена</p>
+                  <p class="review-card__meta"><span class="reviews__dot reviews__dot--avito" aria-hidden="true"></span>Авито</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -608,6 +722,6 @@
     </button>
   </dialog>
 
-  <script src="assets/js/main.js?v=9" defer></script>
+  <script src="assets/js/main.js?v=10" defer></script>
 </body>
 </html>

@@ -2034,205 +2034,7 @@ html.lightbox-open {
 }
 
 /* ==========================================================================
-   Черновик: очередь блоков
-   ========================================================================== */
-
-.draft-next {
-  padding: clamp(30px, 4vw, 58px) 0 clamp(42px, 5vw, 76px);
-  background: #EEF4E4;
-}
-
-.draft-next__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  max-width: 780px;
-}
-
-.draft-next__lead {
-  max-width: 58ch;
-}
-
-.draft-next__head .btn {
-  max-width: 100%;
-  padding: 14px 20px;
-  line-height: 1.25;
-  text-align: left;
-  white-space: normal;
-}
-
-.draft-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.draft-step {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px 18px;
-  border: 1.5px dashed rgba(0, 49, 83, 0.18);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.58);
-}
-
-.draft-step.is-done {
-  border: 1.5px solid rgba(63, 122, 70, 0.35);
-  background: #fff;
-  box-shadow: 0 16px 30px -24px rgba(63, 86, 48, 0.5);
-}
-
-.draft-step__num {
-  color: var(--green-600);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.draft-step__name {
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.draft-step__status {
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 700;
-  opacity: 0.68;
-}
-
-.draft-step.is-done .draft-step__status {
-  color: var(--green-700);
-  opacity: 1;
-}
-
-/* ==========================================================================
-   Подвал (мини-версия для черновика)
-   ========================================================================== */
-
-.site-footer {
-  padding: 26px 0 22px;
-  background: var(--navy);
-  color: #F7F1E4;
-}
-
-.site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.site-footer__brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.site-footer__logo {
-  display: block;
-  flex: none;
-  width: 48px;
-  height: 48px;
-}
-
-.site-footer__brand small {
-  display: block;
-  margin-top: 3px;
-  color: #F7F1E4;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  opacity: 0.82;
-}
-
-.site-footer__contacts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
-}
-
-.footer-phone {
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.footer-link {
-  padding-bottom: 2px;
-  border-bottom: 1px solid rgba(255, 224, 138, 0.55);
-  color: #FFE08A;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.footer-link:hover {
-  border-color: #fff;
-  color: #fff;
-}
-
-.site-footer__note {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 248, 233, 0.76);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-/* Плашка «Черновик» */
-.draft-chip {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 70;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: var(--navy);
-  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.draft-chip span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--sun-400);
-}
-
-@media (max-width: 639.98px) {
-  .draft-chip {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   Квесты (блок 4; в чистовике и черновике)
+   Квесты (блок 4, черновик)
    ========================================================================== */
 
 .quests {
@@ -2538,6 +2340,562 @@ html.lightbox-open {
     right: 10px;
     width: 30px;
     height: 30px;
+  }
+}
+
+/* ==========================================================================
+   Отзывы (блок 8, черновик)
+   ========================================================================== */
+
+.reviews {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background:
+    radial-gradient(640px 440px at 94% 10%, rgba(197, 224, 172, 0.42), transparent 66%),
+    radial-gradient(560px 420px at 4% 100%, rgba(255, 214, 102, 0.18), transparent 65%),
+    var(--sand-50);
+  scroll-margin-top: 60px;
+}
+
+.reviews__deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Два бледных облачка-диалога справа вверху, по правой направляющей контейнера */
+.reviews__bubbles {
+  position: absolute;
+  top: clamp(14px, 2vw, 26px);
+  right: max(var(--gutter), calc((100% - var(--container)) / 2));
+  width: clamp(96px, 9vw, 132px);
+  height: auto;
+  opacity: 0.13;
+}
+
+.reviews__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.reviews__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+  margin-bottom: clamp(18px, 2vw, 26px);
+}
+
+.reviews__heading {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+
+.reviews__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.reviews__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.reviews__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.reviews__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.reviews__aside {
+  grid-column: 7 / -1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.reviews__lead {
+  max-width: 28em;
+  color: var(--ink);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-text);
+  line-height: 1.55;
+}
+
+.reviews__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 49, 83, 0.10);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.reviews__source:hover {
+  background: #fff;
+  border-color: rgba(0, 49, 83, 0.22);
+  transform: translateY(-1px);
+}
+
+.reviews__source:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 2px;
+}
+
+.reviews__source svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+
+.reviews__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-400);
+}
+
+.reviews__dot--vk {
+  background: var(--sky-600);
+}
+
+.reviews__dot--yandex {
+  background: var(--sun-500);
+}
+
+.reviews__dot--avito {
+  background: var(--green-600);
+}
+
+/* Отзывы: на десктопе сетка 3×2, на ≤1023.98 — лента с перелистыванием */
+.reviews__gallery {
+  min-width: 0;
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 18px) var(--col-gap);
+  margin: 0;
+  padding: 2px 0 0;
+  list-style: none;
+}
+
+.review-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 1.7vw, 24px);
+  border: 1px solid rgba(0, 49, 83, 0.06);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 30px -24px rgba(0, 49, 83, 0.32);
+}
+
+.review-card::before {
+  content: "\201C";
+  position: absolute;
+  top: 4px;
+  right: 16px;
+  color: var(--green-600);
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.review-card__text {
+  flex: 1 1 auto;
+  margin: 0;
+  padding-right: 22px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.review-card__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.review-card__avatar--sun {
+  background: var(--sun-100);
+  color: #8A6412;
+}
+
+.review-card__avatar--sky {
+  background: var(--sky-100);
+  color: #1F5C82;
+}
+
+.review-card__avatar--wood {
+  background: var(--wood-100);
+  color: var(--wood-700);
+}
+
+.review-card__avatar--green {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.review-card__who {
+  min-width: 0;
+}
+
+.review-card__name {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.review-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  margin-top: 4px;
+  color: rgba(0, 49, 83, 0.72);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@media (max-width: 1199.98px) {
+  .reviews__gallery .about-gallery__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .reviews__bubbles {
+    display: none;
+  }
+
+  .reviews__head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .reviews__lead {
+    max-width: 46em;
+  }
+
+  .reviews__sources {
+    margin-top: 12px;
+  }
+
+  .reviews__list {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .reviews__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-card {
+    flex: 0 0 clamp(300px, 78vw, 780px);
+    padding: clamp(18px, 2vw, 22px);
+    scroll-snap-align: start;
+  }
+
+  .review-card__text {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .reviews__sources {
+    gap: 8px;
+  }
+
+  .reviews__source {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .review-card {
+    padding: 12px;
+    border-radius: 22px;
+  }
+}
+
+/* ==========================================================================
+   Черновик: очередь блоков
+   ========================================================================== */
+
+.draft-next {
+  padding: clamp(30px, 4vw, 58px) 0 clamp(42px, 5vw, 76px);
+  background: #EEF4E4;
+}
+
+.draft-next__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 780px;
+}
+
+.draft-next__lead {
+  max-width: 58ch;
+}
+
+.draft-next__head .btn {
+  max-width: 100%;
+  padding: 14px 20px;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+}
+
+.draft-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.draft-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1.5px dashed rgba(0, 49, 83, 0.18);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.draft-step.is-done {
+  border: 1.5px solid rgba(63, 122, 70, 0.35);
+  background: #fff;
+  box-shadow: 0 16px 30px -24px rgba(63, 86, 48, 0.5);
+}
+
+.draft-step__num {
+  color: var(--green-600);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.draft-step__name {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.draft-step__status {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.68;
+}
+
+.draft-step.is-done .draft-step__status {
+  color: var(--green-700);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Подвал (мини-версия для черновика)
+   ========================================================================== */
+
+.site-footer {
+  padding: 26px 0 22px;
+  background: var(--navy);
+  color: #F7F1E4;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-footer__logo {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.site-footer__brand small {
+  display: block;
+  margin-top: 3px;
+  color: #F7F1E4;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.site-footer__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-phone {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.footer-link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 224, 138, 0.55);
+  color: #FFE08A;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.site-footer__note {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 248, 233, 0.76);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Плашка «Черновик» */
+.draft-chip {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--navy);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.draft-chip span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun-400);
+}
+
+@media (max-width: 639.98px) {
+  .draft-chip {
+    display: none;
   }
 }
 
