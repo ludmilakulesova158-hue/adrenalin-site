@@ -490,7 +490,7 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: calc(clamp(26px, 3.6vw, 54px) + 20px) 0 clamp(98px, 9vw, 132px);
+  padding: calc(clamp(22px, 3vw, 44px) + 16px) 0 clamp(82px, 7.4vw, 104px);
   background:
     radial-gradient(880px 560px at 94% 2%, rgba(255, 214, 102, 0.52), transparent 64%),
     radial-gradient(760px 520px at -6% 104%, rgba(197, 224, 172, 0.68), transparent 62%),
@@ -577,7 +577,7 @@ button {
 .hero__title {
   margin-top: 0;
   color: var(--navy);
-  font-size: clamp(2rem, 0.9rem + 3.5vw, 4.05rem);
+  font-size: clamp(2rem, 0.85rem + 3.15vw, 3.55rem);
   font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.035em;
@@ -606,19 +606,19 @@ button {
 
 .hero__lead {
   max-width: 34em;
-  margin-top: 20px;
+  margin-top: 14px;
   text-wrap: balance;
 }
 
 .hero-bullets {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-top: 20px;
+  gap: 7px;
+  margin-top: 14px;
 }
 
 .hero-bullets--club {
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 .hero-bullet {
@@ -660,7 +660,7 @@ button {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: auto;
-  padding-top: 26px;
+  padding-top: 18px;
 }
 
 .hero__actions .btn {
@@ -894,7 +894,7 @@ button {
 
 .about {
   position: relative;
-  padding: clamp(36px, 4.6vw, 68px) 0 clamp(54px, 5.6vw, 92px);
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
   scroll-margin-top: 60px;
   background:
     radial-gradient(760px 460px at 94% 0%, rgba(255, 214, 102, 0.22), transparent 62%),
@@ -902,33 +902,25 @@ button {
     #EEF4E4;
 }
 
-/* Шапка блока: крупный «О клубе» + подзаголовок слева, лид справа — по направляющим 4-колоночной сетки */
+/* Шапка блока: только «О клубе» + короткий подзаголовок слева (без лида) */
 .about__head {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  column-gap: var(--col-gap);
-  row-gap: 18px;
-}
-
-.about__heading {
-  grid-column: 1 / span 2;
+  display: block;
 }
 
 .about__title {
   color: var(--navy);
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 1.5rem + 3.4vw, 3.8rem);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
 
 .about__tagline {
-  margin-top: 12px;
+  margin-top: 10px;
   color: var(--navy);
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1.05rem + 1.5vw, 2.1rem);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -954,32 +946,21 @@ button {
   transform: rotate(-1.2deg);
 }
 
-.about__lead {
-  grid-column: 3 / -1;
-  max-width: none;
-  padding-bottom: 0;
-}
-
-.about__lead-line {
-  display: block;
-  text-wrap: pretty;
-}
-
 /* Фото-стена: 4×2 на десктопе и планшете, 2×4 на мобильном */
 .about__gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 1.9vw, 24px) var(--col-gap);
+  gap: clamp(14px, 1.5vw, 18px) var(--col-gap);
   width: 100%;
-  margin-top: clamp(26px, 3.2vw, 42px);
-  padding: 4px 0 22px;
+  margin-top: clamp(20px, 2.2vw, 28px);
+  padding: 2px 0 12px;
 }
 
 .about-photo {
   position: relative;
   margin: 0;
-  padding: 8px 8px 10px;
-  border-radius: 22px;
+  padding: 6px 6px 8px;
+  border-radius: 20px;
   background: #fff;
   box-shadow: var(--shadow-card);
 }
@@ -987,18 +968,18 @@ button {
 .about-photo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 15px;
+  border-radius: 14px;
 }
 
 .about-photo figcaption {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 4px 0;
+  padding: 7px 4px 0;
   color: var(--navy);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -1012,7 +993,7 @@ button {
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 22px;
+  border-radius: 20px;
   background: transparent;
   color: var(--navy);
   cursor: zoom-in;
@@ -1083,7 +1064,7 @@ button {
 }
 
 .about-photo:nth-child(4n + 2) {
-  transform: translateY(16px) rotate(1.1deg);
+  transform: translateY(10px) rotate(1.1deg);
 }
 
 .about-photo:nth-child(4n + 3) {
@@ -1091,58 +1072,39 @@ button {
 }
 
 .about-photo:nth-child(4n + 4) {
-  transform: translateY(16px) rotate(-1.1deg);
+  transform: translateY(10px) rotate(-1.1deg);
 }
 
-/* Факты о клубе: две смысловые колонки без карточек */
+/* Факты о клубе: один плоский список 2×2 без заголовков-групп */
 .about-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: 32px;
-  margin-top: clamp(38px, 4.6vw, 66px);
-}
-
-.about-facts__col:nth-child(1) {
-  grid-column: 1 / span 2;
-}
-
-.about-facts__col:nth-child(2) {
-  grid-column: 3 / span 2;
-}
-
-.about-facts__head {
-  padding-bottom: 14px;
-  border-bottom: 1.5px solid rgba(0, 49, 83, 0.16);
-  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  margin-top: clamp(26px, 2.8vw, 38px);
 }
 
 .about-facts__list {
-  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .about-fact {
+  grid-column: span 2;
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
-  padding: 20px 0 22px;
-  border-bottom: 1px solid rgba(0, 49, 83, 0.1);
-}
-
-.about-fact:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
 .about-fact__ico {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--green-100);
 }
@@ -1160,54 +1122,34 @@ button {
 }
 
 .about-fact__ico svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 .about-fact__title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 
 .about-fact__text {
-  margin-top: 7px;
+  margin-top: 5px;
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
   line-height: 1.4;
 }
 
-/* Общие строки двух колонок: заголовки, пары пунктов, разделители и низ колонок — на одной линии */
-@media (min-width: 1024px) {
-  @supports (grid-template-rows: subgrid) {
-    .about-facts {
-      row-gap: 0;
-    }
+@media (max-width: 1023.98px) {
+  .about-facts__list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+    row-gap: 12px;
+  }
 
-    .about-facts__col {
-      display: grid;
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-    }
-
-    .about-facts__col:nth-child(1) {
-      grid-column: 1 / span 2;
-      grid-row: 1 / span 4;
-    }
-
-    .about-facts__col:nth-child(2) {
-      grid-column: 3 / span 2;
-      grid-row: 1 / span 4;
-    }
-
-    .about-facts__list {
-      display: grid;
-      grid-row: span 3;
-      grid-template-rows: subgrid;
-      margin-top: 0;
-    }
+  .about-fact {
+    grid-column: auto;
   }
 }
 
@@ -1565,31 +1507,14 @@ html.lightbox-open {
   }
 }
 
-@media (max-width: 1099.98px) {
-  .about__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .about__heading,
-  .about__lead {
-    grid-column: auto;
-  }
-
-  .about__lead {
-    max-width: 660px;
-    padding-bottom: 0;
-  }
-}
-
 @media (max-width: 1023.98px) {
   .hero {
-    padding-bottom: clamp(92px, 12vw, 122px);
+    padding-bottom: clamp(76px, 9.6vw, 100px);
   }
 
   .hero__inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 28px;
   }
 
   .hero__content {
@@ -1617,17 +1542,6 @@ html.lightbox-open {
 
   .slider {
     --tilt: 0.9deg;
-  }
-
-  .about-facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    max-width: 660px;
-  }
-
-  .about-facts__col:nth-child(1),
-  .about-facts__col:nth-child(2) {
-    grid-column: auto;
   }
 
   .draft-steps {
@@ -1784,32 +1698,27 @@ html.lightbox-open {
   }
 
   .about-facts {
-    margin-top: 32px;
-    gap: 26px;
-  }
-
-  .about-facts__head {
-    padding-bottom: 11px;
+    margin-top: 22px;
   }
 
   .about-fact {
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 13px;
-    padding: 17px 0 19px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 11px;
+    padding-top: 12px;
   }
 
   .about-fact__ico {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
   }
 
   .about-fact__ico svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 
   .about-fact__title {
-    font-size: 1.04rem;
+    font-size: 1.02rem;
   }
 
   .lightbox__img {
