@@ -377,6 +377,74 @@
     setState(0);
   });
 
+  /* ---------- Активный пункт меню: волна остаётся у текущего раздела ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link[href^="#"]'));
+  var navSections = navLinks.map(function (link) {
+    var id = link.getAttribute('href').slice(1);
+    return { link: link, section: id ? document.getElementById(id) : null };
+  }).filter(function (item) {
+    return item.section;
+  });
+
+  if (navSections.length) {
+    var navTicking = false;
+    var updateNavActive = function () {
+      var probe = 110;
+      var current = null;
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+        current = navSections[navSections.length - 1];
+      } else {
+        navSections.forEach(function (item) {
+          if (item.section.getBoundingClientRect().top <= probe) {
+            current = item;
+          }
+        });
+      }
+      navSections.forEach(function (item) {
+        var active = item === current;
+        item.link.classList.toggle('is-active', active);
+        if (active) {
+          item.link.setAttribute('aria-current', 'location');
+        } else {
+          item.link.removeAttribute('aria-current');
+        }
+      });
+    };
+    var requestNavUpdate = function () {
+      if (navTicking) {
+        return;
+      }
+      navTicking = true;
+      window.requestAnimationFrame(function () {
+        navTicking = false;
+        updateNavActive();
+      });
+    };
+    window.addEventListener('scroll', requestNavUpdate, { passive: true });
+    window.addEventListener('resize', requestNavUpdate);
+    window.addEventListener('load', requestNavUpdate);
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var id = link.getAttribute('href').slice(1);
+        var section = id ? document.getElementById(id) : null;
+        if (!section) {
+          return;
+        }
+        navSections.forEach(function (item) {
+          var active = item.link === link;
+          item.link.classList.toggle('is-active', active);
+          if (active) {
+            item.link.setAttribute('aria-current', 'location');
+          } else {
+            item.link.removeAttribute('aria-current');
+          }
+        });
+      });
+    });
+    updateNavActive();
+  }
+
   /* ---------- Лайтбокс: фото «О клубе» и «Квестов» ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
   var lbAbout = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
