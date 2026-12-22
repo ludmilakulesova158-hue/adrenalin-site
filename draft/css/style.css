@@ -1553,6 +1553,11 @@ html.lightbox-open {
     gap: 12px;
   }
 
+  .brand__text {
+    align-items: center;
+    text-align: center;
+  }
+
   .site-header__actions .header-phone {
     display: none;
   }
