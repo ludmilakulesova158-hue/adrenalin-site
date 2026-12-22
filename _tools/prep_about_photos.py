@@ -5,6 +5,7 @@ from PIL import Image
 
 BASE = Path(r"D:\Projects\лазертаг\«О клубе»")
 WINTER = Path(r"C:\Users\admin\Downloads\зимние фото")
+GAMES = Path(r"C:\Users\admin\Downloads")
 OUT = Path(r"D:\Projects\лазертаг\adrenalin-site\draft\assets\img")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -24,6 +25,9 @@ entries = [
     (BASE / "Уютная игровая комната в деревянном домике.png", "about-wagon", None),
     (BASE / "печь.png", "about-stove", None),
     (BASE / "Настольные игры в уютной деревянной комнате.png", "about-games", None),
+    # игра — новые фото от Юлии (22.12.2026), исходники 1440×1920 (3:4)
+    (GAMES / "b0cbd98c-2014-4019-8a5d-2f3bf183def6.jpg", "about-tower", None),
+    (GAMES / "f3ca4f2a-c347-4ef2-8d5f-fdc124f99ea5.jpg", "about-trench", None),
 ]
 
 for src, name, crop in entries:
