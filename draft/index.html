@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=45">
+  <link rel="stylesheet" href="css/style.css?v=46">
 </head>
 <body class="page page--draft">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -289,14 +289,10 @@
     <!-- ============ ФОРМАТЫ ============ -->
     <section class="formats" id="formats" aria-labelledby="formats-title">
       <div class="formats__deco" aria-hidden="true">
-        <span class="formats__sun"></span>
         <svg class="formats__reticle" viewBox="0 0 120 120" fill="none" focusable="false">
           <circle cx="60" cy="60" r="44" stroke="#3F7A46" stroke-width="2.4" stroke-dasharray="4 10" stroke-linecap="round"/>
           <path d="M60 32v56M32 60h56" stroke="#3F7A46" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
         </svg>
-        <span class="formats__dot formats__dot--1"></span>
-        <span class="formats__dot formats__dot--2"></span>
-        <span class="formats__dot formats__dot--3"></span>
       </div>
 
       <div class="container formats__inner">
@@ -324,20 +320,22 @@
             <span class="format-card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="8" width="16.8" height="11" rx="2.6" stroke="#2F6338" stroke-width="2"/><path d="M8.8 8V6.4c0-1 .8-1.8 1.8-1.8h2.8c1 0 1.8.8 1.8 1.8V8M3.6 13.2h16.8M10.4 13.2v2.4h3.2v-2.4" stroke="#2F6338" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <div class="format-card__body">
               <h3 class="format-card__title">Корпоратив</h3>
-              <p class="format-card__text">Командная игра для коллег. Можно в семейном формате — с детьми <span class="nw">и мангалом.</span></p>
+              <p class="format-card__text">Командная игра для коллег. Можно в семейном формате — с детьми <span class="nw">и мангалом.</span></p>
             </div>
           </li>
           <li class="format-card format-card--team">
             <span class="format-card__ico format-card__ico--wood" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="2.8" stroke="#6B4A2D" stroke-width="2"/><path d="M3.8 19c.5-3 2.6-4.8 5.2-4.8s4.7 1.8 5.2 4.8" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/><path d="M17 8.2v5.2M14.4 10.8h5.2" stroke="#6B4A2D" stroke-width="2" stroke-linecap="round"/></svg></span>
             <div class="format-card__body">
               <h3 class="format-card__title">Сборная игра</h3>
-              <p class="format-card__text">Можно прийти одному или небольшой компанией — команды собираем сами. Открытые игры по выходным.</p>
+              <p class="format-card__text">Можно прийти одному или небольшой компанией — команды собираем сами. Открытые игры по выходным.</p>
             </div>
           </li>
           <li class="format-card format-card--trip">
-            <span class="format-card__ico format-card__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4.2 15.4v-2.6l1.7-4.1A2.2 2.2 0 0 1 7.9 7.3h8.2a2.2 2.2 0 0 1 2 1.4l1.7 4.1v2.6" stroke="#1F5C82" stroke-width="2" stroke-linejoin="round"/><path d="M3.4 15.4h17.2" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/><circle cx="7.4" cy="16.4" r="1.9" stroke="#1F5C82" stroke-width="2"/><circle cx="16.6" cy="16.4" r="1.9" stroke="#1F5C82" stroke-width="2"/><path d="M6.3 12.8h11.4" stroke="#1F5C82" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <h3 class="format-card__title">Выезд</h3>
-            <p class="format-card__text">Выездной лазертаг в радиусе не более 40 км от Витино. Подойдут парки, посадки и частные дома <span class="nw">с двором — с хозпостройками,</span> бочками или ограждениями.</p>
+            <div class="format-card__head">
+              <span class="format-card__ico format-card__ico--sky" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4.2 15.4v-2.6l1.7-4.1A2.2 2.2 0 0 1 7.9 7.3h8.2a2.2 2.2 0 0 1 2 1.4l1.7 4.1v2.6" stroke="#FFD866" stroke-width="2" stroke-linejoin="round"/><path d="M3.4 15.4h17.2" stroke="#FFD866" stroke-width="2" stroke-linecap="round"/><circle cx="7.4" cy="16.4" r="1.9" stroke="#FFD866" stroke-width="2"/><circle cx="16.6" cy="16.4" r="1.9" stroke="#FFD866" stroke-width="2"/><path d="M6.3 12.8h11.4" stroke="#FFD866" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <h3 class="format-card__title">Выезд</h3>
+            </div>
+            <p class="format-card__text">Выездной лазертаг в радиусе не более 40 км от Витино. Подойдут парки, посадки и частные дома с двором — с хозпостройками, бочками или ограждениями.</p>
           </li>
         </ul>
       </div>
