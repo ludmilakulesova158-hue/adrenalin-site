@@ -26,7 +26,7 @@ entries = [
     (BASE / "печь.png", "about-stove", None),
     (BASE / "Настольные игры в уютной деревянной комнате.png", "about-games", None),
     # игра — новые фото от Юлии (22.12.2026), исходники 1440×1920 (3:4)
-    (GAMES / "b0cbd98c-2014-4019-8a5d-2f3bf183def6.jpg", "about-tower", None),
+    (GAMES / "Юный наблюдатель на вышке (1).png", "about-tower", None),
     (GAMES / "Детский лазертаг за оградительной лентой.png", "about-trench", None),
 ]
 
