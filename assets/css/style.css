@@ -986,6 +986,11 @@ button {
   padding: 2px 0 0;
 }
 
+/* Первая часть: 8 фото — 4 колонки × 2 ряда */
+.about__gallery--game {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .about-photo {
   position: relative;
   margin: 0;
@@ -1106,24 +1111,32 @@ button {
   background: var(--wood-500);
 }
 
+.about-photo--tower .about-photo__dot {
+  background: var(--sun-500);
+}
+
+.about-photo--trench .about-photo__dot {
+  background: var(--green-600);
+}
+
 /* Две части «О клубе»: слева пункты, справа фото по три в ряд (4-колоночная сетка) */
 .about-part__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);
   align-items: start;
   margin-top: clamp(22px, 2.2vw, 28px);
 }
 
 .about-part__aside {
-  grid-column: 1 / span 2;
+  grid-column: 1 / span 5;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
 .about-gallery {
-  grid-column: 3 / span 2;
+  grid-column: 6 / -1;
   min-width: 0;
 }
 
@@ -1137,7 +1150,7 @@ button {
 .about-part__divider {
   position: absolute;
   top: -10px;
-  left: calc(75% + var(--col-gap) * 0.25);
+  left: calc(70.8333% + var(--col-gap) * 0.20833);
   transform: translateX(-50%);
   display: block;
   width: 88px;
@@ -1320,6 +1333,21 @@ button {
 .about-gallery__dot[aria-current="true"] {
   width: 26px;
   background: var(--green-600);
+}
+
+/* Узкие телефоны: 8 точек в первой галерее помещаются в панель без переполнения */
+@media (max-width: 374.98px) {
+  .about-gallery__bar {
+    gap: 8px;
+  }
+
+  .about-gallery__dots {
+    gap: 5px;
+  }
+
+  .about-gallery__dot[aria-current="true"] {
+    width: 20px;
+  }
 }
 
 .about-gallery__counter {
