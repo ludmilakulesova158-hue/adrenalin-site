@@ -650,6 +650,15 @@ button {
   background: var(--sky-100);
 }
 
+.hero-bullet__ico--check {
+  background: var(--green-600);
+}
+
+.hero-bullet__ico--check svg {
+  width: 14px;
+  height: 14px;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -662,15 +671,15 @@ button {
   min-height: 54px;
 }
 
-/* На десктопе буллеты ближе к лиду и дальше от кнопок:
-   сверху фиксированный отступ, снизу — остаток высоты (auto) */
+/* На десктопе буллеты ближе к лиду, кнопки — сразу за списком (не прижаты к низу слайдера) */
 @media (min-width: 1024px) {
   .hero-bullets {
     margin-top: 26px;
   }
 
   .hero__actions {
-    padding-top: 0;
+    margin-top: 0;
+    padding-top: 30px;
   }
 }
 
@@ -902,39 +911,6 @@ button {
   transform: translateY(0);
 }
 
-/* Наклейка на фото — в левом верхнем углу, на месте прежней подписи слайда */
-.hero__badge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 10px 18px 10px 10px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-  transform: rotate(-3deg);
-}
-
-.hero__badge-ico {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--green-600);
-}
-
 /* Холмы-волна внизу героя */
 .hero__hills {
   position: absolute;
@@ -1017,6 +993,10 @@ button {
   width: 100%;
   margin-top: clamp(26px, 2.8vw, 38px);
   padding: 2px 0 0;
+}
+
+.about-rest + .about__gallery {
+  margin-top: clamp(18px, 1.8vw, 24px);
 }
 
 .about-photo {
@@ -1138,7 +1118,7 @@ button {
   transform: translateY(10px) rotate(-1.1deg);
 }
 
-/* Факты о клубе: один плоский список 3 + 2 без заголовков-групп (6 колонок) */
+/* Факты о клубе: один список без заголовков-групп (6 колонок) */
 .about-facts {
   margin-top: clamp(22px, 2.4vw, 32px);
 }
@@ -1163,10 +1143,18 @@ button {
   border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
-/* Нижний ряд: «Своя оборудованная площадка» (приоритет) и «Выезды» — по половине ширины */
-.about-fact:nth-child(4),
-.about-fact:nth-child(5) {
-  grid-column: span 3;
+/* Нижний ряд: «Своя оборудованная площадка» — приоритетная акцентная плашка на 4 колонки,
+   «Выезды» — компактный факт на 2 колонки */
+.about-fact--site {
+  grid-column: span 4;
+  padding: 16px 20px 18px;
+  border-top: 0;
+  border-radius: 20px;
+  background: var(--wood-100);
+}
+
+.about-fact--drive {
+  grid-column: span 2;
 }
 
 .about-fact__ico {
@@ -1190,6 +1178,10 @@ button {
   background: var(--wood-100);
 }
 
+.about-fact--site .about-fact__ico {
+  background: rgba(255, 255, 255, 0.62);
+}
+
 .about-fact__ico svg {
   width: 22px;
   height: 22px;
@@ -1202,6 +1194,10 @@ button {
   letter-spacing: -0.015em;
 }
 
+.about-fact--site .about-fact__title {
+  font-size: 1.12rem;
+}
+
 .about-fact__text {
   margin-top: 5px;
   color: var(--ink);
@@ -1210,31 +1206,51 @@ button {
   line-height: 1.4;
 }
 
-/* Зона отдыха: отдельная часть в «О клубе» между фактами и фото */
+.about-fact__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-fact__tag {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.66);
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+/* Зона отдыха: отдельная часть «О клубе» — подзаголовок и два сезонных пункта над своими фото */
 .about-rest {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--col-gap);
-  align-items: start;
-  margin-top: clamp(22px, 2.4vw, 32px);
-  padding-top: 16px;
+  align-items: center;
+  margin-top: clamp(30px, 3.4vw, 46px);
+  padding-top: 18px;
   border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
 .about-rest__title {
   color: var(--navy);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .about-rest__list {
   grid-column: 2 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 32px;
+  align-items: center;
+  gap: 12px 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1242,7 +1258,7 @@ button {
 
 .about-rest__item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   color: var(--ink);
   font-size: var(--text-body);
@@ -1254,9 +1270,8 @@ button {
   display: grid;
   place-items: center;
   flex: none;
-  width: 26px;
-  height: 26px;
-  margin-top: -1px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--sun-100);
 }
@@ -1266,8 +1281,8 @@ button {
 }
 
 .about-rest__ico svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: 1023.98px) {
@@ -1278,8 +1293,8 @@ button {
   }
 
   .about-fact,
-  .about-fact:nth-child(4),
-  .about-fact:nth-child(5) {
+  .about-fact--site,
+  .about-fact--drive {
     grid-column: auto;
   }
 
@@ -1289,8 +1304,8 @@ button {
   }
 
   .about-rest__list {
-    margin-top: 10px;
-    gap: 8px 24px;
+    margin-top: 12px;
+    gap: 10px 24px;
   }
 }
 
@@ -2075,24 +2090,6 @@ html.lightbox-open {
     width: 190px;
   }
 
-  .hero__badge {
-    gap: 8px;
-    padding: 8px 14px 8px 8px;
-    border-radius: 15px;
-    font-size: 0.86rem;
-    transform: rotate(-2deg);
-  }
-
-  .hero__badge-ico {
-    width: 24px;
-    height: 24px;
-  }
-
-  .hero__badge-ico svg {
-    width: 14px;
-    height: 14px;
-  }
-
   .draft-steps {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2140,11 +2137,6 @@ html.lightbox-open {
   .slider__ui {
     padding: 10px 6px 4px 12px;
     gap: 10px;
-  }
-
-  .hero__badge {
-    top: 12px;
-    left: 12px;
   }
 
   .slider__pause {
@@ -2199,6 +2191,15 @@ html.lightbox-open {
 
   .about-fact__title {
     font-size: 1.02rem;
+  }
+
+  .about-fact--site {
+    padding: 14px 16px 16px;
+    border-radius: 18px;
+  }
+
+  .about-fact--site .about-fact__title {
+    font-size: 1.05rem;
   }
 
   .lightbox__img {
@@ -2299,22 +2300,6 @@ html.lightbox-open {
     height: 36px;
   }
 
-  .hero__badge {
-    gap: 7px;
-    padding: 7px 12px 7px 7px;
-    border-radius: 13px;
-    font-size: 0.8rem;
-  }
-
-  .hero__badge-ico {
-    width: 22px;
-    height: 22px;
-  }
-
-  .hero__badge-ico svg {
-    width: 13px;
-    height: 13px;
-  }
 }
 
 @media (max-width: 340px) {
