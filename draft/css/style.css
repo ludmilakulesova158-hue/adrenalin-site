@@ -511,8 +511,8 @@ button {
 }
 
 .hero__dot--1 {
-  left: 46%;
-  top: 11%;
+  left: calc(50% - 6px);
+  top: 17%;
   width: 12px;
   height: 12px;
   background: var(--sun-400);
@@ -568,12 +568,6 @@ button {
   max-width: 620px;
 }
 
-@media (min-width: 1024px) {
-  .hero__content {
-    padding-top: 12px;
-  }
-}
-
 .hero__title {
   margin-top: 0;
   color: var(--navy);
@@ -613,12 +607,12 @@ button {
 .hero-bullets {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-top: 14px;
+  gap: 9px;
+  margin-top: clamp(28px, 3vw, 44px);
 }
 
 .hero-bullets--club {
-  margin-top: 6px;
+  margin-top: 9px;
 }
 
 .hero-bullet {
@@ -655,6 +649,10 @@ button {
   background: var(--wood-100);
 }
 
+.hero-bullet__ico--sky {
+  background: var(--sky-100);
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -673,7 +671,7 @@ button {
   position: relative;
   z-index: 1;
   grid-column: 3 / -1;
-  align-self: end;
+  align-self: start;
   width: 100%;
   max-width: none;
 }
