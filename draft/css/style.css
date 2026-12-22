@@ -1120,8 +1120,8 @@ button {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--col-gap);
-  align-items: stretch;
-  margin-top: clamp(22px, 2.2vw, 28px);
+  align-items: start;
+  margin-top: 16px;
 }
 
 .about-part__aside {
@@ -1136,11 +1136,9 @@ button {
   min-width: 0;
 }
 
-/* Часть 2: «Зона отдыха» — с разделительной линией сверху */
+/* Часть 2: «Зона отдыха» */
 .about-part--rest {
-  margin-top: clamp(34px, 3.6vw, 48px);
-  padding-top: 18px;
-  border-top: 1px solid rgba(0, 49, 83, 0.14);
+  margin-top: clamp(32px, 3.2vw, 40px);
 }
 
 .about-rest__title {
@@ -1152,7 +1150,7 @@ button {
 .about-facts__list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1163,8 +1161,6 @@ button {
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
 .about-fact__ico {
@@ -1211,7 +1207,7 @@ button {
 
 /* Зона отдыха: пункты слева, один под одним, с коротким дополнением */
 .about-rest__list {
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1222,8 +1218,6 @@ button {
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
 .about-rest__ico {
@@ -2241,7 +2235,6 @@ html.lightbox-open {
   .about-fact {
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 11px;
-    padding-top: 12px;
   }
 
   .about-fact__ico {
