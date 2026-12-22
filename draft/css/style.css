@@ -985,10 +985,10 @@ button {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-стена: 4×2 на десктопе и планшете, 2×4 на мобильном */
+/* Фото-галереи: по три фото в ряд (3×2 — игра, 3×1 — зона отдыха); на телефоне — по два */
 .about__gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.5vw, 18px) var(--col-gap);
   width: 100%;
   margin: 0;
@@ -1021,6 +1021,15 @@ button {
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+/* На 1024–1279 карточки уже (3 в ряд) — подписи чуть мельче, чтобы оставались в одну строку */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .about-photo figcaption {
+    gap: 5px;
+    padding: 7px 2px 0;
+    font-size: 0.72rem;
+  }
 }
 
 /* Увеличить фото по клику */
@@ -1098,29 +1107,21 @@ button {
   background: var(--sky-400);
 }
 
-.about-photo:nth-child(4n + 1) {
-  transform: rotate(-1.4deg);
+.about-photo--winter-wood .about-photo__dot {
+  background: var(--sky-600);
 }
 
-.about-photo:nth-child(4n + 2) {
-  transform: translateY(10px) rotate(1.1deg);
+.about-photo--winter-tires .about-photo__dot {
+  background: var(--wood-500);
 }
 
-.about-photo:nth-child(4n + 3) {
-  transform: rotate(1.2deg);
-}
-
-.about-photo:nth-child(4n + 4) {
-  transform: translateY(10px) rotate(-1.1deg);
-}
-
-/* Две части «О клубе»: слева пункты, справа фото по два в ряд (4-колоночная сетка) */
+/* Две части «О клубе»: слева пункты, справа фото по три в ряд (4-колоночная сетка) */
 .about-part__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--col-gap);
   align-items: stretch;
-  margin-top: clamp(22px, 2.4vw, 32px);
+  margin-top: clamp(22px, 2.2vw, 28px);
 }
 
 .about-part__aside {
@@ -1141,10 +1142,6 @@ button {
   border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
-.about-part--rest .about-part__grid {
-  margin-top: clamp(20px, 2.2vw, 28px);
-}
-
 .about-rest__title {
   margin-top: 0;
   white-space: nowrap;
@@ -1154,7 +1151,7 @@ button {
 .about-facts__list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1165,7 +1162,7 @@ button {
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
@@ -1203,17 +1200,17 @@ button {
 }
 
 .about-fact__text {
-  max-width: 23em;
-  margin-top: 5px;
+  max-width: 22em;
+  margin-top: 4px;
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
   line-height: 1.4;
 }
 
-/* Зона отдыха: два пункта слева, один под одним, с коротким дополнением */
+/* Зона отдыха: пункты слева, один под одним, с коротким дополнением */
 .about-rest__list {
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1224,7 +1221,7 @@ button {
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid rgba(0, 49, 83, 0.14);
 }
 
@@ -1239,6 +1236,10 @@ button {
 
 .about-rest__ico--wood {
   background: var(--wood-100);
+}
+
+.about-rest__ico--sky {
+  background: var(--sky-100);
 }
 
 .about-rest__ico svg {
@@ -1256,8 +1257,8 @@ button {
 }
 
 .about-rest__text {
-  max-width: 23em;
-  margin-top: 5px;
+  max-width: 22em;
+  margin-top: 4px;
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
@@ -1278,13 +1279,6 @@ button {
     width: 100%;
   }
 
-  .about-facts__list {
-    gap: 12px;
-  }
-
-  .about-rest__list {
-    gap: 12px;
-  }
 }
 
 
@@ -2036,29 +2030,6 @@ html.lightbox-open {
     scroll-margin-top: 60px;
   }
 
-  .about__gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 12px;
-    margin-top: 0;
-    padding-bottom: 16px;
-  }
-
-  .about-photo:nth-child(4n + 1) {
-    transform: rotate(-1.1deg);
-  }
-
-  .about-photo:nth-child(4n + 2) {
-    transform: translateY(10px) rotate(0.9deg);
-  }
-
-  .about-photo:nth-child(4n + 3) {
-    transform: rotate(1deg);
-  }
-
-  .about-photo:nth-child(4n + 4) {
-    transform: translateY(10px) rotate(-0.9deg);
-  }
-
   .slider {
     --tilt: 0deg;
   }
@@ -2128,6 +2099,7 @@ html.lightbox-open {
   }
 
   .about__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 10px;
     padding-bottom: 14px;
   }
