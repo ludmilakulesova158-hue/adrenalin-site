@@ -611,9 +611,6 @@ button {
   margin-top: 16px;
 }
 
-.hero-bullets--club {
-  margin-top: 9px;
-}
 
 .hero-bullet {
   display: flex;
@@ -668,7 +665,7 @@ button {
 /* На десктопе буллеты ближе к лиду и дальше от кнопок:
    сверху фиксированный отступ, снизу — остаток высоты (auto) */
 @media (min-width: 1024px) {
-  .hero-bullets:not(.hero-bullets--club) {
+  .hero-bullets {
     margin-top: 26px;
   }
 
@@ -678,7 +675,7 @@ button {
 }
 
 @media (min-width: 1280px) {
-  .hero-bullets:not(.hero-bullets--club) {
+  .hero-bullets {
     margin-top: 48px;
   }
 }
@@ -1141,14 +1138,14 @@ button {
   transform: translateY(10px) rotate(-1.1deg);
 }
 
-/* Факты о клубе: один плоский список 2×2 без заголовков-групп */
+/* Факты о клубе: один плоский список 3 + 2 без заголовков-групп (6 колонок) */
 .about-facts {
   margin-top: clamp(22px, 2.4vw, 32px);
 }
 
 .about-facts__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: var(--col-gap);
   row-gap: 16px;
   margin: 0;
@@ -1164,6 +1161,12 @@ button {
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid rgba(0, 49, 83, 0.14);
+}
+
+/* Нижний ряд: «Своя оборудованная площадка» (приоритет) и «Выезды» — по половине ширины */
+.about-fact:nth-child(4),
+.about-fact:nth-child(5) {
+  grid-column: span 3;
 }
 
 .about-fact__ico {
@@ -1207,6 +1210,66 @@ button {
   line-height: 1.4;
 }
 
+/* Зона отдыха: отдельная часть в «О клубе» между фактами и фото */
+.about-rest {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+  margin-top: clamp(22px, 2.4vw, 32px);
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 49, 83, 0.14);
+}
+
+.about-rest__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.about-rest__list {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-rest__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.about-rest__ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: var(--sun-100);
+}
+
+.about-rest__ico--wood {
+  background: var(--wood-100);
+}
+
+.about-rest__ico svg {
+  width: 16px;
+  height: 16px;
+}
+
 @media (max-width: 1023.98px) {
   .about-facts__list {
     grid-template-columns: minmax(0, 1fr);
@@ -1214,19 +1277,20 @@ button {
     row-gap: 12px;
   }
 
-  .about-fact {
+  .about-fact,
+  .about-fact:nth-child(4),
+  .about-fact:nth-child(5) {
     grid-column: auto;
   }
-}
 
-/* Десктоп: шахматный порядок цветов — 3-й и 4-й факты меняются местами визуально */
-@media (min-width: 1024px) {
-  .about-fact:nth-child(3) {
-    order: 4;
+  .about-rest {
+    display: block;
+    max-width: 660px;
   }
 
-  .about-fact:nth-child(4) {
-    order: 3;
+  .about-rest__list {
+    margin-top: 10px;
+    gap: 8px 24px;
   }
 }
 
@@ -2052,10 +2116,6 @@ html.lightbox-open {
   .hero-bullets {
     margin-top: 16px;
     gap: 8px;
-  }
-
-  .hero-bullets--club {
-    margin-top: 8px;
   }
 
   .hero__actions {
