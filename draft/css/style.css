@@ -1131,8 +1131,9 @@ button {
   flex-direction: column;
 }
 
-.about-part__grid > .about__gallery {
+.about-gallery {
   grid-column: 3 / span 2;
+  min-width: 0;
 }
 
 /* Часть 2: «Зона отдыха» — с разделительной линией сверху */
@@ -1265,20 +1266,140 @@ button {
   line-height: 1.4;
 }
 
+/* Мобильная галерея «О клубе»: панель управления над лентой (на десктопе скрыта) */
+.about-gallery__bar {
+  display: none;
+}
+
+.about-gallery__bar[hidden] {
+  display: none !important;
+}
+
+.about-gallery__dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: auto;
+}
+
+.about-gallery__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #B08D57;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.about-gallery__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 12px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.about-gallery__dot:hover {
+  background: var(--green-400);
+}
+
+.about-gallery__dot[aria-current="true"] {
+  width: 26px;
+  background: var(--green-600);
+}
+
+.about-gallery__counter {
+  min-width: 40px;
+  color: rgba(0, 49, 83, 0.78);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-gallery__arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-gallery__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-600);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.about-gallery__btn:hover {
+  background: var(--green-700);
+}
+
+.about-gallery__btn:active {
+  transform: scale(0.94);
+}
+
+.about-gallery__btn:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 2px;
+}
+
+.about-gallery__btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
 @media (max-width: 1023.98px) {
   .about-part__grid {
     display: flex;
     flex-direction: column;
     gap: 22px;
-    max-width: 660px;
   }
 
   .about-part__aside,
-  .about-part__grid > .about__gallery {
+  .about-gallery {
     grid-column: auto;
     width: 100%;
   }
 
+  .about-gallery__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .about__gallery {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .about__gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-photo {
+    flex: 0 0 clamp(232px, 78vw, 520px);
+    scroll-snap-align: start;
+  }
 }
 
 
@@ -2096,12 +2217,6 @@ html.lightbox-open {
 
   .about__tagline {
     margin-top: 8px;
-  }
-
-  .about__gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 10px;
-    padding-bottom: 14px;
   }
 
   .about-photo {

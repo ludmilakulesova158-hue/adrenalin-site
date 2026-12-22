@@ -251,6 +251,132 @@
     startAutoplay();
   }
 
+  /* ---------- Галереи фото «О клубе» (на мобильном — лента с перелистыванием) ---------- */
+  var aboutGalleries = Array.prototype.slice.call(document.querySelectorAll('[data-gallery]'));
+
+  aboutGalleries.forEach(function (gallery) {
+    var track = gallery.querySelector('[data-gallery-track]');
+    var dotsBox = gallery.querySelector('[data-gallery-dots]');
+    var counter = gallery.querySelector('[data-gallery-counter]');
+    var prevBtn = gallery.querySelector('[data-gallery-prev]');
+    var nextBtn = gallery.querySelector('[data-gallery-next]');
+    var bar = gallery.querySelector('.about-gallery__bar');
+    if (!track || !dotsBox || !counter || !prevBtn || !nextBtn) {
+      return;
+    }
+    var items = Array.prototype.slice.call(track.querySelectorAll('.about-photo'));
+    var total = items.length;
+    if (!total) {
+      return;
+    }
+    var current = 0;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = [];
+
+    if (bar) {
+      bar.hidden = false;
+    }
+
+    function stepSize() {
+      var style = window.getComputedStyle(track);
+      var gap = parseFloat(style.columnGap || style.gap) || 0;
+      return items[0].getBoundingClientRect().width + gap;
+    }
+
+    function isScrollable() {
+      return track.scrollWidth > track.clientWidth + 1;
+    }
+
+    function setState(index) {
+      current = Math.max(0, Math.min(total - 1, index));
+      dots.forEach(function (dot, i) {
+        if (i === current) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+      counter.textContent = (current + 1) + ' / ' + total;
+      prevBtn.disabled = current <= 0;
+      nextBtn.disabled = current >= total - 1;
+    }
+
+    function goTo(index) {
+      var target = Math.max(0, Math.min(total - 1, index));
+      var left = Math.round(target * stepSize());
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (left > maxScroll) {
+        left = maxScroll;
+      }
+      if (left < 0) {
+        left = 0;
+      }
+      if (typeof track.scrollTo === 'function') {
+        track.scrollTo({ left: left, behavior: reduced ? 'auto' : 'smooth' });
+      } else {
+        track.scrollLeft = left;
+      }
+      setState(target);
+    }
+
+    function syncFromScroll() {
+      if (!isScrollable()) {
+        return;
+      }
+      var step = stepSize();
+      setState(step ? Math.round(track.scrollLeft / step) : 0);
+    }
+
+    items.forEach(function (item, index) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'about-gallery__dot';
+      var cap = item.querySelector('figcaption');
+      var capText = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      dot.setAttribute('aria-label', 'Фото ' + (index + 1) + (capText ? ': ' + capText : ''));
+      dot.addEventListener('click', function () {
+        goTo(index);
+      });
+      dotsBox.appendChild(dot);
+      dots.push(dot);
+    });
+
+    prevBtn.addEventListener('click', function () {
+      goTo(current - 1);
+    });
+    nextBtn.addEventListener('click', function () {
+      goTo(current + 1);
+    });
+
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) {
+        return;
+      }
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        syncFromScroll();
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', syncFromScroll);
+    gallery.addEventListener('keydown', function (event) {
+      if (!isScrollable()) {
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(current - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    setState(0);
+  });
+
   /* ---------- Лайтбокс фото блока «О клубе» ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
   var lbItems = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
