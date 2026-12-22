@@ -600,7 +600,7 @@ button {
 
 .hero__lead {
   max-width: 34em;
-  margin-top: 14px;
+  margin-top: 28px;
   text-wrap: balance;
 }
 
@@ -1650,7 +1650,7 @@ html.lightbox-open {
   }
 
   .hero__lead {
-    margin-top: 16px;
+    margin-top: 20px;
   }
 
   .hero-bullets {
