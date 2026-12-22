@@ -1549,13 +1549,18 @@ html.lightbox-open {
 
 @media (max-width: 767.98px) {
   .site-header__inner {
+    position: relative;
     height: 60px;
     gap: 12px;
   }
 
   .brand__text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     align-items: center;
     text-align: center;
+    transform: translate(-50%, -50%);
   }
 
   .site-header__actions .header-phone {
