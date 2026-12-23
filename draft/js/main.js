@@ -467,6 +467,60 @@
     updateNavActive();
   }
 
+  /* ---------- Ответы на вопросы: один аккордеон на мобильном ---------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+
+  if (faqItems.length) {
+    var faqMobile = window.matchMedia('(max-width: 1023.98px)');
+    var faqDefaults = faqItems.filter(function (item) {
+      return item.hasAttribute('data-faq-default-open');
+    });
+
+    var closeFaqOthers = function (current) {
+      faqItems.forEach(function (item) {
+        if (item !== current && item.open) {
+          item.open = false;
+        }
+      });
+    };
+
+    faqItems.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (faqMobile.matches && item.open) {
+          closeFaqOthers(item);
+        }
+      });
+    });
+
+    var syncFaqView = function () {
+      if (!faqMobile.matches) {
+        return;
+      }
+      var secondDefault = faqDefaults[1];
+      if (secondDefault && secondDefault.open) {
+        var otherOpen = faqItems.some(function (item) {
+          return item !== secondDefault && item.open;
+        });
+        if (otherOpen) {
+          secondDefault.open = false;
+        }
+      }
+      var openItems = faqItems.filter(function (item) {
+        return item.open;
+      });
+      if (openItems.length > 1) {
+        closeFaqOthers(openItems[0]);
+      }
+    };
+
+    syncFaqView();
+    if (faqMobile.addEventListener) {
+      faqMobile.addEventListener('change', syncFaqView);
+    } else if (faqMobile.addListener) {
+      faqMobile.addListener(syncFaqView);
+    }
+  }
+
   /* ---------- Лайтбокс: фото «О клубе» и «Квестов» ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
   var lbAbout = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
