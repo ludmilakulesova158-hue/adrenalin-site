@@ -3735,3 +3735,119 @@ html.lightbox-open {
     padding: 6px 9px 6px 8px;
   }
 }
+
+/* ==========================================================================
+   Волны-переходы между блоками (черновик)
+   ========================================================================== */
+
+.has-wave {
+  position: relative;
+  isolation: isolate;
+}
+
+.about.has-wave,
+.formats.has-wave,
+.quests.has-wave,
+.reviews.has-wave,
+.faq.has-wave,
+.draft-next.has-wave {
+  padding-bottom: clamp(64px, 6.4vw, 92px);
+}
+
+/* Цвета перехода: задний слой и передний (фон следующего блока) */
+.about.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+.formats.has-wave {
+  --wave-back: #DCEBCB;
+  --wave-front: #EEF4E4;
+}
+
+.quests.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+.reviews.has-wave {
+  --wave-back: #DFECD4;
+  --wave-front: #F0F6E8;
+}
+
+/* В черновике после FAQ идёт очередь блоков (#EEF4E4); при переносе в чистовик — navy подвала */
+.faq.has-wave {
+  --wave-back: #DCEBCB;
+  --wave-front: #EEF4E4;
+}
+
+.draft-next.has-wave {
+  --wave-back: #0F4563;
+  --wave-front: #003153;
+}
+
+.section-wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.section-wave svg {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 5.6vw, 88px);
+}
+
+.section-wave--flip svg {
+  transform: scaleX(-1);
+}
+
+.section-wave__back {
+  fill: var(--wave-back, #DCEBCB);
+}
+
+.section-wave__front {
+  fill: var(--wave-front, #FBF5E8);
+}
+
+/* Верх принимающих секций — чистый базовый цвет, чтобы волна стыковалась без шва */
+.formats,
+.reviews {
+  --section-base: var(--sand-50);
+}
+
+.quests,
+.draft-next {
+  --section-base: #EEF4E4;
+}
+
+.faq {
+  --section-base: var(--green-50);
+}
+
+.site-footer {
+  --section-base: var(--navy);
+  position: relative;
+  isolation: isolate;
+}
+
+.formats::before,
+.quests::before,
+.reviews::before,
+.faq::before,
+.draft-next::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: clamp(48px, 5.6vw, 88px);
+  background: linear-gradient(to bottom, var(--section-base) 0%, var(--section-base) 58%, transparent 100%);
+  pointer-events: none;
+}
