@@ -3532,8 +3532,8 @@ html.lightbox-open {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--green-100);
-  color: var(--green-700);
+  background: var(--sky-100);
+  color: #1F5C82;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
