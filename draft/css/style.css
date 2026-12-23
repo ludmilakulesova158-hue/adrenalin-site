@@ -3404,27 +3404,65 @@ html.lightbox-open {
   line-height: 1.4;
 }
 
-.faq__help-text a {
-  color: var(--green-700);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(63, 122, 70, 0.35);
-  transition: border-color 0.15s ease, color 0.15s ease;
+.faq__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
-.faq__help-text a[href^="tel:"] {
-  white-space: nowrap;
-}
-
-.faq__help-text a:hover {
+.faq__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px 6px 10px;
+  border: 1px solid rgba(0, 49, 83, 0.12);
+  border-radius: 999px;
+  background: #fff;
   color: var(--navy);
-  border-color: rgba(0, 49, 83, 0.4);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
-.faq__help-text a:focus-visible {
+.faq__contact svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.faq__contact--max svg {
+  width: 17px;
+  height: 17px;
+}
+
+.faq__contact:hover {
+  background: var(--green-50);
+  border-color: rgba(63, 122, 70, 0.35);
+  color: var(--green-700);
+  transform: translateY(-1px);
+}
+
+.faq__contact:focus-visible {
   outline: 3px solid var(--sun-400);
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+.faq__contact--phone {
+  background: var(--green-600);
+  border-color: var(--green-600);
+  color: #fff;
+}
+
+.faq__contact--phone:hover {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: #fff;
 }
 
 .faq__list {
@@ -3607,5 +3645,14 @@ html.lightbox-open {
   .faq__help-ico {
     width: 40px;
     height: 40px;
+  }
+
+  .faq__contacts {
+    gap: 6px;
+  }
+
+  .faq__contact {
+    gap: 5px;
+    padding: 6px 9px 6px 8px;
   }
 }
