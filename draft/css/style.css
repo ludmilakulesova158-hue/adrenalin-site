@@ -3281,24 +3281,16 @@ html.lightbox-open {
 .faq__inner {
   position: relative;
   z-index: 1;
-}
-
-.faq__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);
   align-items: start;
 }
 
-.faq__aside {
-  grid-column: 1 / span 5;
-  grid-row: 1;
-  align-self: start;
-  min-width: 0;
-}
-
 .faq__intro {
   position: relative;
+  grid-column: 1 / span 5;
+  grid-row: 1;
   min-width: 0;
 }
 
@@ -3364,11 +3356,13 @@ html.lightbox-open {
 }
 
 .faq__help {
+  grid-column: 7 / -1;
+  grid-row: 1;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: 14px;
-  margin-top: clamp(20px, 2vw, 26px);
+  margin-top: 0;
   padding: 16px 18px;
   border: 1px solid rgba(0, 49, 83, 0.06);
   border-radius: 20px;
@@ -3465,11 +3459,20 @@ html.lightbox-open {
   color: #fff;
 }
 
-.faq__list {
-  grid-column: 7 / -1;
-  grid-row: 1;
+.faq__columns {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: stretch;
+  margin-top: clamp(24px, 2.2vw, 30px);
+}
+
+.faq__col {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 10px;
   min-width: 0;
 }
@@ -3559,6 +3562,12 @@ html.lightbox-open {
   line-height: 1.45;
 }
 
+@media (min-width: 1024px) {
+  .faq-item__a p {
+    min-height: calc(2 * 1.45em);
+  }
+}
+
 .faq-item[open] .faq-item__a {
   animation: faqAnswer 0.22s ease-out;
 }
@@ -3575,17 +3584,13 @@ html.lightbox-open {
 }
 
 @media (max-width: 1023.98px) {
-  .faq__grid {
+  .faq__inner {
     display: flex;
     flex-direction: column;
   }
 
-  .faq__aside {
-    display: contents;
-  }
-
   .faq__intro,
-  .faq__list,
+  .faq__columns,
   .faq__help {
     width: 100%;
     max-width: 720px;
@@ -3595,8 +3600,11 @@ html.lightbox-open {
     order: 1;
   }
 
-  .faq__list {
+  .faq__columns {
     order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     margin-top: clamp(20px, 3vw, 26px);
   }
 
