@@ -3249,3 +3249,48 @@ html.lightbox-open {
     animation: none;
   }
 }
+
+/* Мобильный герой: меньше отступ сверху, слайдер после буллитов, кнопки под слайдером (≤767.98px) */
+@media (max-width: 767.98px) {
+  .hero {
+    padding-top: 20px;
+  }
+
+  .hero__inner {
+    gap: 0;
+  }
+
+  .hero__content {
+    display: contents;
+  }
+
+  .hero__media {
+    margin-top: 28px;
+  }
+
+  .hero__actions {
+    margin-top: 0;
+    padding-top: 26px;
+  }
+}
+
+/* Мобильная шапка: иконки мессенджеров по центру вместо названия клуба (≤767.98px) */
+@media (max-width: 767.98px) {
+  .brand__text {
+    display: none;
+  }
+
+  .site-header__actions .header-socials {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    gap: 8px;
+    transform: translate(-50%, -50%);
+  }
+
+  .site-header__actions .header-social {
+    width: 44px;
+    height: 44px;
+  }
+}
