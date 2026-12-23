@@ -3716,6 +3716,385 @@ html.lightbox-open {
 }
 
 /* ==========================================================================
+   Контакты (Блок 10; черновик)
+   ========================================================================== */
+
+.contacts {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background: var(--sand-50);
+  scroll-margin-top: 60px;
+}
+
+.contacts__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+
+.contacts__info {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+
+.contacts__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.contacts__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.contacts__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.contacts__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.contacts__lead {
+  max-width: 34em;
+  margin-top: clamp(16px, 1.6vw, 20px);
+}
+
+.contacts__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: clamp(20px, 2vw, 26px);
+  font-style: normal;
+}
+
+.contacts__address-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sun-100);
+  color: #C8911A;
+}
+
+.contacts__address-body {
+  min-width: 0;
+}
+
+.contacts__address-label {
+  color: var(--green-700);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contacts__address-text {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.contacts__address-note {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.contacts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: clamp(20px, 2vw, 26px);
+}
+
+.contacts__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 15px;
+  border: 1.5px solid rgba(0, 49, 83, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 18px -14px rgba(0, 49, 83, 0.3);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.contacts__btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.contacts__btn--max svg {
+  width: 19px;
+  height: 19px;
+}
+
+.contacts__btn:hover {
+  background: var(--green-50);
+  border-color: rgba(63, 122, 70, 0.38);
+  color: var(--green-700);
+  transform: translateY(-1px);
+}
+
+.contacts__btn:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 2px;
+}
+
+.contacts__btn--phone {
+  min-height: 52px;
+  padding: 13px 20px;
+  border-color: var(--green-600);
+  background: var(--green-600);
+  box-shadow: 0 16px 30px -16px rgba(47, 107, 58, 0.75), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.contacts__btn--phone svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contacts__btn--phone:hover {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 34px -16px rgba(47, 107, 58, 0.82), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.contacts__btn--phone:active {
+  transform: translateY(0);
+}
+
+.contacts__btn--email {
+  font-weight: 700;
+}
+
+.contacts__socials {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 8px;
+}
+
+.contacts__map {
+  grid-column: 7 / -1;
+  min-width: 0;
+}
+
+.contacts__map-card {
+  padding: 10px;
+  border: 1px solid rgba(0, 49, 83, 0.06);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 22px 44px -30px rgba(42, 70, 32, 0.45), 0 8px 20px -16px rgba(0, 49, 83, 0.18);
+}
+
+.contacts__map-canvas {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: var(--green-50);
+}
+
+.contacts__map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contacts__map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 12px 6px 4px;
+}
+
+.contacts__map-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.contacts__map-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-500);
+}
+
+.contacts__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green-700);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 99, 56, 0.35);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.contacts__map-link svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.contacts__map-link:hover {
+  color: var(--green-600);
+  text-decoration-color: currentColor;
+}
+
+.contacts__map-link:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1023.98px) {
+  .contacts__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contacts__info,
+  .contacts__map {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .contacts__map {
+    margin-top: 24px;
+  }
+
+  .contacts__map-canvas {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .contacts__address {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .contacts__address-ico {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contacts__actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .contacts__btn {
+    gap: 7px;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+
+  .contacts__btn--phone {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 18px;
+    font-size: 1rem;
+  }
+
+  .contacts__btn--email {
+    width: 100%;
+  }
+
+  .contacts__socials {
+    gap: 6px;
+  }
+
+  .contacts__map {
+    margin-top: 22px;
+  }
+
+  .contacts__map-card {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .contacts__map-canvas {
+    aspect-ratio: auto;
+    height: clamp(220px, 60vw, 270px);
+    border-radius: 14px;
+  }
+
+  .contacts__map-bar {
+    padding: 10px 4px 4px;
+  }
+}
+
+/* ==========================================================================
    Волны-переходы между блоками (черновик)
    ========================================================================== */
 
@@ -3728,6 +4107,7 @@ html.lightbox-open {
 .quests.has-wave,
 .reviews.has-wave,
 .faq.has-wave,
+.contacts.has-wave,
 .draft-next.has-wave {
   padding-bottom: clamp(64px, 6.4vw, 92px);
 }
@@ -3753,8 +4133,13 @@ html.lightbox-open {
   --wave-front: #F0F6E8;
 }
 
-/* В черновике после FAQ идёт очередь блоков (#EEF4E4); при переносе в чистовик — navy подвала */
+/* В черновике после FAQ идут «Контакты» (sand-50), затем очередь блоков (#EEF4E4) */
 .faq.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+.contacts.has-wave {
   --wave-back: #DCEBCB;
   --wave-front: #EEF4E4;
 }
