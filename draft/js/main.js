@@ -35,6 +35,30 @@
     });
   }
 
+  /* ---------- Мобильный герой: кнопки под слайдером ---------- */
+  var heroContent = document.querySelector('.hero__content');
+  var heroMedia = document.querySelector('.hero__media');
+  var heroActions = document.querySelector('.hero__actions');
+
+  if (heroContent && heroMedia && heroActions && window.matchMedia) {
+    var heroMq = window.matchMedia('(max-width: 767.98px)');
+    var placeHeroActions = function () {
+      if (heroMq.matches) {
+        if (heroMedia.nextSibling !== heroActions) {
+          heroMedia.parentNode.insertBefore(heroActions, heroMedia.nextSibling);
+        }
+      } else if (heroActions.parentNode !== heroContent) {
+        heroContent.appendChild(heroActions);
+      }
+    };
+    placeHeroActions();
+    if (heroMq.addEventListener) {
+      heroMq.addEventListener('change', placeHeroActions);
+    } else if (heroMq.addListener) {
+      heroMq.addListener(placeHeroActions);
+    }
+  }
+
   /* ---------- Фото-слайдер главного экрана ---------- */
   var slider = document.querySelector('[data-slider]');
 

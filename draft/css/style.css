@@ -3249,3 +3249,23 @@ html.lightbox-open {
     animation: none;
   }
 }
+
+/* Черновик: мобильный герой — слайдер после буллитов, кнопки под слайдером (≤767.98px) */
+@media (max-width: 767.98px) {
+  .hero__inner {
+    gap: 0;
+  }
+
+  .hero__content {
+    display: contents;
+  }
+
+  .hero__media {
+    margin-top: 28px;
+  }
+
+  .hero__actions {
+    margin-top: 0;
+    padding-top: 26px;
+  }
+}
