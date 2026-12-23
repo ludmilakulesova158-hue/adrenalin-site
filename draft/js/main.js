@@ -66,7 +66,6 @@
     var viewport = slider.querySelector('[data-slider-viewport]');
     var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
     var dotsBox = slider.querySelector('.slider__dots');
-    var counter = slider.querySelector('[data-slider-counter]');
     var prevBtn = slider.querySelector('[data-slider-prev]');
     var nextBtn = slider.querySelector('[data-slider-next]');
     var pauseBtn = slider.querySelector('[data-slider-pause]');
@@ -97,9 +96,6 @@
           dot.removeAttribute('aria-current');
         }
       });
-      if (counter) {
-        counter.textContent = (current + 1) + ' / ' + total;
-      }
     }
 
     function goTo(index, manual) {
@@ -281,11 +277,10 @@
   aboutGalleries.forEach(function (gallery) {
     var track = gallery.querySelector('[data-gallery-track]');
     var dotsBox = gallery.querySelector('[data-gallery-dots]');
-    var counter = gallery.querySelector('[data-gallery-counter]');
     var prevBtn = gallery.querySelector('[data-gallery-prev]');
     var nextBtn = gallery.querySelector('[data-gallery-next]');
     var bar = gallery.querySelector('.about-gallery__bar');
-    if (!track || !dotsBox || !counter || !prevBtn || !nextBtn) {
+    if (!track || !dotsBox || !prevBtn || !nextBtn) {
       return;
     }
     var items = Array.prototype.slice.call(track.querySelectorAll('.about-photo, .review-card'));
@@ -320,7 +315,6 @@
           dot.removeAttribute('aria-current');
         }
       });
-      counter.textContent = (current + 1) + ' / ' + total;
       prevBtn.disabled = current <= 0;
       nextBtn.disabled = current >= total - 1;
     }

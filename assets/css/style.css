@@ -977,14 +977,6 @@ a.footer-phone:hover {
   display: block;
 }
 
-.slider__counter {
-  min-width: 40px;
-  color: rgba(0, 49, 83, 0.78);
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 
 .slider__btn {
   display: grid;
@@ -1469,14 +1461,6 @@ a.footer-phone:hover {
   }
 }
 
-.about-gallery__counter {
-  min-width: 40px;
-  color: rgba(0, 49, 83, 0.78);
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 
 .about-gallery__arrows {
   display: flex;
