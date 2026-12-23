@@ -590,10 +590,7 @@ a.header-phone {
   position: relative;
   overflow: hidden;
   padding: calc(clamp(22px, 3vw, 44px) + 16px) 0 clamp(82px, 7.4vw, 104px);
-  background:
-    radial-gradient(880px 560px at 94% 2%, rgba(255, 214, 102, 0.52), transparent 64%),
-    radial-gradient(760px 520px at -6% 104%, rgba(197, 224, 172, 0.68), transparent 62%),
-    var(--sand-50);
+  background: var(--sand-50);
 }
 
 .hero__deco {
@@ -1017,10 +1014,7 @@ a.header-phone {
   position: relative;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
   scroll-margin-top: 60px;
-  background:
-    radial-gradient(760px 460px at 94% 32%, rgba(255, 214, 102, 0.22), transparent 62%),
-    radial-gradient(620px 440px at 4% 100%, rgba(197, 224, 172, 0.5), transparent 65%),
-    #EEF4E4;
+  background: #EEF4E4;
 }
 
 /* Шапка блока: только «О клубе» + короткий подзаголовок слева (без лида) */
@@ -1701,10 +1695,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(680px 460px at 96% 0%, rgba(255, 214, 102, 0.18), transparent 62%),
-    radial-gradient(560px 420px at 0% 100%, rgba(197, 224, 172, 0.42), transparent 65%),
-    var(--sand-50);
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -2030,10 +2021,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(640px 460px at 94% 74%, rgba(255, 214, 102, 0.17), transparent 66%),
-    radial-gradient(560px 420px at 4% 100%, rgba(197, 224, 172, 0.42), transparent 65%),
-    #EEF4E4;
+  background: #EEF4E4;
   scroll-margin-top: 60px;
 }
 
@@ -2340,10 +2328,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(640px 440px at 94% 10%, rgba(197, 224, 172, 0.42), transparent 66%),
-    radial-gradient(560px 420px at 4% 100%, rgba(255, 214, 102, 0.18), transparent 65%),
-    var(--sand-50);
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -2763,10 +2748,7 @@ html.lightbox-open {
 .site-footer {
   padding: clamp(28px, 2.8vw, 42px) 0 clamp(20px, 1.8vw, 24px);
   color: #F7F1E4;
-  background:
-    radial-gradient(560px 360px at 94% 0%, rgba(255, 214, 102, 0.14), transparent 66%),
-    radial-gradient(520px 360px at 2% 100%, rgba(197, 224, 172, 0.12), transparent 64%),
-    var(--navy);
+  background: var(--navy);
 }
 
 .site-footer__top {
@@ -3336,10 +3318,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(600px 420px at 95% 4%, rgba(255, 214, 102, 0.2), transparent 64%),
-    radial-gradient(620px 460px at 2% 100%, rgba(197, 224, 172, 0.46), transparent 66%),
-    var(--green-50);
+  background: var(--green-50);
   scroll-margin-top: 60px;
 }
 
@@ -3742,7 +3721,6 @@ html.lightbox-open {
 
 .has-wave {
   position: relative;
-  isolation: isolate;
 }
 
 .about.has-wave,
@@ -3812,42 +3790,4 @@ html.lightbox-open {
 
 .section-wave__front {
   fill: var(--wave-front, #FBF5E8);
-}
-
-/* Верх принимающих секций — чистый базовый цвет, чтобы волна стыковалась без шва */
-.formats,
-.reviews {
-  --section-base: var(--sand-50);
-}
-
-.quests,
-.draft-next {
-  --section-base: #EEF4E4;
-}
-
-.faq {
-  --section-base: var(--green-50);
-}
-
-.site-footer {
-  --section-base: var(--navy);
-  position: relative;
-  isolation: isolate;
-}
-
-.formats::before,
-.quests::before,
-.reviews::before,
-.faq::before,
-.draft-next::before,
-.site-footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: -1;
-  height: clamp(48px, 5.6vw, 88px);
-  background: linear-gradient(to bottom, var(--section-base) 0%, var(--section-base) 58%, transparent 100%);
-  pointer-events: none;
 }
