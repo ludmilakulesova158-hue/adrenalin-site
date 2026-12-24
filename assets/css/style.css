@@ -711,7 +711,7 @@ a.header-phone {
 .hero-bullet {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   color: var(--ink);
   font-size: var(--text-body);
   font-weight: var(--weight-text);
@@ -722,28 +722,14 @@ a.header-phone {
   display: grid;
   place-items: center;
   flex: none;
-  width: 24px;
-  height: 24px;
-  margin-top: -1px;
-  border-radius: 50%;
-  background: var(--green-100);
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
 }
 
 .hero-bullet__ico svg {
-  width: 15px;
-  height: 15px;
-}
-
-.hero-bullet__ico--sun {
-  background: var(--sun-200);
-}
-
-.hero-bullet__ico--wood {
-  background: var(--wood-100);
-}
-
-.hero-bullet__ico--sky {
-  background: var(--sky-100);
+  width: 18px;
+  height: 18px;
 }
 
 .hero__actions {
@@ -1280,31 +1266,17 @@ a.header-phone {
 
 .about-fact {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 10px;
   padding-top: 12px;
 }
 
 .about-fact__ico {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--green-100);
-}
-
-.about-fact__ico--sky {
-  background: var(--sky-100);
-}
-
-.about-fact__ico--sun {
-  background: var(--sun-100);
-}
-
-.about-fact__ico--wood {
-  background: var(--wood-100);
+  width: 24px;
+  height: 24px;
 }
 
 .about-fact__ico svg {
@@ -1338,27 +1310,17 @@ a.header-phone {
 
 .about-rest__item {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 10px;
   padding-top: 12px;
 }
 
 .about-rest__ico {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--sun-100);
-}
-
-.about-rest__ico--wood {
-  background: var(--wood-100);
-}
-
-.about-rest__ico--sky {
-  background: var(--sky-100);
+  width: 24px;
+  height: 24px;
 }
 
 .about-rest__ico svg {
@@ -2101,30 +2063,16 @@ html.lightbox-open {
 
 .quests-fact {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 10px;
 }
 
 .quests-fact__ico {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--green-100);
-}
-
-.quests-fact__ico--sun {
-  background: var(--sun-100);
-}
-
-.quests-fact__ico--sky {
-  background: var(--sky-100);
-}
-
-.quests-fact__ico--wood {
-  background: var(--wood-100);
+  width: 24px;
+  height: 24px;
 }
 
 .quests-fact__ico svg {
@@ -2283,13 +2231,13 @@ html.lightbox-open {
   }
 
   .quests-fact {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 11px;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
   }
 
   .quests-fact__ico {
-    width: 36px;
-    height: 36px;
+    width: 22px;
+    height: 22px;
   }
 
   .quests-fact__ico svg {
@@ -3099,13 +3047,13 @@ html.lightbox-open {
   }
 
   .about-fact {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 11px;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
   }
 
   .about-fact__ico {
-    width: 36px;
-    height: 36px;
+    width: 22px;
+    height: 22px;
   }
 
   .about-fact__ico svg {
@@ -3403,9 +3351,9 @@ html.lightbox-open {
   grid-column: 7 / -1;
   grid-row: 1;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: start;
-  gap: 14px;
+  gap: 12px;
   margin-top: 0;
   padding: 16px 18px;
   border: 1px solid rgba(0, 49, 83, 0.06);
@@ -3417,10 +3365,9 @@ html.lightbox-open {
 .faq__help-ico {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--sun-100);
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
   color: #C8911A;
 }
 
@@ -3667,15 +3614,10 @@ html.lightbox-open {
   }
 
   .faq__help {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
     padding: 14px 16px;
     border-radius: 18px;
-  }
-
-  .faq__help-ico {
-    width: 40px;
-    height: 40px;
   }
 
 }
