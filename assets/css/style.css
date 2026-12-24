@@ -590,10 +590,7 @@ a.header-phone {
   position: relative;
   overflow: hidden;
   padding: calc(clamp(22px, 3vw, 44px) + 16px) 0 clamp(82px, 7.4vw, 104px);
-  background:
-    radial-gradient(880px 560px at 94% 2%, rgba(255, 214, 102, 0.52), transparent 64%),
-    radial-gradient(760px 520px at -6% 104%, rgba(197, 224, 172, 0.68), transparent 62%),
-    var(--sand-50);
+  background: var(--sand-50);
 }
 
 .hero__deco {
@@ -1017,10 +1014,7 @@ a.header-phone {
   position: relative;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
   scroll-margin-top: 60px;
-  background:
-    radial-gradient(760px 460px at 94% 32%, rgba(255, 214, 102, 0.22), transparent 62%),
-    radial-gradient(620px 440px at 4% 100%, rgba(197, 224, 172, 0.5), transparent 65%),
-    #EEF4E4;
+  background: #EEF4E4;
 }
 
 /* Шапка блока: только «О клубе» + короткий подзаголовок слева (без лида) */
@@ -1701,10 +1695,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(680px 460px at 96% 0%, rgba(255, 214, 102, 0.18), transparent 62%),
-    radial-gradient(560px 420px at 0% 100%, rgba(197, 224, 172, 0.42), transparent 65%),
-    var(--sand-50);
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -2030,10 +2021,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(640px 460px at 94% 74%, rgba(255, 214, 102, 0.17), transparent 66%),
-    radial-gradient(560px 420px at 4% 100%, rgba(197, 224, 172, 0.42), transparent 65%),
-    #EEF4E4;
+  background: #EEF4E4;
   scroll-margin-top: 60px;
 }
 
@@ -2340,10 +2328,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(640px 440px at 94% 10%, rgba(197, 224, 172, 0.42), transparent 66%),
-    radial-gradient(560px 420px at 4% 100%, rgba(255, 214, 102, 0.18), transparent 65%),
-    var(--sand-50);
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -2763,10 +2748,7 @@ html.lightbox-open {
 .site-footer {
   padding: clamp(28px, 2.8vw, 42px) 0 clamp(20px, 1.8vw, 24px);
   color: #F7F1E4;
-  background:
-    radial-gradient(560px 360px at 94% 0%, rgba(255, 214, 102, 0.14), transparent 66%),
-    radial-gradient(520px 360px at 2% 100%, rgba(197, 224, 172, 0.12), transparent 64%),
-    var(--navy);
+  background: var(--navy);
 }
 
 .site-footer__top {
@@ -3336,10 +3318,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background:
-    radial-gradient(600px 420px at 95% 4%, rgba(255, 214, 102, 0.2), transparent 64%),
-    radial-gradient(620px 460px at 2% 100%, rgba(197, 224, 172, 0.46), transparent 66%),
-    var(--green-50);
+  background: var(--green-50);
   scroll-margin-top: 60px;
 }
 
@@ -3463,65 +3442,38 @@ html.lightbox-open {
   line-height: 1.4;
 }
 
-.faq__contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.faq__contact {
+.faq__help-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 11px 6px 10px;
-  border: 1px solid rgba(0, 49, 83, 0.12);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--navy);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-
-.faq__contact svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-.faq__contact--max svg {
-  width: 17px;
-  height: 17px;
-}
-
-.faq__contact:hover {
-  background: var(--green-50);
-  border-color: rgba(63, 122, 70, 0.35);
+  gap: 7px;
+  margin-top: 8px;
+  padding: 3px 0;
   color: var(--green-700);
-  transform: translateY(-1px);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 99, 56, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-.faq__contact:focus-visible {
+.faq__help-link svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.faq__help-link:hover {
+  color: var(--green-600);
+  text-decoration-color: currentColor;
+}
+
+.faq__help-link:focus-visible {
   outline: 3px solid var(--sun-400);
-  outline-offset: 2px;
-}
-
-.faq__contact--phone {
-  background: var(--green-600);
-  border-color: var(--green-600);
-  color: #fff;
-}
-
-.faq__contact--phone:hover {
-  background: var(--green-700);
-  border-color: var(--green-700);
-  color: #fff;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .faq__columns {
@@ -3726,12 +3678,434 @@ html.lightbox-open {
     height: 40px;
   }
 
-  .faq__contacts {
-    gap: 6px;
+}
+
+/* ==========================================================================
+   Контакты (Блок 10)
+   ========================================================================== */
+
+.contacts {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background: var(--sand-50);
+  scroll-margin-top: 60px;
+}
+
+.contacts__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+
+.contacts__info {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+
+.contacts__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.contacts__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.contacts__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.contacts__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.contacts__lead {
+  max-width: 34em;
+  margin-top: clamp(16px, 1.6vw, 20px);
+}
+
+.contacts__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: clamp(20px, 2vw, 26px);
+  font-style: normal;
+}
+
+.contacts__address-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -3px;
+  color: #C8911A;
+}
+
+.contacts__address-ico svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.contacts__address-body {
+  min-width: 0;
+}
+
+.contacts__address-label {
+  color: var(--green-700);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contacts__address-text {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.contacts__address-note {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.contacts__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: clamp(20px, 2vw, 26px);
+}
+
+.contacts__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.contacts__line svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.contacts__line--phone svg {
+  color: var(--green-600);
+}
+
+.contacts__line--email svg {
+  color: #C8911A;
+}
+
+.contacts__line:hover,
+.contacts__line:focus-visible {
+  color: var(--green-700);
+  text-decoration-color: currentColor;
+}
+
+.contacts__line:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.contacts__socials {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 0;
+  margin-left: -11px;
+}
+
+.contacts__social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--navy);
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.contacts__social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contacts__social--max svg {
+  width: 23px;
+  height: 23px;
+}
+
+.contacts__social:hover {
+  color: var(--green-700);
+  transform: translateY(-1px);
+}
+
+.contacts__social:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: -2px;
+}
+
+.contacts__map {
+  grid-column: 7 / -1;
+  min-width: 0;
+}
+
+.contacts__map-card {
+  padding: 10px;
+  border: 1px solid rgba(0, 49, 83, 0.06);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 22px 44px -30px rgba(42, 70, 32, 0.45), 0 8px 20px -16px rgba(0, 49, 83, 0.18);
+}
+
+.contacts__map-canvas {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 65 / 44;
+  border-radius: 16px;
+  background: var(--green-50);
+}
+
+.contacts__map-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.contacts__map-frame picture,
+.contacts__map-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contacts__map-frame img {
+  object-fit: cover;
+}
+
+.contacts__map-frame:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+
+.contacts__map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 6px 4px;
+}
+
+.contacts__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green-700);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 99, 56, 0.35);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.contacts__map-link svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.contacts__map-link:hover {
+  color: var(--green-600);
+  text-decoration-color: currentColor;
+}
+
+.contacts__map-link:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1023.98px) {
+  .contacts__inner {
+    display: flex;
+    flex-direction: column;
   }
 
-  .faq__contact {
-    gap: 5px;
-    padding: 6px 9px 6px 8px;
+  .contacts__info,
+  .contacts__map {
+    width: 100%;
+    max-width: 720px;
   }
+
+  .contacts__map {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .contacts__address {
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .contacts__details {
+    margin-top: 20px;
+  }
+
+  .contacts__line {
+    gap: 9px;
+    padding: 5px 0;
+    font-size: 1rem;
+  }
+
+  .contacts__socials {
+    margin-top: 0;
+  }
+
+  .contacts__map {
+    margin-top: 22px;
+  }
+
+  .contacts__map-card {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .contacts__map-canvas {
+    border-radius: 14px;
+  }
+
+  .contacts__map-bar {
+    padding: 10px 4px 4px;
+  }
+}
+
+/* ==========================================================================
+   Волны-переходы между блоками
+   ========================================================================== */
+
+.has-wave {
+  position: relative;
+}
+
+.about.has-wave,
+.formats.has-wave,
+.quests.has-wave,
+.reviews.has-wave,
+.faq.has-wave,
+.contacts.has-wave {
+  padding-bottom: clamp(64px, 6.4vw, 92px);
+}
+
+/* Цвета перехода: задний слой и передний (фон следующего блока) */
+.about.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+.formats.has-wave {
+  --wave-back: #DCEBCB;
+  --wave-front: #EEF4E4;
+}
+
+.quests.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+.reviews.has-wave {
+  --wave-back: #DFECD4;
+  --wave-front: #F0F6E8;
+}
+
+/* После FAQ идут «Контакты» (sand-50), затем подвал (navy) */
+.faq.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+.contacts.has-wave {
+  --wave-back: #0F4563;
+  --wave-front: #003153;
+}
+
+.section-wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.section-wave svg {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 5.6vw, 88px);
+}
+
+.section-wave--flip svg {
+  transform: scaleX(-1);
+}
+
+.section-wave__back {
+  fill: var(--wave-back, #DCEBCB);
+}
+
+.section-wave__front {
+  fill: var(--wave-front, #FBF5E8);
 }
