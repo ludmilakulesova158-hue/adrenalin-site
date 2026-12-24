@@ -3804,43 +3804,21 @@ html.lightbox-open {
   border-radius: 6px;
 }
 
+/* Иконки мессенджеров в «Контактах» повторяют кнопки шапки:
+   .header-social — белый круг 40×40 (44×44 на ≤767.98px), SVG 20px (MAX 21px). */
 .contacts__socials {
   display: flex;
   align-items: center;
-  gap: 0;
-  margin-top: 0;
-  margin-left: -11px;
+  gap: 8px;
+  margin-top: 8px;
+  margin-left: 0;
 }
 
-.contacts__social {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: var(--navy);
-  text-decoration: none;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.contacts__social svg {
-  width: 22px;
-  height: 22px;
-}
-
-.contacts__social--max svg {
-  width: 23px;
-  height: 23px;
-}
-
-.contacts__social:hover {
-  color: var(--green-700);
-  transform: translateY(-1px);
-}
-
-.contacts__social:focus-visible {
-  outline: 3px solid var(--sun-400);
-  outline-offset: -2px;
+@media (max-width: 767.98px) {
+  .contacts__socials .header-social {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .contacts__map {
@@ -3958,10 +3936,6 @@ html.lightbox-open {
     gap: 9px;
     padding: 5px 0;
     font-size: 1rem;
-  }
-
-  .contacts__socials {
-    margin-top: 0;
   }
 
   .contacts__map {
