@@ -3841,6 +3841,20 @@ html.lightbox-open {
   margin-top: clamp(20px, 2vw, 26px);
 }
 
+.contacts__direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contacts__btn-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
 .contacts__btn {
   display: inline-flex;
   align-items: center;
@@ -4071,15 +4085,98 @@ html.lightbox-open {
     font-size: 0.86rem;
   }
 
-  .contacts__btn--phone {
+  .contacts__direct {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
     width: 100%;
-    min-height: 52px;
-    padding: 13px 18px;
-    font-size: 1rem;
+    padding: 4px 16px;
+    border: 1px solid rgba(0, 49, 83, 0.06);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 14px 28px -24px rgba(42, 70, 32, 0.35);
   }
 
-  .contacts__btn--email {
+  .contacts__direct .contacts__btn {
+    justify-content: flex-start;
+    gap: 12px;
     width: 100%;
+    min-height: 50px;
+    padding: 7px 4px 7px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0;
+    transform: none;
+  }
+
+  .contacts__direct .contacts__btn + .contacts__btn {
+    border-top: 1px solid rgba(0, 49, 83, 0.08);
+  }
+
+  .contacts__direct .contacts__btn:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--green-700);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .contacts__direct .contacts__btn:active {
+    color: var(--green-600);
+  }
+
+  .contacts__direct .contacts__btn:focus-visible {
+    outline: 3px solid var(--sun-400);
+    outline-offset: -3px;
+    border-radius: 10px;
+  }
+
+  .contacts__direct .contacts__btn::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    opacity: 0.42;
+    transform: rotate(45deg);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .contacts__direct .contacts__btn:hover::after {
+    opacity: 0.9;
+    transform: rotate(45deg) translate(1px, -1px);
+  }
+
+  .contacts__direct .contacts__btn-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green-600);
+    color: #fff;
+  }
+
+  .contacts__direct .contacts__btn--email .contacts__btn-ico {
+    background: var(--sun-100);
+    color: #C8911A;
+  }
+
+  .contacts__direct .contacts__btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .contacts__direct .contacts__btn--email svg {
+    width: 18px;
+    height: 18px;
   }
 
   .contacts__socials {
