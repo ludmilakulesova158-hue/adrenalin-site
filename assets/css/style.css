@@ -3300,23 +3300,6 @@ html.lightbox-open {
   min-width: 0;
 }
 
-.faq__bubbles {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: clamp(68px, 6vw, 84px);
-  height: auto;
-  color: var(--green-600);
-  opacity: 0.15;
-  pointer-events: none;
-}
-
-.faq__bubbles svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .faq__title {
   color: var(--navy);
   font-family: var(--font-display);
@@ -3357,7 +3340,7 @@ html.lightbox-open {
 }
 
 .faq__lead {
-  max-width: min(25em, calc(100% - 104px));
+  max-width: 25em;
   margin-top: clamp(16px, 1.6vw, 20px);
 }
 
@@ -3558,16 +3541,6 @@ html.lightbox-open {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@media (max-width: 1199.98px) {
-  .faq__bubbles {
-    display: none;
-  }
-
-  .faq__lead {
-    max-width: 25em;
   }
 }
 
