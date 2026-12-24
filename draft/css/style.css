@@ -1051,7 +1051,7 @@ a.header-phone {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-галереи: по три фото в ряд (3×2 — игра, 3×1 — зона отдыха); на телефоне — по два */
+/* Фото-галереи: первая часть — 4 + 3 фото, зона отдыха — 3 в ряд; на планшете и телефоне — лента с прокруткой */
 .about__gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1061,9 +1061,18 @@ a.header-phone {
   padding: 2px 0 0;
 }
 
-/* Первая часть: 8 фото — 4 колонки × 2 ряда */
+/* Первая часть: 7 фото — 12-колоночная сетка: 4 фото в верхнем ряду (по 3 колонки)
+   и 3 более крупных в нижнем (по 4 колонки); оба ряда занимают всю ширину */
 .about__gallery--game {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.about__gallery--game .about-photo {
+  grid-column: span 3;
+}
+
+.about__gallery--game .about-photo:nth-child(n + 5) {
+  grid-column: span 4;
 }
 
 .about-photo {
@@ -1154,8 +1163,32 @@ a.header-phone {
   background: var(--green-400);
 }
 
-.about-photo--game .about-photo__dot {
+.about-photo--trench .about-photo__dot {
+  background: var(--green-600);
+}
+
+.about-photo--bomb .about-photo__dot {
   background: var(--sun-400);
+}
+
+.about-photo--point .about-photo__dot {
+  background: var(--sky-400);
+}
+
+.about-photo--winter .about-photo__dot {
+  background: var(--sky-600);
+}
+
+.about-photo--camo .about-photo__dot {
+  background: var(--wood-500);
+}
+
+.about-photo--tower .about-photo__dot {
+  background: var(--sun-500);
+}
+
+.about-photo--tactics .about-photo__dot {
+  background: var(--green-500);
 }
 
 .about-photo--wagon .about-photo__dot {
@@ -1168,30 +1201,6 @@ a.header-phone {
 
 .about-photo--games .about-photo__dot {
   background: var(--sun-500);
-}
-
-.about-photo--play .about-photo__dot {
-  background: var(--wood-500);
-}
-
-.about-photo--tires .about-photo__dot {
-  background: var(--sky-400);
-}
-
-.about-photo--winter-wood .about-photo__dot {
-  background: var(--sky-600);
-}
-
-.about-photo--winter-tires .about-photo__dot {
-  background: var(--wood-500);
-}
-
-.about-photo--tower .about-photo__dot {
-  background: var(--sun-500);
-}
-
-.about-photo--trench .about-photo__dot {
-  background: var(--green-600);
 }
 
 /* Две части «О клубе»: слева пункты, справа фото по три в ряд (4-колоночная сетка) */
