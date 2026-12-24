@@ -596,25 +596,10 @@ a.header-phone {
   background: var(--sand-50);
 }
 
-.hero__deco {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .hero__dot {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-}
-
-.hero__dot--1 {
-  left: calc(50% - 6px);
-  top: 17%;
-  width: 12px;
-  height: 12px;
-  background: var(--sun-400);
 }
 
 .hero__dot--2 {
@@ -637,15 +622,15 @@ a.header-phone {
   background: var(--green-200);
 }
 
+/* Мишень-«второе солнце»: выглядывает из-за верхнего левого угла фото-карточки */
 .hero__doodle {
   position: absolute;
-  top: 59%;
-  left: clamp(-84px, -5.9vw, -56px);
+  top: -44px;
+  left: -14px;
   z-index: 0;
-  width: clamp(84px, 7.2vw, 116px);
+  width: clamp(104px, 9vw, 136px);
   height: auto;
-  opacity: 0.16;
-  transform: rotate(-10deg);
+  opacity: 0.23;
   pointer-events: none;
 }
 
@@ -2950,7 +2935,6 @@ html.lightbox-open {
     max-width: 640px;
   }
 
-  .hero__dot--1,
   .hero__dot--2,
   .hero__doodle {
     display: none;
