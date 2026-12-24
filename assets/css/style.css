@@ -627,7 +627,7 @@ a.header-phone {
   opacity: 0.85;
 }
 
-/* Зелёная точка и прицел живут внутри .hero__media и привязаны к карточке слайдера */
+/* Прицел и зелёная точка (только ≤1023.98px) живут внутри .hero__media и привязаны к карточке слайдера */
 .hero__dot--3 {
   left: calc(-1 * clamp(40px, 5.6vw, 82px));
   bottom: 22px;
@@ -748,21 +748,30 @@ a.header-phone {
   min-height: 54px;
 }
 
-/* На десктопе буллеты ближе к лиду, кнопки — сразу за списком (не прижаты к низу слайдера) */
+/* На десктопе буллеты ближе к лиду, кнопки прижаты к нижнему краю фото-колонки;
+   зазор «буллеты → кнопки» больше, чем «лид → буллеты»; зелёная точка скрыта */
 @media (min-width: 1024px) {
   .hero-bullets {
     margin-top: 26px;
   }
 
   .hero__actions {
-    margin-top: 0;
-    padding-top: 30px;
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .hero__dot--3 {
+    display: none;
   }
 }
 
 @media (min-width: 1280px) {
   .hero-bullets {
     margin-top: 48px;
+  }
+
+  .hero__actions {
+    padding-top: 56px;
   }
 }
 
