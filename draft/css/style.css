@@ -35,6 +35,9 @@
   --ink: #1F1F1F;
   --white: #FFFFFF;
 
+  /* Единый цвет иконок-маркеров */
+  --icon-accent: #A8680A;
+
   /* Типографика (правила студии) */
   --text-lead: clamp(0.95rem, 0.5vw + 0.85rem, 1.125rem);
   --text-body: 1.02rem;
@@ -725,6 +728,7 @@ a.header-phone {
   width: 20px;
   height: 20px;
   margin-top: 2px;
+  color: var(--icon-accent);
 }
 
 .hero-bullet__ico svg {
@@ -1277,6 +1281,7 @@ a.header-phone {
   place-items: center;
   width: 24px;
   height: 24px;
+  color: var(--icon-accent);
 }
 
 .about-fact__ico svg {
@@ -1321,6 +1326,7 @@ a.header-phone {
   place-items: center;
   width: 24px;
   height: 24px;
+  color: var(--icon-accent);
 }
 
 .about-rest__ico svg {
@@ -2073,6 +2079,7 @@ html.lightbox-open {
   place-items: center;
   width: 24px;
   height: 24px;
+  color: var(--icon-accent);
 }
 
 .quests-fact__ico svg {
@@ -3368,7 +3375,7 @@ html.lightbox-open {
   width: 24px;
   height: 24px;
   margin-top: -1px;
-  color: #C8911A;
+  color: var(--icon-accent);
 }
 
 .faq__help-title {
