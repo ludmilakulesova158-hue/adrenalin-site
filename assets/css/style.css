@@ -1055,7 +1055,7 @@ a.header-phone {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-галереи: первая часть — 4×2 фото, зона отдыха — 3 в ряд; на планшете и телефоне — лента с прокруткой */
+/* Фото-галереи: первая часть — 4×2 фото, зона отдыха — 2 широких + 3 обычных; на планшете и телефоне — лента с прокруткой */
 .about__gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1068,6 +1068,19 @@ a.header-phone {
 /* Первая часть: 8 фото — 4 колонки × 2 ряда */
 .about__gallery--game {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Зона отдыха: 5 фото — 2 широких в верхнем ряду и 3 обычных в нижнем (6 подколонок) */
+.about__gallery--rest {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.about__gallery--rest > .about-photo {
+  grid-column: span 2;
+}
+
+.about__gallery--rest > .about-photo--wide {
+  grid-column: span 3;
 }
 
 .about-photo {
@@ -1196,6 +1209,14 @@ a.header-phone {
 
 .about-photo--stove .about-photo__dot {
   background: #B5502E;
+}
+
+.about-photo--mangal .about-photo__dot {
+  background: var(--sun-500);
+}
+
+.about-photo--parking .about-photo__dot {
+  background: var(--sky-600);
 }
 
 .about-photo--games .about-photo__dot {
