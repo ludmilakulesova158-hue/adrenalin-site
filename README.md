@@ -76,7 +76,16 @@ python -m http.server 8787 --bind 127.0.0.1
 
 ## Главный экран: как заменить или добавить фото слайда
 
-В `draft/index.html` и `index.html` в `.slider__viewport` сейчас 6 реальных слайдов `.hero-slide` (без заглушек): 4 летних (`hero-shields`, `hero-field`, `hero-trench`, `hero-tower` — 1280×960), вертикальный «Вагончик с печкой» (`hero-wagon`, 1086×1448, кадрируется через `--focus: 50% 76%`) и зимний 4:3 «Зимняя засада у снежных шин» (`hero-winter`, 842×632, кроп из 842×1869).
+В `index.html`, `draft/index.html`, `draft/variant-2.html` и `draft/variant-3.html` в `.slider__viewport` сейчас 6 реальных слайдов `.hero-slide` (без заглушек), заменены 25.12.2026 по номерам из `C:\Users\admin\Downloads\замена`:
+
+1. `hero-1-tower.webp` — «На жёлтой вышке» (4:3, 1280×960, `--focus: 50% 50%`);
+2. `hero-2-battle.webp` — «Игра в дыму» (4:3, 1280×960, `--focus: 50% 50%`);
+3. `hero-3-trench.webp` — «В окопе» (вертикальное 1050×1400, `--focus: 50% 38%`);
+4. `hero-4-shield.webp` — «За зелёным щитом» (вертикальное 1050×1400, `--focus: 50% 52%`);
+5. `hero-5-team.webp` — «Команда на вышке» (вертикальное 1050×1400, `--focus: 50% 42%`);
+6. `hero-6-winter.webp` — «Зимняя засада у шин» (зимнее 841×1870, `--focus: 50% 45%`, `data-season="winter"`).
+
+Все файлы — WebP q80, одинаковые в `assets/img` и `draft/assets/img`; конвертация — `_tools/prep_hero_replace.py`. Прежние `hero-shields/field/trench/tower/wagon/winter` из разметки убраны.
 
 Чтобы добавить или заменить слайд: положить WebP в `draft/assets/img/`, добавить/поправить `<figure class="hero-slide" data-season="…" data-caption="Название" style="--focus: 50% 50%">` с `<img src="assets/img/…" width="…" height="…" alt="…" loading="lazy" decoding="async">` (плашек с названием на фото нет — название только в `data-caption`). Для вертикальных фото кадрирование задаётся `--focus` (например, `50% 66%`). Точки и aria-label пересчитываются сами; счётчиков количества слайдов на сайте нет (убраны из разметки, CSS и JS).
 
@@ -95,7 +104,8 @@ python _tools\nbsp.py draft\index.html draft\brand.html
 - `make-logos.mjs`, `preview-logos.mjs` — генерация 3 вариантов логотипа (SVG с текстом в кривых + PNG). Шрифт Rubik TTF кладётся в `_tools/` и инстанцируется через fontTools.
 - `prep_photos.py` — конвертация исходных летних фото в WebP (`draft/assets/img/hero-*.webp`).
 - `prep_hero_wagon.py` — вертикальное фото вагончика для слайдера (`hero-wagon.webp`).
-- `prep_hero_winter.py` — зимнее фото для слайдера: кроп 4:3 842×632 → `hero-winter.webp` (в `assets/img` и `draft/assets/img`).
+- `prep_hero_winter.py` — прежнее зимнее фото для слайдера (заменено 25.12.2026).
+- `prep_hero_replace.py` — актуальные 6 фото слайдера из `C:\Users\admin\Downloads\замена\1.jpg … 6.jpg` → `hero-1-tower.webp` … `hero-6-winter.webp` (в `assets/img` и `draft/assets/img`, WebP q80).
 - `prep_about_photos.py` — фото блока «О клубе» (`about-*.webp`; первая галерея — 8 новых `about-game-*.webp`).
 - `prep_logo.py` — вырезка эмблемы логотипа и PNG 128/256/512.
 - `nbsp.py` — неразрывные пробелы.
