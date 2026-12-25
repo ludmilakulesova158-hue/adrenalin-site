@@ -2399,10 +2399,11 @@ html.lightbox-open {
   .quests__collage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "a b"
-      "c d"
-      "e f";
-    grid-auto-rows: clamp(128px, 40vw, 168px);
+      "a a"
+      "c b"
+      "c e"
+      "d f";
+    grid-auto-rows: clamp(128px, 40vw, 256px);
     gap: 10px;
   }
 
