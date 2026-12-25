@@ -558,7 +558,8 @@ a.header-phone {
   flex-direction: column;
 }
 
-.mobile-menu__nav a {
+.mobile-menu__nav a,
+.mobile-menu__nav-item {
   padding: 13px 4px;
   border-bottom: 1px solid rgba(0, 49, 83, 0.08);
   color: var(--navy);
