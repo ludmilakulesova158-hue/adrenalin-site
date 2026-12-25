@@ -526,6 +526,36 @@
     }
   }
 
+  /* ---------- «О клубе»: обе сетки 3×2 одной высоты, верх — по H3 «Командной игры» ---------- */
+  var aboutSection = document.getElementById('about');
+
+  if (aboutSection) {
+    var syncAboutCollages = function () {
+      var gamePart = aboutSection.querySelector('.about-part--game');
+      if (!gamePart) {
+        return;
+      }
+      var title = gamePart.querySelector('.about__tagline');
+      var aside = gamePart.querySelector('.about-part__aside');
+      if (!title || !aside) {
+        return;
+      }
+      var titleRect = title.getBoundingClientRect();
+      var asideRect = aside.getBoundingClientRect();
+      var offset = asideRect.top - titleRect.top;
+      var total = offset + asideRect.height;
+      aboutSection.style.setProperty('--about-head-offset', offset.toFixed(2) + 'px');
+      aboutSection.style.setProperty('--about-collage-h', total.toFixed(2) + 'px');
+    };
+
+    syncAboutCollages();
+    window.addEventListener('resize', syncAboutCollages);
+    window.addEventListener('load', syncAboutCollages);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAboutCollages);
+    }
+  }
+
   /* ---------- Лайтбокс: слайдер героя, фото «О клубе» и «Квестов» ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
   var lbHero = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
