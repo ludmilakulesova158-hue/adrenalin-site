@@ -1100,7 +1100,7 @@ a.header-phone {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-галереи: первая часть — 4×2 фото, зона отдыха — коллаж из 5 фото высотой в левый список; на планшете и телефоне — лента с прокруткой */
+/* Фото-галереи «О клуба»: на планшете и телефоне — лента с прокруткой; на десктопе (≥1024px) — 3 колонки × 2 ряда, высота = высоте левого списка */
 .about__gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1108,11 +1108,6 @@ a.header-phone {
   width: 100%;
   margin: 0;
   padding: 2px 0 0;
-}
-
-/* Первая часть: 8 фото — 4 колонки × 2 ряда */
-.about__gallery--game {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .about-photo {
@@ -1144,31 +1139,31 @@ a.header-phone {
   text-wrap: balance;
 }
 
-/* Зона отдыха (≥1024px): коллаж из 5 фото разного размера, высота = высоте левого списка.
+/* «О клубе» (≥1024px): обе галереи — 3 колонки × 2 ряда, равные карточки; высота = высоте левого списка.
    Обёртка .about-gallery растягивается по строке сетки (её высоту задаёт список),
    а галерея позиционируется внутри неё и заполняет ровно эту высоту. */
 @media (min-width: 1024px) {
-  .about-part--rest .about-part__grid {
+  .about-part .about-part__grid {
     align-items: stretch;
   }
 
-  .about-part--rest .about-gallery {
+  .about-part .about-gallery {
     position: relative;
   }
 
-  .about__gallery--rest {
+  .about__gallery {
     position: absolute;
     inset: 0;
     display: grid;
-    grid-template-columns: 250fr 223fr 206fr;
-    grid-template-rows: 170fr 155fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: clamp(14px, 1.5vw, 18px) var(--col-gap);
     width: auto;
     margin: 0;
     padding: 0;
   }
 
-  .about__gallery--rest > .about-photo {
+  .about__gallery > .about-photo {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -1176,7 +1171,7 @@ a.header-phone {
     overflow: hidden;
   }
 
-  .about__gallery--rest > .about-photo img {
+  .about__gallery > .about-photo img {
     flex: 1 1 0;
     min-height: 0;
     width: 100%;
@@ -1185,57 +1180,57 @@ a.header-phone {
     object-fit: cover;
   }
 
-  .about__gallery--rest > .about-photo figcaption {
+  .about__gallery > .about-photo figcaption {
     flex: none;
   }
 
-  /* широкий десктоп (≥1180px): слева высокий портрет, справа 2×2 */
-  .about-photo--gazebo {
-    grid-area: 1 / 1 / 3 / 2;
+  /* кадрирование под горизонтальные карточки 3×2 */
+  .about-photo--trench img {
+    object-position: 50% 55%;
   }
 
-  .about-photo--mangal {
-    grid-area: 1 / 2 / 2 / 3;
+  .about-photo--bomb img {
+    object-position: 50% 50%;
   }
 
-  .about-photo--wagon {
-    grid-area: 1 / 3 / 2 / 4;
+  .about-photo--point img {
+    object-position: 50% 55%;
   }
 
-  .about-photo--stove {
-    grid-area: 2 / 2 / 3 / 3;
+  .about-photo--winter img {
+    object-position: 50% 50%;
   }
 
-  .about-photo--parking {
-    grid-area: 2 / 3 / 3 / 4;
-  }
-}
-
-/* узкий десктоп (1024–1179.98px): 2 крупных сверху + 3 разной ширины снизу */
-@media (min-width: 1024px) and (max-width: 1179.98px) {
-  .about__gallery--rest {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 58fr 42fr;
+  .about-photo--camo img {
+    object-position: 50% 45%;
   }
 
-  .about-photo--gazebo {
-    grid-area: 1 / 1 / 2 / 8;
+  .about-photo--tower img {
+    object-position: 50% 50%;
   }
 
-  .about-photo--wagon {
-    grid-area: 1 / 8 / 2 / 13;
+  .about-photo--gazebo img {
+    object-position: 50% 50%;
   }
 
-  .about-photo--mangal {
-    grid-area: 2 / 1 / 3 / 6;
+  .about-photo--mangal img {
+    object-position: 50% 60%;
   }
 
-  .about-photo--stove {
-    grid-area: 2 / 6 / 3 / 10;
+  .about-photo--wagon img {
+    object-position: 50% 55%;
   }
 
-  .about-photo--parking {
-    grid-area: 2 / 10 / 3 / 13;
+  .about-photo--stove img {
+    object-position: 50% 55%;
+  }
+
+  .about-photo--parking img {
+    object-position: 50% 55%;
+  }
+
+  .about-photo--bench img {
+    object-position: 50% 28%;
   }
 }
 
@@ -1298,10 +1293,6 @@ a.header-phone {
   background: var(--sun-400);
 }
 
-.about-photo--position .about-photo__dot {
-  background: var(--green-400);
-}
-
 .about-photo--point .about-photo__dot {
   background: var(--sky-400);
 }
@@ -1318,10 +1309,6 @@ a.header-phone {
   background: var(--sun-500);
 }
 
-.about-photo--tactics .about-photo__dot {
-  background: var(--green-500);
-}
-
 .about-photo--wagon .about-photo__dot {
   background: var(--wood-500);
 }
@@ -1336,6 +1323,10 @@ a.header-phone {
 
 .about-photo--parking .about-photo__dot {
   background: var(--sky-600);
+}
+
+.about-photo--bench .about-photo__dot {
+  background: var(--sky-400);
 }
 
 .about-photo--games .about-photo__dot {
