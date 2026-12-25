@@ -80,7 +80,7 @@ python -m http.server 8787 --bind 127.0.0.1
 
 1. `hero-1-tower.webp` — «На жёлтой вышке» (4:3, 1280×960, `--focus: 50% 50%`);
 2. `hero-2-battle.webp` — «Игра в дыму» (4:3, 1280×960, `--focus: 50% 50%`);
-3. `hero-3-trench.webp` — «В окопе» (вертикальное 1050×1400, `--focus: 50% 38%`);
+3. `hero-3-quest.webp` — «Командный квест» (вертикальное 1050×1400, `--focus: 50% 64%`; заменено 25.12.2026, прежний `hero-3-trench.webp` «В окопе» не используется);
 4. `hero-4-shield.webp` — «За зелёным щитом» (вертикальное 1050×1400, `--focus: 50% 52%`);
 5. `hero-5-team.webp` — «Команда на вышке» (вертикальное 1050×1400, `--focus: 50% 42%`);
 6. `hero-6-winter.webp` — «Зимняя засада у шин» (зимнее 841×1870, `--focus: 50% 45%`, `data-season="winter"`).
@@ -105,6 +105,7 @@ python _tools\nbsp.py draft\index.html draft\brand.html
 - `prep_photos.py` — конвертация исходных летних фото в WebP (`draft/assets/img/hero-*.webp`).
 - `prep_hero_wagon.py` — вертикальное фото вагончика для слайдера (`hero-wagon.webp`).
 - `prep_hero_winter.py` — прежнее зимнее фото для слайдера (заменено 25.12.2026).
+- `prep_hero_slide3_quest.py` — замена 3-го слайда (25.12.2026): `hero-3-quest.webp` 1050×1400 из `Downloads\1c838263-89a2-4900-a6f5-838f5ba46bb0.jpg` (в `assets/img` и `draft/assets/img`).
 - `prep_hero_replace.py` — актуальные 6 фото слайдера из `C:\Users\admin\Downloads\замена\1.jpg … 6.jpg` → `hero-1-tower.webp` … `hero-6-winter.webp` (в `assets/img` и `draft/assets/img`, WebP q80).
 - `prep_about_photos.py` — фото блока «О клубе» (`about-*.webp`; первая галерея — 8 новых `about-game-*.webp`).
 - `prep_about_rest_photos.py` — 5 фото «Зоны отдыха» из `C:\Users\admin\Downloads\зоны отдыха` → `about-rest-{gazebo,mangal,wagon,stove,parking}.webp` (900×1200 WebP q80, в `assets/img` и `draft/assets/img`).
