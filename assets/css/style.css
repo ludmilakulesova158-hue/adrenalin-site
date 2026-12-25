@@ -2267,8 +2267,8 @@ html.lightbox-open {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-areas:
-    "a b b c"
-    "a d e f";
+    "a a b c"
+    "d e f f";
   grid-auto-rows: clamp(168px, 15vw, 216px);
   gap: clamp(10px, 0.9vw, 12px);
   align-self: center;
@@ -2308,12 +2308,12 @@ html.lightbox-open {
   border-radius: inherit;
 }
 
-.quests__tile--a img { object-position: center 52%; }
+.quests__tile--a img { object-position: center 48%; }
 .quests__tile--b img { object-position: center 50%; }
-.quests__tile--c img { object-position: center 45%; }
-.quests__tile--d img { object-position: center 45%; }
-.quests__tile--e img { object-position: center 58%; }
-.quests__tile--f img { object-position: center 45%; }
+.quests__tile--c img { object-position: center 52%; }
+.quests__tile--d img { object-position: center 54%; }
+.quests__tile--e img { object-position: center 45%; }
+.quests__tile--f img { object-position: center 50%; }
 
 .quests-photo__zoom {
   position: absolute;
@@ -2399,9 +2399,8 @@ html.lightbox-open {
   .quests__collage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "a c"
-      "a d"
-      "b b"
+      "a b"
+      "c d"
       "e f";
     grid-auto-rows: clamp(128px, 40vw, 168px);
     gap: 10px;
