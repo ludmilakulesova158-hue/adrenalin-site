@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=113">
+  <link rel="stylesheet" href="css/style.css?v=114">
   <style>
     /* Вариант 2: цвет иконок-маркеров #3F7A46 (переопределяет --icon-accent из css/style.css) */
     :root { --icon-accent: #3F7A46; }
@@ -130,21 +130,39 @@
             <div class="slider__viewport" data-slider-viewport>
               <figure class="hero-slide is-active" data-season="summer" data-caption="На жёлтой вышке" style="--focus: 50% 50%">
                 <img src="assets/img/hero-1-tower.webp" width="1280" height="960" alt="Мальчик в лазерном шлеме с бластером сидит внутри жёлтой деревянной вышки, на заднем плане — поле с разноцветными щитами" fetchpriority="high" decoding="async">
+                <button class="hero-slide__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: На жёлтой вышке">
+                  <span class="hero-slide__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                </button>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="Игра в дыму" style="--focus: 50% 50%">
                 <img src="assets/img/hero-2-battle.webp" width="1280" height="960" alt="Два игрока с лазерными бластерами на поле: один у зелёного щита, второй за деревянной катушкой, внизу — дым" loading="lazy" decoding="async">
+                <button class="hero-slide__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Игра в дыму">
+                  <span class="hero-slide__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                </button>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="Командный квест" style="--focus: 50% 64%">
                 <img src="assets/img/hero-3-quest.webp" width="1050" height="1400" alt="Три девочки в лазерных шлемах держат на верёвках жёлтый лабиринт-квест на траве, на заднем плане — покрышки и щиты площадки" loading="lazy" decoding="async">
+                <button class="hero-slide__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Командный квест">
+                  <span class="hero-slide__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                </button>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="За зелёным щитом" style="--focus: 50% 52%">
                 <img src="assets/img/hero-4-shield.webp" width="1050" height="1400" alt="Мальчик в чёрной толстовке и лазерном шлеме целится из бластера из-за зелёного деревянного щита" loading="lazy" decoding="async">
+                <button class="hero-slide__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: За зелёным щитом">
+                  <span class="hero-slide__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                </button>
               </figure>
               <figure class="hero-slide" data-season="summer" data-caption="Команда на вышке" style="--focus: 50% 42%">
                 <img src="assets/img/hero-5-team.webp" width="1050" height="1400" alt="Команда юных игроков с лазерными бластерами на жёлтой вышке и лестнице" loading="lazy" decoding="async">
+                <button class="hero-slide__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Команда на вышке">
+                  <span class="hero-slide__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                </button>
               </figure>
               <figure class="hero-slide" data-season="winter" data-caption="Зимняя засада у шин" style="--focus: 50% 45%">
                 <img src="assets/img/hero-6-winter.webp" width="841" height="1870" alt="Мальчик в жёлтой куртке и зимнем камуфляже целится из лазерного бластера из-за стопки зелёных покрышек в снегу" loading="lazy" decoding="async">
+                <button class="hero-slide__zoom" type="button" data-lightbox-open aria-label="Увеличить фото: Зимняя засада у шин">
+                  <span class="hero-slide__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                </button>
               </figure>
             </div>
 
@@ -1061,6 +1079,6 @@
     </button>
   </dialog>
 
-  <script src="js/main.js?v=13" defer></script>
+  <script src="js/main.js?v=14" defer></script>
 </body>
 </html>

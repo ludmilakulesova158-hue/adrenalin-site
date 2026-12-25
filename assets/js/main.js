@@ -60,6 +60,7 @@
   }
 
   /* ---------- Фото-слайдер главного экрана ---------- */
+  var heroSwipeGuard = 0;
   var slider = document.querySelector('[data-slider]');
 
   if (slider) {
@@ -127,6 +128,9 @@
       }
       stopAutoplay();
       timer = window.setInterval(function () {
+        if (document.documentElement.classList.contains('lightbox-open')) {
+          return;
+        }
         goTo(current + 1, false);
       }, DELAY);
     }
@@ -254,6 +258,7 @@
       var dx = event.clientX - startX;
       var dy = event.clientY - startY;
       if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        heroSwipeGuard = Date.now();
         if (dx < 0) {
           next(true);
         } else {
@@ -521,11 +526,12 @@
     }
   }
 
-  /* ---------- Лайтбокс: фото «О клубе» и «Квестов» ---------- */
+  /* ---------- Лайтбокс: слайдер героя, фото «О клубе» и «Квестов» ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
+  var lbHero = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
   var lbAbout = Array.prototype.slice.call(document.querySelectorAll('.about__gallery .about-photo'));
   var lbQuests = Array.prototype.slice.call(document.querySelectorAll('.quests__collage .quests-photo'));
-  var lbAll = lbAbout.concat(lbQuests);
+  var lbAll = lbAbout.concat(lbQuests, lbHero);
 
   if (lightbox && lbAll.length) {
     var lbImg = lightbox.querySelector('[data-lightbox-img]');
@@ -548,7 +554,8 @@
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt || '';
       }
-      lbCap.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      var capText = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : (item.getAttribute('data-caption') || '').trim();
+      lbCap.textContent = capText;
       lbCounter.textContent = (lbIndex + 1) + ' / ' + total;
     };
 
@@ -587,8 +594,11 @@
       var zoomBtn = item.querySelector('[data-lightbox-open]');
       if (zoomBtn) {
         zoomBtn.addEventListener('click', function () {
-          var isQuest = item.classList.contains('quests-photo');
-          var group = isQuest ? lbQuests : lbAbout;
+          var isHero = item.classList.contains('hero-slide');
+          if (isHero && Date.now() - heroSwipeGuard < 400) {
+            return;
+          }
+          var group = isHero ? lbHero : (item.classList.contains('quests-photo') ? lbQuests : lbAbout);
           openLightbox(group, group.indexOf(item), zoomBtn);
         });
       }

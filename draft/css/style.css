@@ -856,6 +856,51 @@ a.header-phone {
   }
 }
 
+/* Клик по активному фото слайдера — открыть его целиком в лайтбоксе */
+.hero-slide__zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: zoom-in;
+}
+
+.hero-slide__zoom:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: -6px;
+}
+
+.hero-slide__ico {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--navy);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.hero-slide:hover .hero-slide__ico,
+.hero-slide__zoom:focus-visible .hero-slide__ico {
+  opacity: 1;
+  transform: none;
+}
+
 /* Управление слайдером */
 .slider__ui {
   display: flex;
