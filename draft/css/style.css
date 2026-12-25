@@ -1055,7 +1055,7 @@ a.header-phone {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-галереи: первая часть — 4×2 фото, зона отдыха — коллаж из 5 фото высотой в левый список; на планшете и телефоне — лента с прокруткой */
+/* Фото-галереи: первая часть (черновик) — коллаж из 8 фото высотой в левый список, зона отдыха — коллаж из 5 фото; на планшете и телефоне — лента с прокруткой */
 .about__gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1063,11 +1063,6 @@ a.header-phone {
   width: 100%;
   margin: 0;
   padding: 2px 0 0;
-}
-
-/* Первая часть: 8 фото — 4 колонки × 2 ряда */
-.about__gallery--game {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .about-photo {
@@ -1097,6 +1092,125 @@ a.header-phone {
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
+}
+
+/* Часть 1 (черновик, ≥1024px): коллаж из 8 фото разного размера, высота = высоте левого списка.
+   Два ряда по 4 карточки, ширины в каждом ряду разные, ряды разной высоты (56% / 44%).
+   DOM-порядок карточек сохраняется (он же порядок вкладок, ленты и лайтбокса). */
+@media (min-width: 1024px) {
+  .about-part--game .about-part__grid {
+    align-items: stretch;
+  }
+
+  .about-part--game .about-gallery {
+    position: relative;
+  }
+
+  .about__gallery--game {
+    --collage-row-gap: clamp(14px, 1.5vw, 18px);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    gap: var(--collage-row-gap) var(--col-gap);
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .about__gallery--game > .about-photo {
+    flex: 0 0 calc((100% - 3 * var(--col-gap)) * var(--w) - 0.2px);
+    height: calc((100% - var(--collage-row-gap)) * 0.56);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .about__gallery--game > .about-photo:nth-child(n + 5) {
+    height: calc((100% - var(--collage-row-gap)) * 0.44);
+  }
+
+  .about__gallery--game > .about-photo img {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .about__gallery--game > .about-photo figcaption {
+    flex: none;
+  }
+
+  /* доли ширины в ряду (сумма = 1 в каждом ряду) */
+  .about-photo--trench {
+    --w: 0.26;
+  }
+
+  .about-photo--position {
+    --w: 0.22;
+  }
+
+  .about-photo--bomb {
+    --w: 0.24;
+  }
+
+  .about-photo--point {
+    --w: 0.28;
+  }
+
+  .about-photo--winter {
+    --w: 0.25;
+  }
+
+  .about-photo--camo {
+    --w: 0.21;
+  }
+
+  .about-photo--tower {
+    --w: 0.31;
+  }
+
+  .about-photo--tactics {
+    --w: 0.23;
+  }
+
+  /* кадрирование под новые пропорции */
+  .about__gallery--game .about-photo--trench img {
+    object-position: 50% 55%;
+  }
+
+  .about__gallery--game .about-photo--position img {
+    object-position: 68% 42%;
+  }
+
+  .about__gallery--game .about-photo--bomb img {
+    object-position: 50% 50%;
+  }
+
+  .about__gallery--game .about-photo--point img {
+    object-position: 50% 55%;
+  }
+
+  .about__gallery--game .about-photo--winter img {
+    object-position: 45% 50%;
+  }
+
+  .about__gallery--game .about-photo--camo img {
+    object-position: 50% 45%;
+  }
+
+  .about__gallery--game .about-photo--tower img {
+    object-position: 50% 50%;
+  }
+
+  .about__gallery--game .about-photo--tactics img {
+    object-position: 50% 55%;
+  }
 }
 
 /* Зона отдыха (≥1024px): коллаж из 5 фото разного размера, высота = высоте левого списка.
