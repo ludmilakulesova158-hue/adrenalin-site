@@ -1349,14 +1349,49 @@ a.header-phone {
 }
 
 /* Часть 2: «Зона отдыха» */
+/* Часть 2: «Зона отдыха»; между фото-сетками разделов — пунктирная «трасса» с мишенью по центру фото-колонки */
 .about-part--rest {
-  margin-top: clamp(52px, 4.4vw, 62px);
+  --about-gap: clamp(58px, 4.9vw, 70px);
+  position: relative;
+  margin-top: var(--about-gap);
   padding-top: 0;
 }
 
 .about-rest__title {
   margin-top: 0;
   white-space: nowrap;
+}
+
+.about-part__divider {
+  position: absolute;
+  top: calc(var(--about-gap) * -0.5 - 14px);
+  left: calc(41.6667% + var(--col-gap) * 0.41667);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green-600);
+  pointer-events: none;
+}
+
+.about-part__divider::before,
+.about-part__divider::after {
+  content: "";
+  flex: 1 1 0;
+  height: 4px;
+  background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
+  background-size: 13px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.5;
+}
+
+.about-part__divider svg {
+  flex: none;
+  display: block;
+  width: 28px;
+  height: 28px;
+  opacity: 0.7;
 }
 
 /* Факты: столбец слева, с верхнего края (без растягивания по высоте фото) */
@@ -1579,6 +1614,10 @@ a.header-phone {
   .about-part--rest {
     margin-top: 32px;
     padding-top: 0;
+  }
+
+  .about-part__divider {
+    display: none;
   }
 
   .about-facts__list,
