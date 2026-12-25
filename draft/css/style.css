@@ -3862,7 +3862,7 @@ html.lightbox-open {
 }
 
 .contacts__address-note {
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--ink);
   font-size: 0.88rem;
   font-weight: 500;
@@ -3873,7 +3873,7 @@ html.lightbox-open {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 8px;
   margin-top: clamp(20px, 2vw, 26px);
 }
 
