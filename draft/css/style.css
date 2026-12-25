@@ -1296,8 +1296,6 @@ a.header-phone {
 
 /* Зона отдыха: пункты слева, один под одним, с коротким дополнением */
 .about-rest__list {
-  align-self: stretch;
-  justify-content: space-between;
   gap: 12px;
   margin: 0;
   padding: 0;
