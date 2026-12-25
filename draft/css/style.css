@@ -1055,7 +1055,7 @@ a.header-phone {
   transform: rotate(-1.2deg);
 }
 
-/* Фото-галереи: первая часть — 4×2 фото, зона отдыха — 2 широких + 3 обычных; на планшете и телефоне — лента с прокруткой */
+/* Фото-галереи: первая часть — 4×2 фото, зона отдыха — коллаж из 5 фото высотой в левый список; на планшете и телефоне — лента с прокруткой */
 .about__gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1068,19 +1068,6 @@ a.header-phone {
 /* Первая часть: 8 фото — 4 колонки × 2 ряда */
 .about__gallery--game {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-/* Зона отдыха: 5 фото — 2 широких в верхнем ряду и 3 обычных в нижнем (6 подколонок) */
-.about__gallery--rest {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.about__gallery--rest > .about-photo {
-  grid-column: span 2;
-}
-
-.about__gallery--rest > .about-photo--wide {
-  grid-column: span 3;
 }
 
 .about-photo {
@@ -1110,6 +1097,101 @@ a.header-phone {
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
+}
+
+/* Зона отдыха (≥1024px): коллаж из 5 фото разного размера, высота = высоте левого списка.
+   Обёртка .about-gallery растягивается по строке сетки (её высоту задаёт список),
+   а галерея позиционируется внутри неё и заполняет ровно эту высоту. */
+@media (min-width: 1024px) {
+  .about-part--rest .about-part__grid {
+    align-items: stretch;
+  }
+
+  .about-part--rest .about-gallery {
+    position: relative;
+  }
+
+  .about__gallery--rest {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 250fr 223fr 206fr;
+    grid-template-rows: 170fr 155fr;
+    gap: clamp(14px, 1.5vw, 18px) var(--col-gap);
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .about__gallery--rest > .about-photo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .about__gallery--rest > .about-photo img {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .about__gallery--rest > .about-photo figcaption {
+    flex: none;
+  }
+
+  /* широкий десктоп (≥1180px): слева высокий портрет, справа 2×2 */
+  .about-photo--gazebo {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .about-photo--mangal {
+    grid-area: 1 / 2 / 2 / 3;
+  }
+
+  .about-photo--wagon {
+    grid-area: 1 / 3 / 2 / 4;
+  }
+
+  .about-photo--stove {
+    grid-area: 2 / 2 / 3 / 3;
+  }
+
+  .about-photo--parking {
+    grid-area: 2 / 3 / 3 / 4;
+  }
+}
+
+/* узкий десктоп (1024–1179.98px): 2 крупных сверху + 3 разной ширины снизу */
+@media (min-width: 1024px) and (max-width: 1179.98px) {
+  .about__gallery--rest {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 58fr 42fr;
+  }
+
+  .about-photo--gazebo {
+    grid-area: 1 / 1 / 2 / 8;
+  }
+
+  .about-photo--wagon {
+    grid-area: 1 / 8 / 2 / 13;
+  }
+
+  .about-photo--mangal {
+    grid-area: 2 / 1 / 3 / 6;
+  }
+
+  .about-photo--stove {
+    grid-area: 2 / 6 / 3 / 10;
+  }
+
+  .about-photo--parking {
+    grid-area: 2 / 10 / 3 / 13;
+  }
 }
 
 /* Увеличить фото по клику */
