@@ -3831,7 +3831,7 @@ html.lightbox-open {
   width: 20px;
   height: 20px;
   margin-top: -3px;
-  color: #C8911A;
+  color: var(--icon-accent);
 }
 
 .contacts__address-ico svg {
@@ -3900,12 +3900,9 @@ html.lightbox-open {
   height: 20px;
 }
 
-.contacts__line--phone svg {
-  color: var(--green-600);
-}
-
+.contacts__line--phone svg,
 .contacts__line--email svg {
-  color: #C8911A;
+  color: var(--icon-accent);
 }
 
 .contacts__line:hover,
