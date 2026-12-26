@@ -3945,15 +3945,19 @@ html.lightbox-open {
 .contacts__subscribe {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-height: 44px;
-  padding: 4px 14px 4px 12px;
+  padding: 0 14px 0 12px;
   border: 1.5px solid rgba(0, 49, 83, 0.12);
   border-radius: 999px;
   background: #fff;
   color: var(--navy);
   font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: 0 8px 18px -14px rgba(0, 49, 83, 0.4);
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
@@ -3970,27 +3974,6 @@ html.lightbox-open {
   display: block;
   width: 20px;
   height: 20px;
-}
-
-.contacts__subscribe-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.contacts__subscribe-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.contacts__subscribe-sub {
-  color: rgba(0, 49, 83, 0.72);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.25;
-  white-space: nowrap;
 }
 
 .contacts__subscribe-arrow {
