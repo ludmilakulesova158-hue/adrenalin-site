@@ -2572,10 +2572,6 @@ html.lightbox-open {
   background: var(--sun-500);
 }
 
-.reviews__dot--avito {
-  background: var(--green-600);
-}
-
 /* Отзывы: на десктопе сетка 3×2, на ≤1023.98 — лента с перелистыванием */
 .reviews__gallery {
   min-width: 0;
@@ -2682,18 +2678,6 @@ html.lightbox-open {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
-}
-
-.review-card__meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px 7px;
-  margin-top: 4px;
-  color: rgba(0, 49, 83, 0.72);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.25;
 }
 
 @media (max-width: 1199.98px) {
