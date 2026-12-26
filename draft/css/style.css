@@ -3935,10 +3935,62 @@ html.lightbox-open {
    .header-social — белый круг 40×40 (44×44 на ≤767.98px), SVG 20px (MAX 21px). */
 .contacts__socials {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
   margin-left: 0;
+}
+
+.contacts__subscribe {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.contacts__subscribe-text {
+  max-width: 12.6em;
+}
+
+.contacts__subscribe:hover,
+.contacts__subscribe:focus-visible {
+  color: var(--green-700);
+}
+
+.contacts__subscribe:hover .contacts__subscribe-text,
+.contacts__subscribe:focus-visible .contacts__subscribe-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.contacts__subscribe:hover .header-social {
+  background: var(--sky-50);
+  border-color: rgba(0, 49, 83, 0.28);
+  transform: translateY(-1px);
+}
+
+.contacts__subscribe:active .header-social {
+  transform: translateY(0);
+}
+
+.contacts__subscribe:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (max-width: 379.98px) {
+  .contacts__subscribe {
+    flex: 1 0 100%;
+  }
 }
 
 @media (max-width: 767.98px) {
