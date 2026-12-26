@@ -3946,51 +3946,79 @@ html.lightbox-open {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  min-height: 44px;
+  padding: 4px 14px 4px 12px;
+  border: 1.5px solid rgba(0, 49, 83, 0.12);
+  border-radius: 999px;
+  background: #fff;
   color: var(--navy);
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.25;
   text-decoration: none;
-  transition: color 0.15s ease;
+  box-shadow: 0 8px 18px -14px rgba(0, 49, 83, 0.4);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.contacts__subscribe-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.contacts__subscribe-ico svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 .contacts__subscribe-text {
-  max-width: 12.6em;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
 
-.contacts__subscribe:hover,
-.contacts__subscribe:focus-visible {
-  color: var(--green-700);
+.contacts__subscribe-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.contacts__subscribe:hover .contacts__subscribe-text,
-.contacts__subscribe:focus-visible .contacts__subscribe-text {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+.contacts__subscribe-sub {
+  color: rgba(0, 49, 83, 0.72);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
-.contacts__subscribe:hover .header-social {
+.contacts__subscribe-arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.contacts__subscribe:hover {
   background: var(--sky-50);
   border-color: rgba(0, 49, 83, 0.28);
   transform: translateY(-1px);
 }
 
-.contacts__subscribe:active .header-social {
+.contacts__subscribe:hover .contacts__subscribe-arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.contacts__subscribe:active {
   transform: translateY(0);
 }
 
 .contacts__subscribe:focus-visible {
   outline: 3px solid var(--sun-400);
   outline-offset: 3px;
-  border-radius: 12px;
-}
-
-@media (max-width: 379.98px) {
-  .contacts__subscribe {
-    flex: 1 0 100%;
-  }
 }
 
 @media (max-width: 767.98px) {
