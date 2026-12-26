@@ -2439,14 +2439,9 @@ html.lightbox-open {
   pointer-events: none;
 }
 
-/* Два бледных облачка-диалога справа вверху, по правой направляющей контейнера */
+/* Два бледных облачка-диалога скрыты 26.12.2026: правый верхний угол занимают кнопки-источники */
 .reviews__bubbles {
-  position: absolute;
-  top: clamp(14px, 2vw, 26px);
-  right: max(var(--gutter), calc((100% - var(--container)) / 2));
-  width: clamp(96px, 9vw, 132px);
-  height: auto;
-  opacity: 0.13;
+  display: none;
 }
 
 .reviews__inner {
@@ -2515,6 +2510,7 @@ html.lightbox-open {
 .reviews__sources {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -2688,15 +2684,15 @@ html.lightbox-open {
     margin-bottom: 10px;
   }
 
-  .reviews__bubbles {
-    display: none;
-  }
-
   .reviews__head {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
+  }
+
+  .reviews__sources {
+    justify-content: flex-start;
   }
 
   .reviews__list {
