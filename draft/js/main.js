@@ -694,4 +694,139 @@
       lbTracking = false;
     });
   }
+
+  /* ---------- Цены: рендер карточек из data/prices.json (файл правит админка) ---------- */
+  var pricesRoot = document.querySelector('[data-prices]');
+  if (pricesRoot) {
+    var pricesGrid = pricesRoot.querySelector('[data-prices-grid]');
+    var pricesError = pricesRoot.querySelector('[data-prices-error]');
+    var formatPrice = function (value) {
+      return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    };
+    var renderPrices = function (data) {
+      if (!pricesGrid) {
+        return;
+      }
+      var items = data && Array.isArray(data.items) ? data.items : [];
+      var currency = data && typeof data.currency === 'string' && data.currency ? data.currency : '\u20bd';
+      pricesGrid.textContent = '';
+      items.forEach(function (item) {
+        if (!item || typeof item !== 'object') {
+          return;
+        }
+        var card = document.createElement('article');
+        var theme = item.theme === 'navy' || item.theme === 'sky' ? item.theme : 'sun';
+        card.className = 'prices__card prices__card--' + theme;
+
+        var top = document.createElement('div');
+        top.className = 'prices__top';
+        var name = document.createElement('h3');
+        name.className = 'prices__name';
+        name.textContent = item.title ? String(item.title) : '';
+        top.appendChild(name);
+        if (item.condition) {
+          var cond = document.createElement('span');
+          cond.className = 'prices__cond';
+          cond.textContent = String(item.condition);
+          top.appendChild(cond);
+        }
+        card.appendChild(top);
+
+        var price = Number(item.price);
+        if (!isFinite(price) || price < 0) {
+          price = 0;
+        }
+        var percent = Number(item.discountPercent);
+        if (!isFinite(percent) || percent <= 0) {
+          percent = 0;
+        }
+        if (percent > 100) {
+          percent = 100;
+        }
+        var finalPrice = percent ? Math.round(price * (100 - percent) / 100) : price;
+
+        if (percent) {
+          var badge = document.createElement('p');
+          badge.className = 'prices__badge';
+          badge.textContent = '\u0421\u043a\u0438\u0434\u043a\u0430 ' + percent + '%' + (item.discountLabel ? ' ' + String(item.discountLabel) : '');
+          card.appendChild(badge);
+        }
+
+        var priceRow = document.createElement('p');
+        priceRow.className = 'prices__price';
+        var amount = document.createElement('span');
+        amount.className = 'prices__amount';
+        amount.textContent = formatPrice(finalPrice) + '\u00a0' + currency;
+        priceRow.appendChild(amount);
+        if (percent) {
+          var oldPrice = document.createElement('s');
+          oldPrice.className = 'prices__old';
+          oldPrice.textContent = formatPrice(price) + '\u00a0' + currency;
+          priceRow.appendChild(oldPrice);
+        }
+        card.appendChild(priceRow);
+
+        if (item.unit) {
+          var unit = document.createElement('p');
+          unit.className = 'prices__unit';
+          unit.textContent = String(item.unit);
+          card.appendChild(unit);
+        }
+
+        var includes = document.createElement('p');
+        includes.className = 'prices__includes';
+        includes.textContent = '\u0412 \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0432\u0445\u043e\u0434\u0438\u0442';
+        card.appendChild(includes);
+
+        var list = document.createElement('ul');
+        list.className = 'prices__features';
+        var features = Array.isArray(item.features) ? item.features : [];
+        features.forEach(function (text) {
+          if (!text) {
+            return;
+          }
+          var li = document.createElement('li');
+          li.className = 'prices__feature';
+          var ico = document.createElement('span');
+          ico.className = 'prices__check';
+          ico.setAttribute('aria-hidden', 'true');
+          ico.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="m8 12.4 2.5 2.5 5.5-5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          var span = document.createElement('span');
+          span.textContent = String(text);
+          li.appendChild(ico);
+          li.appendChild(span);
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+        pricesGrid.appendChild(card);
+      });
+      if (items.length) {
+        pricesRoot.classList.remove('is-empty');
+      } else {
+        pricesRoot.classList.add('is-empty');
+      }
+      pricesRoot.removeAttribute('aria-busy');
+    };
+    var showPricesError = function () {
+      pricesRoot.removeAttribute('aria-busy');
+      pricesRoot.classList.add('is-error');
+      if (pricesError) {
+        pricesError.hidden = false;
+      }
+    };
+    if (window.fetch) {
+      fetch('data/prices.json', { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+          return response.json();
+        })
+        .then(renderPrices)
+        .catch(showPricesError);
+    } else {
+      showPricesError();
+    }
+  }
+
 })();

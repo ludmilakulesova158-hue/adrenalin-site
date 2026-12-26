@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=130">
+  <link rel="stylesheet" href="css/style.css?v=131">
   <style>
     /* Вариант 3: цвет иконок-маркеров #FFD866 — как у маркера-подсветки (переопределяет --icon-accent из css/style.css) */
     :root { --icon-accent: #FFD866; }
@@ -525,6 +525,28 @@
       </div>
     </section>
 
+        <!-- ============ ЦЕНЫ (БЛОК 5; ЧЕРНОВИК, data/prices.json) ============ -->
+    <section class="prices has-wave" id="prices" aria-labelledby="prices-title" data-prices aria-busy="true">
+      <div class="container prices__inner">
+        <div class="prices__head">
+          <h2 class="prices__title" id="prices-title">Цены</h2>
+          <p class="prices__tagline">Сколько <span class="prices__title-mark">стоит игра</span></p>
+          <p class="lead prices__lead">Цены за одного участника. Оборудование, инструкторы, время игры и фотосъёмка уже входят в стоимость.</p>
+        </div>
+
+        <div class="prices__grid" data-prices-grid></div>
+
+        <p class="prices__error" data-prices-error hidden>Не удалось загрузить цены — обновите страницу.</p>
+      </div>
+
+      <div class="section-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 128" preserveAspectRatio="none" focusable="false">
+          <path class="section-wave__back" d="M0 68 C210 14 420 104 720 58 C980 18 1200 86 1440 44 L1440 128 L0 128 Z"/>
+          <path class="section-wave__front" d="M0 98 C250 56 500 122 800 88 C1060 58 1270 104 1440 80 L1440 128 L0 128 Z"/>
+        </svg>
+      </div>
+    </section>
+
     <!-- ============ КВЕСТЫ ============ -->
     <section class="quests has-wave" id="quests" aria-labelledby="quests-title">
       <div class="container quests__inner">
@@ -1008,8 +1030,8 @@
       <div class="container">
         <div class="draft-next__head">
           <p class="eyebrow eyebrow--green">Черновик · дальше</p>
-          <h2 class="section-title" id="next-title">Блок «Контакты» готов. Дальше <span class="nw">— очередь</span> блоков</h2>
-          <p class="lead draft-next__lead">Блок «Контакты» добавлен в черновик и ждёт согласования. Ниже <span class="nw">— блоки,</span> которые собираем следующими.</p>
+          <h2 class="section-title" id="next-title">Блок «Цены» добавлен в черновик. Дальше <span class="nw">— очередь</span> блоков</h2>
+          <p class="lead draft-next__lead">Блок «Цены» добавлен в черновик и ждёт согласования. Ниже <span class="nw">— блоки,</span> которые собираем следующими.</p>
           <a class="btn btn--ghost" href="brand.html">
             <span class="btn__label">Логотипы и палитра <span class="nw">— презентация</span></span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5.5-5.5L18 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1020,7 +1042,8 @@
           <li class="draft-step is-done"><span class="draft-step__num">0–1</span><span class="draft-step__name">Шапка и главный экран</span><span class="draft-step__status">Готово</span></li>
           <li class="draft-step is-done"><span class="draft-step__num">2</span><span class="draft-step__name">О клубе</span><span class="draft-step__status">На согласовании</span></li>
           <li class="draft-step is-done"><span class="draft-step__num">3</span><span class="draft-step__name">Форматы</span><span class="draft-step__status">На согласовании</span></li>
-          <li class="draft-step"><span class="draft-step__num">4–5</span><span class="draft-step__name">Как проходит игра и цены</span><span class="draft-step__status">Далее</span></li>
+          <li class="draft-step"><span class="draft-step__num">4</span><span class="draft-step__name">Как проходит игра</span><span class="draft-step__status">Далее</span></li>
+          <li class="draft-step is-done"><span class="draft-step__num">5</span><span class="draft-step__name">Цены</span><span class="draft-step__status">На согласовании</span></li>
           <li class="draft-step"><span class="draft-step__num">6</span><span class="draft-step__name">Фото локации</span><span class="draft-step__status">Далее</span></li>
           <li class="draft-step is-done"><span class="draft-step__num">7</span><span class="draft-step__name">Квесты</span><span class="draft-step__status">На согласовании</span></li>
           <li class="draft-step is-done"><span class="draft-step__num">8</span><span class="draft-step__name">Отзывы</span><span class="draft-step__status">На согласовании</span></li>
@@ -1058,7 +1081,7 @@
     </div>
   </footer>
 
-  <div class="draft-chip" aria-hidden="true"><span></span>Черновик · Контакты</div>
+  <div class="draft-chip" aria-hidden="true"><span></span>Черновик · Цены</div>
 
   <dialog class="lightbox" data-lightbox aria-label="Просмотр фотографий клуба">
     <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть просмотр">
@@ -1076,6 +1099,6 @@
     </button>
   </dialog>
 
-  <script src="js/main.js?v=15" defer></script>
+  <script src="js/main.js?v=16" defer></script>
 </body>
 </html>
