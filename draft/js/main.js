@@ -703,6 +703,38 @@
     var formatPrice = function (value) {
       return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
     };
+    /* Типографика для текстов из JSON: короткие слова и тире не остаются в конце строки
+       (те же правила, что в _tools/nbsp.py; данные в JSON не меняются) */
+    var typoShort = {};
+    'в на с к у о об от до по из за для при про через без между над под перед около после кроме и или а но не что как же ли бы то со во ко ни'
+      .split(' ').forEach(function (w) { typoShort[w] = true; });
+    var typoOne = { 'в': true, 'с': true, 'к': true, 'у': true, 'о': true, 'и': true, 'а': true };
+    var typoNorm = function (word) {
+      return word
+        .replace(/^[«»„“"'(\[]+/, '')
+        .replace(/[«»„“"')\]\],.;:!?…]+$/, '')
+        .toLowerCase();
+    };
+    var bindTypos = function (text) {
+      if (!text) {
+        return '';
+      }
+      var parts = String(text).replace(/\u00a0/g, ' ').match(/\s+|\S+/g);
+      if (!parts) {
+        return String(text);
+      }
+      var isSpace = function (tok) { return /^\s+$/.test(tok); };
+      for (var i = 1; i < parts.length - 1; i++) {
+        if (parts[i] === ' ' && !isSpace(parts[i - 1]) && !isSpace(parts[i + 1])) {
+          var left = typoNorm(parts[i - 1]);
+          var right = typoNorm(parts[i + 1]);
+          if (typoShort[left] || left === '—' || typoOne[right]) {
+            parts[i] = '\u00a0';
+          }
+        }
+      }
+      return parts.join('');
+    };
     var renderPrices = function (data) {
       if (!pricesGrid) {
         return;
@@ -722,12 +754,12 @@
         top.className = 'prices__top';
         var name = document.createElement('h3');
         name.className = 'prices__name';
-        name.textContent = item.title ? String(item.title) : '';
+        name.textContent = bindTypos(item.title);
         top.appendChild(name);
         if (item.condition) {
           var cond = document.createElement('span');
           cond.className = 'prices__cond';
-          cond.textContent = String(item.condition);
+          cond.textContent = bindTypos(item.condition);
           top.appendChild(cond);
         }
         card.appendChild(top);
@@ -762,14 +794,14 @@
         if (item.unit) {
           var unit = document.createElement('p');
           unit.className = 'prices__unit';
-          unit.textContent = String(item.unit);
+          unit.textContent = bindTypos(item.unit);
           card.appendChild(unit);
         }
 
         if (percent) {
           var badge = document.createElement('p');
           badge.className = 'prices__badge';
-          badge.textContent = '\u0421\u043a\u0438\u0434\u043a\u0430 ' + percent + '%' + (item.discountLabel ? ' ' + String(item.discountLabel) : '');
+          badge.textContent = bindTypos('\u0421\u043a\u0438\u0434\u043a\u0430 ' + percent + '%' + (item.discountLabel ? ' ' + String(item.discountLabel) : ''));
           card.appendChild(badge);
         }
 
@@ -792,7 +824,7 @@
           ico.setAttribute('aria-hidden', 'true');
           ico.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="m8 12.4 2.5 2.5 5.5-5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
           var span = document.createElement('span');
-          span.textContent = String(text);
+          span.textContent = bindTypos(text);
           li.appendChild(ico);
           li.appendChild(span);
           list.appendChild(li);
