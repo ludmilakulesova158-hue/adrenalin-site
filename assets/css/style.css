@@ -3462,27 +3462,40 @@ html.lightbox-open {
 }
 
 .faq__help {
+  position: relative;
   grid-column: 7 / -1;
   grid-row: 1;
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
+  display: block;
   margin-top: 0;
-  padding: 16px 18px;
+  padding: 16px 20px;
   border: 1px solid rgba(0, 49, 83, 0.06);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.74);
   box-shadow: 0 14px 28px -24px rgba(42, 70, 32, 0.35);
 }
 
-.faq__help-ico {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-top: -1px;
-  color: var(--icon-accent);
+.faq__help-body {
+  position: relative;
+  z-index: 1;
+  padding-right: 108px;
+}
+
+/* Декоративные облачка (как в прежнем декоре FAQ): большое с «?», малое с ответом — справа, высотой с текст */
+.faq__help-bubbles {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 92px;
+  color: var(--green-600);
+  opacity: 0.15;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.faq__help-bubbles svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .faq__help-title {
@@ -3718,12 +3731,32 @@ html.lightbox-open {
   }
 
   .faq__help {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 10px;
     padding: 14px 16px;
     border-radius: 18px;
   }
 
+  .faq__help-body {
+    padding-right: 104px;
+  }
+
+  .faq__help-bubbles {
+    right: 16px;
+  }
+}
+
+/* ????? ???????? (320?359): ??????? ??????, ????????? ?? ??? ??????, ????? ? ?????? ?? ??????? ?? ??????? */
+@media (max-width: 369.98px) {
+  .faq__help-body {
+    padding-right: 0;
+  }
+
+  .faq__help-text {
+    padding-right: 82px;
+  }
+
+  .faq__help-bubbles {
+    width: 72px;
+  }
 }
 
 /* ==========================================================================
