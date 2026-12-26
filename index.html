@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-  <link rel="stylesheet" href="assets/css/style.css?v=128">
+  <link rel="stylesheet" href="assets/css/style.css?v=129">
 </head>
 <body class="page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -520,6 +520,28 @@
         </svg>
       </div>
     </section>
+    <!-- ============ ЦЕНЫ (БЛОК 5; data/prices.json) ============ -->
+    <section class="prices has-wave" id="prices" aria-labelledby="prices-title" data-prices aria-busy="true">
+      <div class="container prices__inner">
+        <div class="prices__head">
+          <h2 class="prices__title" id="prices-title">Цены</h2>
+          <p class="prices__tagline">Сколько <span class="prices__title-mark">стоит игра</span></p>
+          <p class="lead prices__lead">Цены за одного участника. Оборудование, инструкторы, время игры и фотосъёмка уже входят в стоимость.</p>
+        </div>
+
+        <div class="prices__grid" data-prices-grid></div>
+
+        <p class="prices__error" data-prices-error hidden>Не удалось загрузить цены — обновите страницу.</p>
+      </div>
+
+      <div class="section-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 128" preserveAspectRatio="none" focusable="false">
+          <path class="section-wave__back" d="M0 68 C210 14 420 104 720 58 C980 18 1200 86 1440 44 L1440 128 L0 128 Z"/>
+          <path class="section-wave__front" d="M0 98 C250 56 500 122 800 88 C1060 58 1270 104 1440 80 L1440 128 L0 128 Z"/>
+        </svg>
+      </div>
+    </section>
+
     <!-- ============ КВЕСТЫ ============ -->
     <section class="quests has-wave" id="quests" aria-labelledby="quests-title">
       <div class="container quests__inner">
@@ -1035,6 +1057,6 @@
     </button>
   </dialog>
 
-  <script src="assets/js/main.js?v=15" defer></script>
+  <script src="assets/js/main.js?v=16" defer></script>
 </body>
 </html>
