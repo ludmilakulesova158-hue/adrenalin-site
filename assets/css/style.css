@@ -3826,7 +3826,7 @@ html.lightbox-open {
 
 .contacts__lead {
   max-width: 34em;
-  margin-top: clamp(18px, 1.8vw, 24px);
+  margin-top: clamp(16px, 1.6vw, 20px);
 }
 
 .contacts__address {
@@ -3938,7 +3938,7 @@ html.lightbox-open {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: clamp(16px, 1.6vw, 20px);
+  margin-top: clamp(18px, 1.8vw, 24px);
   margin-left: 0;
 }
 
