@@ -4332,7 +4332,7 @@ html.lightbox-open {
 .prices__amount {
   color: var(--card-title);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.55rem + 1.5vw, 2.65rem);
+  font-size: clamp(2rem, 1.5rem + 1.35vw, 2.4rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -4388,7 +4388,7 @@ html.lightbox-open {
   align-items: start;
   color: var(--card-text);
   font-family: var(--font-body);
-  font-size: 0.96rem;
+  font-size: var(--text-body);
   font-weight: var(--weight-text);
   line-height: 1.4;
 }
@@ -4414,6 +4414,16 @@ html.lightbox-open {
 
   .prices__card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+  }
+}
+
+/* На планшете широкая последняя карточка: список в две колонки, чтобы строки не растягивались */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .prices__card:last-child:nth-child(odd) .prices__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 24px;
+    align-items: start;
   }
 }
 

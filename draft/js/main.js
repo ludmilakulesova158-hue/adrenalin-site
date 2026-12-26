@@ -745,13 +745,6 @@
         }
         var finalPrice = percent ? Math.round(price * (100 - percent) / 100) : price;
 
-        if (percent) {
-          var badge = document.createElement('p');
-          badge.className = 'prices__badge';
-          badge.textContent = '\u0421\u043a\u0438\u0434\u043a\u0430 ' + percent + '%' + (item.discountLabel ? ' ' + String(item.discountLabel) : '');
-          card.appendChild(badge);
-        }
-
         var priceRow = document.createElement('p');
         priceRow.className = 'prices__price';
         var amount = document.createElement('span');
@@ -771,6 +764,13 @@
           unit.className = 'prices__unit';
           unit.textContent = String(item.unit);
           card.appendChild(unit);
+        }
+
+        if (percent) {
+          var badge = document.createElement('p');
+          badge.className = 'prices__badge';
+          badge.textContent = '\u0421\u043a\u0438\u0434\u043a\u0430 ' + percent + '%' + (item.discountLabel ? ' ' + String(item.discountLabel) : '');
+          card.appendChild(badge);
         }
 
         var includes = document.createElement('p');
