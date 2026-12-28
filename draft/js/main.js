@@ -866,32 +866,74 @@
   var galleryRoot = document.querySelector('[data-photos]');
   if (galleryRoot) {
     var galleryGrid = galleryRoot.querySelector('[data-photos-grid]');
-    var galleryViewport = galleryRoot.querySelector('[data-photos-viewport]');
     var galleryMore = galleryRoot.querySelector('[data-photos-more]');
-    var galleryMoreLabel = galleryRoot.querySelector('[data-photos-more-label]');
     var galleryError = galleryRoot.querySelector('[data-photos-error]');
     var galleryLightboxItems = [];
-    var galleryExpanded = false;
-    var galleryMq = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+    var galleryShown = 0;
+    var galleryMqWide = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+    var galleryMqTablet = window.matchMedia ? window.matchMedia('(min-width: 640px)') : null;
     var galleryZoomSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    var syncGalleryMore = function () {
-      if (!galleryViewport || !galleryMore) {
+
+    /* Сколько фото показывать сразу и какой порцией добавлять:
+       десктоп ≥1024 — превью 7, порция 4 (ряд 4 колонки);
+       планшет 640–1023 — превью 5, порция 6 (два ряда по 3);
+       телефон ≤639 — превью 5, порция 4 (две пары). */
+    var galleryLimit = function () {
+      return galleryMqWide && galleryMqWide.matches ? 7 : 5;
+    };
+    var galleryStep = function () {
+      if (galleryMqWide && galleryMqWide.matches) {
+        return 4;
+      }
+      if (galleryMqTablet && galleryMqTablet.matches) {
+        return 6;
+      }
+      return 4;
+    };
+    var syncGallery = function () {
+      if (!galleryGrid) {
         return;
       }
       var total = galleryLightboxItems.length;
-      var limit = galleryMq && galleryMq.matches ? 7 : 5;
-      if (total <= limit) {
-        galleryExpanded = false;
-        galleryViewport.classList.remove('is-collapsed');
-        galleryMore.hidden = true;
-        galleryMore.setAttribute('aria-expanded', 'false');
+      var limit = galleryLimit();
+      if (galleryShown < limit) {
+        galleryShown = Math.min(total, limit);
+      }
+      if (galleryShown > total) {
+        galleryShown = total;
+      }
+      var items = galleryGrid.children;
+      for (var i = 0; i < items.length; i++) {
+        var hide = i >= galleryShown;
+        if (hide) {
+          items[i].hidden = true;
+          items[i].classList.remove('is-new');
+        } else {
+          items[i].hidden = false;
+        }
+      }
+      if (galleryMore) {
+        galleryMore.hidden = galleryShown >= total;
+      }
+    };
+    var revealGalleryItems = function (from, to) {
+      if (!galleryGrid) {
         return;
       }
-      galleryMore.hidden = false;
-      galleryViewport.classList.toggle('is-collapsed', !galleryExpanded);
-      galleryMore.setAttribute('aria-expanded', galleryExpanded ? 'true' : 'false');
-      if (galleryMoreLabel) {
-        galleryMoreLabel.textContent = galleryExpanded ? 'Свернуть' : ('Показать все ' + total + ' фото');
+      var items = galleryGrid.children;
+      for (var i = from; i < to; i++) {
+        if (!items[i]) {
+          continue;
+        }
+        items[i].classList.add('is-new');
+        (function (el) {
+          var clear = function () {
+            el.classList.remove('is-new');
+            el.removeEventListener('animationend', clear);
+          };
+          el.addEventListener('animationend', clear);
+          setTimeout(clear, 650);
+        })(items[i]);
       }
     };
     var renderGallery = function (data) {
@@ -901,7 +943,7 @@
       var items = data && Array.isArray(data.items) ? data.items : [];
       galleryGrid.textContent = '';
       galleryLightboxItems = [];
-      galleryExpanded = false;
+      galleryShown = 0;
       items.forEach(function (item) {
         if (!item || typeof item !== 'object' || !item.file) {
           return;
@@ -943,7 +985,8 @@
           });
         }
       });
-      syncGalleryMore();
+      galleryShown = Math.min(galleryLightboxItems.length, galleryLimit());
+      syncGallery();
       if (items.length) {
         galleryRoot.classList.remove('is-empty');
       } else {
@@ -963,22 +1006,43 @@
     };
     if (galleryMore) {
       galleryMore.addEventListener('click', function () {
-        galleryExpanded = !galleryExpanded;
-        syncGalleryMore();
-        if (!galleryExpanded) {
-          var rect = galleryRoot.getBoundingClientRect();
-          if (rect.top < 0) {
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({ top: rect.top + window.scrollY - 70, behavior: reduce ? 'auto' : 'smooth' });
+        var total = galleryLightboxItems.length;
+        var prev = galleryShown;
+        if (prev >= total) {
+          return;
+        }
+        var next = Math.min(total, prev + galleryStep());
+        galleryShown = next;
+        revealGalleryItems(prev, next);
+        syncGallery();
+        if (next >= total) {
+          var items = galleryGrid ? galleryGrid.children : [];
+          var firstNew = items[prev] ? items[prev].querySelector('.gallery-photo__zoom') : null;
+          if (firstNew && typeof firstNew.focus === 'function') {
+            try {
+              firstNew.focus({ preventScroll: true });
+            } catch (e) {
+              firstNew.focus();
+            }
           }
         }
       });
     }
-    if (galleryMq) {
-      if (galleryMq.addEventListener) {
-        galleryMq.addEventListener('change', syncGalleryMore);
-      } else if (galleryMq.addListener) {
-        galleryMq.addListener(syncGalleryMore);
+    var onGalleryResize = function () {
+      syncGallery();
+    };
+    if (galleryMqWide) {
+      if (galleryMqWide.addEventListener) {
+        galleryMqWide.addEventListener('change', onGalleryResize);
+      } else if (galleryMqWide.addListener) {
+        galleryMqWide.addListener(onGalleryResize);
+      }
+    }
+    if (galleryMqTablet) {
+      if (galleryMqTablet.addEventListener) {
+        galleryMqTablet.addEventListener('change', onGalleryResize);
+      } else if (galleryMqTablet.addListener) {
+        galleryMqTablet.addListener(onGalleryResize);
       }
     }
     if (window.fetch) {

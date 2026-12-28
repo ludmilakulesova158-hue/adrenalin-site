@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=134">
+  <link rel="stylesheet" href="css/style.css?v=135">
   <style>
     /* Вариант 2: цвет иконок-маркеров #3F7A46 (переопределяет --icon-accent из css/style.css) */
     :root { --icon-accent: #3F7A46; }
@@ -978,14 +978,14 @@
           </p>
         </div>
 
-        <div class="gallery__viewport is-collapsed" data-photos-viewport>
+        <div class="gallery__viewport" data-photos-viewport>
           <ul class="gallery__grid" id="gallery-grid" data-photos-grid></ul>
         </div>
 
         <p class="gallery__error" data-photos-error hidden>Не удалось загрузить фотографии — обновите страницу.</p>
         <div class="gallery__more-wrap">
-          <button class="btn btn--ghost gallery__more" type="button" data-photos-more aria-expanded="false" aria-controls="gallery-grid" hidden>
-            <span class="gallery__more-label" data-photos-more-label>Показать все фото</span>
+          <button class="btn btn--ghost gallery__more" type="button" data-photos-more aria-controls="gallery-grid" hidden>
+            <span class="gallery__more-label" data-photos-more-label>Показать ещё фото</span>
             <svg class="gallery__more-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m5.5 9 6.5 6.5L18.5 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
@@ -1134,6 +1134,6 @@
     </button>
   </dialog>
 
-  <script src="js/main.js?v=20" defer></script>
+  <script src="js/main.js?v=21" defer></script>
 </body>
 </html>
