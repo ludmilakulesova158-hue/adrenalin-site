@@ -4635,9 +4635,38 @@ html.lightbox-open {
   display: none;
 }
 
+.gallery__more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(16px, 1.8vw, 24px);
+}
+
+.gallery__more[hidden] {
+  display: none;
+}
+
+.gallery__more-ico {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.gallery__more[aria-expanded="true"] .gallery__more-ico {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 1024px) {
+  .gallery__viewport.is-collapsed .gallery__item:nth-child(n+8) {
+    display: none;
+  }
+}
+
 @media (max-width: 1023.98px) {
   .gallery__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__viewport.is-collapsed .gallery__item:nth-child(n+6) {
+    display: none;
   }
 }
 
@@ -4674,7 +4703,8 @@ html.lightbox-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-photo img {
+  .gallery-photo img,
+  .gallery__more-ico {
     transition: none;
   }
 }
@@ -4710,16 +4740,16 @@ html.lightbox-open {
   --wave-front: #F0F6E8;
 }
 
-/* Цены: фон #F0F6E8, переход к «Нашим фото» (#FBF5E8) */
+/* Цены: фон #F0F6E8, переход к «Квестам» (#EEF4E4) */
 .prices.has-wave {
   --wave-back: #DCEBCB;
-  --wave-front: #FBF5E8;
+  --wave-front: #EEF4E4;
 }
 
-/* Наши фото: фон #FBF5E8, переход к «Квестам» (#EEF4E4) */
+/* Наши фото: фон #FBF5E8, тёплая волна к «Контактам» (#FBF5E8) — как about → formats */
 .gallery.has-wave {
   --wave-back: #F5EBD6;
-  --wave-front: #EEF4E4;
+  --wave-front: #FBF5E8;
 }
 
 .quests.has-wave {
