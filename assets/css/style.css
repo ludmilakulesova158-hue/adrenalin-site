@@ -2134,7 +2134,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: #EEF4E4;
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -2428,7 +2428,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: var(--sand-50);
+  background: #EEF4E4;
   scroll-margin-top: 60px;
 }
 
@@ -3397,7 +3397,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: var(--green-50);
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -4154,7 +4154,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: var(--green-50);
+  background: #EEF4E4;
   scroll-margin-top: 60px;
 }
 
@@ -4451,7 +4451,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: var(--sand-50);
+  background: #EEF4E4;
   scroll-margin-top: 60px;
 }
 
@@ -4736,7 +4736,9 @@ html.lightbox-open {
   padding-bottom: clamp(64px, 6.4vw, 92px);
 }
 
-/* Цвета перехода: задний слой и передний (фон следующего блока) */
+/* Цвета перехода: задний слой и передний (фон следующего блока).
+   Вариант Б: фоны чередуются sand-50 ↔ #EEF4E4.
+   Переход в зелёный — #DCEBCB → #EEF4E4, переход в кремовый — #F5EBD6 → #FBF5E8. */
 .about.has-wave {
   --wave-back: #F5EBD6;
   --wave-front: #FBF5E8;
@@ -4744,37 +4746,40 @@ html.lightbox-open {
 
 .formats.has-wave {
   --wave-back: #DCEBCB;
-  --wave-front: #F0F6E8;
+  --wave-front: #EEF4E4;
 }
 
-/* Цены: фон #F0F6E8, переход к «Квестам» (#EEF4E4) */
+/* Цены: фон #EEF4E4, тёплая волна к «Квестам» (sand-50) */
 .prices.has-wave {
+  --wave-back: #F5EBD6;
+  --wave-front: #FBF5E8;
+}
+
+/* Квесты: фон sand-50, волна к «Отзывам» (#EEF4E4) */
+.quests.has-wave {
   --wave-back: #DCEBCB;
   --wave-front: #EEF4E4;
 }
 
-.quests.has-wave {
-  --wave-back: #F5EBD6;
-  --wave-front: #FBF5E8;
-}
-
+/* Отзывы: фон #EEF4E4, тёплая волна к FAQ (sand-50) */
 .reviews.has-wave {
-  --wave-back: #DFECD4;
-  --wave-front: #F0F6E8;
-}
-
-/* После FAQ идут «Наши фото» (sand-50), затем «Контакты» (sand-50) */
-.faq.has-wave {
   --wave-back: #F5EBD6;
   --wave-front: #FBF5E8;
 }
 
-/* Наши фото: фон #FBF5E8, тёплая волна к «Контактам» (#FBF5E8) — как about → formats */
+/* FAQ: фон sand-50, волна к «Нашим фото» (#EEF4E4) */
+.faq.has-wave {
+  --wave-back: #DCEBCB;
+  --wave-front: #EEF4E4;
+}
+
+/* Наши фото: фон #EEF4E4, тёплая волна к «Контактам» (sand-50) — как about → formats */
 .gallery.has-wave {
   --wave-back: #F5EBD6;
   --wave-front: #FBF5E8;
 }
 
+/* Контакты: фон sand-50, тёмная волна к подвалу (navy) */
 .contacts.has-wave {
   --wave-back: #0F4563;
   --wave-front: #003153;
