@@ -3397,7 +3397,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: var(--sand-50);
+  background: #EEF4E4;
   scroll-margin-top: 60px;
 }
 
@@ -4451,7 +4451,7 @@ html.lightbox-open {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
-  background: #EEF4E4;
+  background: var(--sand-50);
   scroll-margin-top: 60px;
 }
 
@@ -4761,20 +4761,20 @@ html.lightbox-open {
   --wave-front: #EEF4E4;
 }
 
-/* Отзывы: фон #EEF4E4, тёплая волна к FAQ (sand-50) */
+/* Отзывы: фон #EEF4E4, тёплая волна к «Нашим фото» (sand-50) */
 .reviews.has-wave {
   --wave-back: #F5EBD6;
   --wave-front: #FBF5E8;
 }
 
-/* FAQ: фон sand-50, волна к «Нашим фото» (#EEF4E4) */
-.faq.has-wave {
+/* Наши фото: фон sand-50, волна к FAQ (#EEF4E4) */
+.gallery.has-wave {
   --wave-back: #DCEBCB;
   --wave-front: #EEF4E4;
 }
 
-/* Наши фото: фон #EEF4E4, тёплая волна к «Контактам» (sand-50) — как about → formats */
-.gallery.has-wave {
+/* FAQ: фон #EEF4E4, тёплая волна к «Контактам» (sand-50) */
+.faq.has-wave {
   --wave-back: #F5EBD6;
   --wave-front: #FBF5E8;
 }
