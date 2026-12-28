@@ -108,6 +108,7 @@ python _tools\nbsp.py draft\index.html draft\brand.html
 - `prep_hero_slide3_quest.py` — замена 3-го слайда (25.12.2026): `hero-3-quest.webp` 1050×1400 из `Downloads\1c838263-89a2-4900-a6f5-838f5ba46bb0.jpg` (в `assets/img` и `draft/assets/img`).
 - `prep_hero_replace.py` — актуальные 6 фото слайдера из `C:\Users\admin\Downloads\замена\1.jpg … 6.jpg` → `hero-1-tower.webp` … `hero-6-winter.webp` (в `assets/img` и `draft/assets/img`, WebP q80).
 - `prep_about_photos.py` — фото блока «О клубе» (`about-*.webp`; первая галерея — `about-game-*.webp`, после 25.12.2026 — 6 фото; вторая — 6 `about-rest-*.webp`).
+- `prep_about_web.py` — облегчение 12 фото «О клуба» (28.12.2026): текущие 900×1200 → 600×800 (tower — 800×600), WebP q76, в `assets/img` и `draft/assets/img`; первые три фото (`trench`, `bomb`, `point`) в HTML грузятся eager, остальные — lazy, в `src` добавлен `?v=2`.
 - `prep_about_bench_photo.py` — фото «Смотровая скамья» (25.12.2026): `Downloads\1c436161-e702-4daf-b758-88f1b06d3926.jpg` → `about-rest-bench.webp` 900×1200 (в `assets/img` и `draft/assets/img`).
 - `prep_about_rest_photos.py` — 5 фото «Зоны отдыха» из `C:\Users\admin\Downloads\зоны отдыха` → `about-rest-{gazebo,mangal,wagon,stove,parking}.webp` (900×1200 WebP q80, в `assets/img` и `draft/assets/img`).
 - `prep_logo.py` — вырезка эмблемы логотипа и PNG 128/256/512.
