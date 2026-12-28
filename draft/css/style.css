@@ -4444,6 +4444,242 @@ html.lightbox-open {
 }
 
 /* ==========================================================================
+   Наши фото (Блок 6; черновик; галерея из data/photos.json)
+   ========================================================================== */
+
+.gallery {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(40px, 4.2vw, 64px);
+  background: var(--sand-50);
+  scroll-margin-top: 60px;
+}
+
+.gallery__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: clamp(20px, 2.2vw, 30px);
+}
+
+.gallery__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.gallery__tagline {
+  margin-top: 10px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.gallery__title-mark {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+}
+
+.gallery__title-mark::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.04em;
+  left: -0.05em;
+  z-index: -1;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--sun-300);
+  transform: rotate(-1.2deg);
+}
+
+.gallery__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: rgba(31, 31, 31, 0.68);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.gallery__hint-ico {
+  flex: none;
+  display: block;
+  color: var(--green-700);
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__item {
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery__item--wide {
+  position: relative;
+  grid-column: span 2;
+  aspect-ratio: auto;
+  align-self: stretch;
+  min-height: clamp(200px, 20vw, 260px);
+}
+
+.gallery__item--wide .gallery-photo {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+.gallery-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--sand-100);
+  box-shadow: 0 20px 36px -22px rgba(42, 70, 32, 0.45), 0 6px 14px -10px rgba(42, 70, 32, 0.18);
+}
+
+.gallery-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery__item--wide .gallery-photo img {
+  object-position: center 58%;
+}
+
+.gallery-photo:hover img,
+.gallery-photo:focus-within img {
+  transform: scale(1.035);
+}
+
+.gallery-photo__zoom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--navy);
+  cursor: zoom-in;
+}
+
+.gallery-photo__zoom:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+}
+
+.gallery-photo__ico {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.gallery-photo:hover .gallery-photo__ico,
+.gallery-photo:focus-within .gallery-photo__ico {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery__error {
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.gallery__error[hidden] {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .gallery__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery__item--wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .gallery__item--wide .gallery-photo img {
+    object-position: center 50%;
+  }
+
+  .gallery-photo {
+    border-radius: 18px;
+  }
+
+  .gallery-photo__ico {
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .gallery__hint {
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-photo img {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
    Волны-переходы между блоками (черновик)
    ========================================================================== */
 
@@ -4454,6 +4690,7 @@ html.lightbox-open {
 .about.has-wave,
 .formats.has-wave,
 .prices.has-wave,
+.gallery.has-wave,
 .quests.has-wave,
 .reviews.has-wave,
 .faq.has-wave,
@@ -4473,9 +4710,15 @@ html.lightbox-open {
   --wave-front: #F0F6E8;
 }
 
-/* Цены: фон #F0F6E8, переход к «Квестам» (#EEF4E4) */
+/* Цены: фон #F0F6E8, переход к «Нашим фото» (#FBF5E8) */
 .prices.has-wave {
   --wave-back: #DCEBCB;
+  --wave-front: #FBF5E8;
+}
+
+/* Наши фото: фон #FBF5E8, переход к «Квестам» (#EEF4E4) */
+.gallery.has-wave {
+  --wave-back: #F5EBD6;
   --wave-front: #EEF4E4;
 }
 

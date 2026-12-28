@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "team",
+      "file": "assets/img/gallery/gallery-team.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Группа детей с лазерными бластерами и шлемами у стены из покрышек на площадке",
+      "wide": true
+    },
+    {
+      "id": "victory",
+      "file": "assets/img/gallery/gallery-victory.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Мальчик в лазерном шлеме с бластером и поднятым вверх кулаком на площадке",
+      "wide": false
+    },
+    {
+      "id": "girls",
+      "file": "assets/img/gallery/gallery-girls.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Две девочки в лазерных шлемах с бластерами у оранжевой деревянной катушки с контрольной точкой",
+      "wide": false
+    },
+    {
+      "id": "spools",
+      "file": "assets/img/gallery/gallery-spools.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Дети с лазерными бластерами выглядывают из-за зелёных деревянных катушек",
+      "wide": false
+    },
+    {
+      "id": "yellow-fort",
+      "file": "assets/img/gallery/gallery-yellow-fort.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Мальчик и девочка в лазерных шлемах сидят на деревянной площадке в жёлтом укрытии",
+      "wide": false
+    },
+    {
+      "id": "blue-fort",
+      "file": "assets/img/gallery/gallery-blue-fort.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Два мальчика в кепках и лазерных шлемах с бластерами выглядывают из-за синей стены",
+      "wide": false
+    },
+    {
+      "id": "autumn",
+      "file": "assets/img/gallery/gallery-autumn.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Трое детей в куртках и лазерных шлемах с бластерами за зелёной деревянной катушкой осенью",
+      "wide": false
+    },
+    {
+      "id": "blue-team",
+      "file": "assets/img/gallery/gallery-blue-team.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Четверо детей в лазерных шлемах с бластерами на площадке",
+      "wide": false
+    },
+    {
+      "id": "cone",
+      "file": "assets/img/gallery/gallery-cone.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Мальчик целится из бластера из зелёного укрытия, второй игрок — снаружи",
+      "wide": false
+    },
+    {
+      "id": "grass",
+      "file": "assets/img/gallery/gallery-grass.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Мальчик в лазерном шлеме лежит в траве с бластером, на заднем плане — щиты и катушки",
+      "wide": false
+    },
+    {
+      "id": "shed",
+      "file": "assets/img/gallery/gallery-shed.webp",
+      "width": 900,
+      "height": 1198,
+      "alt": "Мальчик в лазерном шлеме целится из бластера из-за угла серого укрытия",
+      "wide": false
+    }
+  ]
+}

@@ -861,4 +861,89 @@
     }
   }
 
+
+  /* ---------- Наши фото: рендер галереи из data/photos.json (файл правит админка) ---------- */
+  var galleryRoot = document.querySelector('[data-photos]');
+  if (galleryRoot) {
+    var galleryGrid = galleryRoot.querySelector('[data-photos-grid]');
+    var galleryError = galleryRoot.querySelector('[data-photos-error]');
+    var galleryLightboxItems = [];
+    var galleryZoomSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    var renderGallery = function (data) {
+      if (!galleryGrid) {
+        return;
+      }
+      var items = data && Array.isArray(data.items) ? data.items : [];
+      galleryGrid.textContent = '';
+      galleryLightboxItems = [];
+      items.forEach(function (item) {
+        if (!item || typeof item !== 'object' || !item.file) {
+          return;
+        }
+        var li = document.createElement('li');
+        li.className = 'gallery__item' + (item.wide ? ' gallery__item--wide' : '');
+        var fig = document.createElement('figure');
+        fig.className = 'gallery-photo';
+        var img = document.createElement('img');
+        img.src = String(item.file);
+        img.alt = item.alt ? String(item.alt) : '';
+        var w = Number(item.width);
+        var h = Number(item.height);
+        if (isFinite(w) && w > 0 && isFinite(h) && h > 0) {
+          img.width = Math.round(w);
+          img.height = Math.round(h);
+        }
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        fig.appendChild(img);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gallery-photo__zoom';
+        btn.setAttribute('data-lightbox-open', '');
+        btn.setAttribute('aria-label', item.alt ? 'Увеличить фото: ' + String(item.alt) : 'Увеличить фото');
+        var ico = document.createElement('span');
+        ico.className = 'gallery-photo__ico';
+        ico.setAttribute('aria-hidden', 'true');
+        ico.innerHTML = galleryZoomSvg;
+        btn.appendChild(ico);
+        fig.appendChild(btn);
+        li.appendChild(fig);
+        galleryGrid.appendChild(li);
+        var index = galleryLightboxItems.length;
+        galleryLightboxItems.push(fig);
+        if (typeof openLightbox === 'function') {
+          btn.addEventListener('click', function () {
+            openLightbox(galleryLightboxItems, index, btn);
+          });
+        }
+      });
+      if (items.length) {
+        galleryRoot.classList.remove('is-empty');
+      } else {
+        galleryRoot.classList.add('is-empty');
+      }
+      galleryRoot.removeAttribute('aria-busy');
+    };
+    var showGalleryError = function () {
+      galleryRoot.removeAttribute('aria-busy');
+      galleryRoot.classList.add('is-error');
+      if (galleryError) {
+        galleryError.hidden = false;
+      }
+    };
+    if (window.fetch) {
+      fetch('data/photos.json', { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+          return response.json();
+        })
+        .then(renderGallery)
+        .catch(showGalleryError);
+    } else {
+      showGalleryError();
+    }
+  }
+
 })();
