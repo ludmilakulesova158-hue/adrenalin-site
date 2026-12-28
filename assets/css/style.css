@@ -4229,6 +4229,12 @@ html.lightbox-open {
   display: none;
 }
 
+.prices__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(16px, 1.8vw, 24px);
+}
+
 .prices__card {
   --card-bg: var(--sun-100);
   --card-border: rgba(0, 49, 83, 0.06);
