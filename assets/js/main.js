@@ -860,4 +860,202 @@
       showPricesError();
     }
   }
+
+  /* ---------- Наши фото: рендер галереи из data/photos.json (файл правит админка) ---------- */
+  var galleryRoot = document.querySelector('[data-photos]');
+  if (galleryRoot) {
+    var galleryGrid = galleryRoot.querySelector('[data-photos-grid]');
+    var galleryMore = galleryRoot.querySelector('[data-photos-more]');
+    var galleryError = galleryRoot.querySelector('[data-photos-error]');
+    var galleryLightboxItems = [];
+    var galleryShown = 0;
+    var galleryMqWide = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+    var galleryMqTablet = window.matchMedia ? window.matchMedia('(min-width: 640px)') : null;
+    var galleryZoomSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+    /* Сколько фото показывать сразу и какой порцией добавлять:
+       десктоп ≥1024 — превью 7, порция 4 (ряд 4 колонки);
+       планшет 640–1023 — превью 5, порция 6 (два ряда по 3);
+       телефон ≤639 — превью 5, порция 4 (две пары). */
+    var galleryLimit = function () {
+      return galleryMqWide && galleryMqWide.matches ? 7 : 5;
+    };
+    var galleryStep = function () {
+      if (galleryMqWide && galleryMqWide.matches) {
+        return 4;
+      }
+      if (galleryMqTablet && galleryMqTablet.matches) {
+        return 6;
+      }
+      return 4;
+    };
+    var syncGallery = function () {
+      if (!galleryGrid) {
+        return;
+      }
+      var total = galleryLightboxItems.length;
+      var limit = galleryLimit();
+      if (galleryShown < limit) {
+        galleryShown = Math.min(total, limit);
+      }
+      if (galleryShown > total) {
+        galleryShown = total;
+      }
+      var items = galleryGrid.children;
+      for (var i = 0; i < items.length; i++) {
+        var hide = i >= galleryShown;
+        if (hide) {
+          items[i].hidden = true;
+          items[i].classList.remove('is-new');
+        } else {
+          items[i].hidden = false;
+        }
+      }
+      if (galleryMore) {
+        galleryMore.hidden = galleryShown >= total;
+      }
+    };
+    var revealGalleryItems = function (from, to) {
+      if (!galleryGrid) {
+        return;
+      }
+      var items = galleryGrid.children;
+      for (var i = from; i < to; i++) {
+        if (!items[i]) {
+          continue;
+        }
+        items[i].classList.add('is-new');
+        (function (el) {
+          var clear = function () {
+            el.classList.remove('is-new');
+            el.removeEventListener('animationend', clear);
+          };
+          el.addEventListener('animationend', clear);
+          setTimeout(clear, 650);
+        })(items[i]);
+      }
+    };
+    var renderGallery = function (data) {
+      if (!galleryGrid) {
+        return;
+      }
+      var items = data && Array.isArray(data.items) ? data.items : [];
+      galleryGrid.textContent = '';
+      galleryLightboxItems = [];
+      galleryShown = 0;
+      items.forEach(function (item) {
+        if (!item || typeof item !== 'object' || !item.file) {
+          return;
+        }
+        var li = document.createElement('li');
+        li.className = 'gallery__item' + (item.wide ? ' gallery__item--wide' : '');
+        var fig = document.createElement('figure');
+        fig.className = 'gallery-photo';
+        var img = document.createElement('img');
+        img.src = String(item.file);
+        img.alt = item.alt ? String(item.alt) : '';
+        var w = Number(item.width);
+        var h = Number(item.height);
+        if (isFinite(w) && w > 0 && isFinite(h) && h > 0) {
+          img.width = Math.round(w);
+          img.height = Math.round(h);
+        }
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        fig.appendChild(img);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gallery-photo__zoom';
+        btn.setAttribute('data-lightbox-open', '');
+        btn.setAttribute('aria-label', item.alt ? 'Увеличить фото: ' + String(item.alt) : 'Увеличить фото');
+        var ico = document.createElement('span');
+        ico.className = 'gallery-photo__ico';
+        ico.setAttribute('aria-hidden', 'true');
+        ico.innerHTML = galleryZoomSvg;
+        btn.appendChild(ico);
+        fig.appendChild(btn);
+        li.appendChild(fig);
+        galleryGrid.appendChild(li);
+        var index = galleryLightboxItems.length;
+        galleryLightboxItems.push(fig);
+        if (typeof openLightbox === 'function') {
+          btn.addEventListener('click', function () {
+            openLightbox(galleryLightboxItems, index, btn);
+          });
+        }
+      });
+      galleryShown = Math.min(galleryLightboxItems.length, galleryLimit());
+      syncGallery();
+      if (items.length) {
+        galleryRoot.classList.remove('is-empty');
+      } else {
+        galleryRoot.classList.add('is-empty');
+      }
+      galleryRoot.removeAttribute('aria-busy');
+    };
+    var showGalleryError = function () {
+      galleryRoot.removeAttribute('aria-busy');
+      galleryRoot.classList.add('is-error');
+      if (galleryError) {
+        galleryError.hidden = false;
+      }
+      if (galleryMore) {
+        galleryMore.hidden = true;
+      }
+    };
+    if (galleryMore) {
+      galleryMore.addEventListener('click', function () {
+        var total = galleryLightboxItems.length;
+        var prev = galleryShown;
+        if (prev >= total) {
+          return;
+        }
+        var next = Math.min(total, prev + galleryStep());
+        galleryShown = next;
+        revealGalleryItems(prev, next);
+        syncGallery();
+        if (next >= total) {
+          var items = galleryGrid ? galleryGrid.children : [];
+          var firstNew = items[prev] ? items[prev].querySelector('.gallery-photo__zoom') : null;
+          if (firstNew && typeof firstNew.focus === 'function') {
+            try {
+              firstNew.focus({ preventScroll: true });
+            } catch (e) {
+              firstNew.focus();
+            }
+          }
+        }
+      });
+    }
+    var onGalleryResize = function () {
+      syncGallery();
+    };
+    if (galleryMqWide) {
+      if (galleryMqWide.addEventListener) {
+        galleryMqWide.addEventListener('change', onGalleryResize);
+      } else if (galleryMqWide.addListener) {
+        galleryMqWide.addListener(onGalleryResize);
+      }
+    }
+    if (galleryMqTablet) {
+      if (galleryMqTablet.addEventListener) {
+        galleryMqTablet.addEventListener('change', onGalleryResize);
+      } else if (galleryMqTablet.addListener) {
+        galleryMqTablet.addListener(onGalleryResize);
+      }
+    }
+    if (window.fetch) {
+      fetch('data/photos.json', { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+          return response.json();
+        })
+        .then(renderGallery)
+        .catch(showGalleryError);
+    } else {
+      showGalleryError();
+    }
+  }
 })();

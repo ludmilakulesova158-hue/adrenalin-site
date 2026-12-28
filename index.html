@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-  <link rel="stylesheet" href="assets/css/style.css?v=129">
+  <link rel="stylesheet" href="assets/css/style.css?v=130">
 </head>
 <body class="page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -30,10 +30,10 @@
         <a class="nav__link" href="#about">О клубе</a>
         <a class="nav__link" href="#formats">Форматы</a>
         <a class="nav__link" href="#prices">Цены</a>
-        <a class="nav__link" href="#gallery">Фото</a>
         <a class="nav__link" href="#quests">Квесты</a>
         <a class="nav__link" href="#reviews">Отзывы</a>
         <a class="nav__link" href="#faq">Вопрос-Ответ</a>
+        <a class="nav__link" href="#gallery">Фото</a>
         <a class="nav__link" href="#contacts">Контакты</a>
       </nav>
 
@@ -59,10 +59,10 @@
         <a href="#about">О клубе</a>
         <a href="#formats">Форматы</a>
         <a href="#prices">Цены</a>
-        <span class="mobile-menu__nav-item">Фото</span>
         <a href="#quests">Квесты</a>
         <a href="#reviews">Отзывы</a>
         <a href="#faq">Вопрос-Ответ</a>
+        <a href="#gallery">Фото</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="mobile-menu__contacts">
@@ -959,6 +959,41 @@
 }
     </script>
 
+    <!-- ============ НАШИ ФОТО (БЛОК 6; data/photos.json) ============ -->
+    <section class="gallery has-wave" id="gallery" aria-labelledby="gallery-title" data-photos aria-busy="true">
+      <div class="container gallery__inner">
+        <div class="gallery__head">
+          <div class="gallery__intro">
+            <h2 class="gallery__title" id="gallery-title">Наши фото</h2>
+            <p class="gallery__tagline"><span class="gallery__title-mark">Атмосфера игры</span></p>
+          </div>
+          <p class="gallery__hint">
+            <svg class="gallery__hint-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2"/><path d="m15.3 15.3 4.3 4.3M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Нажмите на фото, чтобы увеличить</span>
+          </p>
+        </div>
+
+        <div class="gallery__viewport" data-photos-viewport>
+          <ul class="gallery__grid" id="gallery-grid" data-photos-grid></ul>
+        </div>
+
+        <p class="gallery__error" data-photos-error hidden>Не удалось загрузить фотографии — обновите страницу.</p>
+        <div class="gallery__more-wrap">
+          <button class="btn btn--ghost gallery__more" type="button" data-photos-more aria-controls="gallery-grid" hidden>
+            <span class="gallery__more-label" data-photos-more-label>Показать ещё фото</span>
+            <svg class="gallery__more-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m5.5 9 6.5 6.5L18.5 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 128" preserveAspectRatio="none" focusable="false">
+          <path class="section-wave__back" d="M0 68 C210 14 420 104 720 58 C980 18 1200 86 1440 44 L1440 128 L0 128 Z"/>
+          <path class="section-wave__front" d="M0 98 C250 56 500 122 800 88 C1060 58 1270 104 1440 80 L1440 128 L0 128 Z"/>
+        </svg>
+      </div>
+    </section>
+
     <!-- ============ КОНТАКТЫ (БЛОК 10) ============ -->
     <section class="contacts has-wave" id="contacts" aria-labelledby="contacts-title">
       <div class="container contacts__inner">
@@ -1057,6 +1092,6 @@
     </button>
   </dialog>
 
-  <script src="assets/js/main.js?v=16" defer></script>
+  <script src="assets/js/main.js?v=17" defer></script>
 </body>
 </html>
