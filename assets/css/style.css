@@ -4948,12 +4948,18 @@ a.site-footer__policy:hover {
 
 @media (max-width: 599.98px) {
   .cookie-banner {
-    right: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    width: min(224px, calc(100vw - 20px));
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
     gap: 5px;
-    padding: 9px 10px;
-    border-radius: 14px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -14px 34px -22px rgba(0, 49, 83, 0.42), 0 -6px 16px -12px rgba(42, 70, 32, 0.22);
   }
 
   .cookie-banner__head {
@@ -4988,6 +4994,8 @@ a.site-footer__policy:hover {
 
   .page--draft .cookie-banner {
     bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 9px;
+    border-radius: 16px 16px 0 0;
   }
 }
 
