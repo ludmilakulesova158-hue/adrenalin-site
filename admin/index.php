@@ -521,6 +521,7 @@ function ad_api_photo_upload(array $config, array $user): void
                             @unlink($dest);
                         }
                     };
+                    unset($data['items'][$idx]['preview']);
                     $data['items'][$idx]['file'] = $rel;
                     $data['items'][$idx]['width'] = (int)$proc['width'];
                     $data['items'][$idx]['height'] = (int)$proc['height'];

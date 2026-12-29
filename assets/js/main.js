@@ -60,6 +60,27 @@
   }
 
   /* ---------- Фото-слайдер главного экрана ---------- */
+  function ensureHeroSlideImage(slide) {
+    if (!slide) {
+      return;
+    }
+    var img = slide.querySelector('img');
+    if (!img) {
+      return;
+    }
+    var full = img.getAttribute('data-src');
+    if (!full || img.getAttribute('src')) {
+      return;
+    }
+    var small = img.getAttribute('data-src-720');
+    var wAttr = parseInt(img.getAttribute('width'), 10);
+    if (small && isFinite(wAttr) && wAttr > 720) {
+      img.srcset = small + ' 720w, ' + full + ' ' + wAttr + 'w';
+      img.sizes = '(max-width: 767.98px) calc(100vw - 33px), (max-width: 1023.98px) 654px, 627px';
+    }
+    img.src = full;
+  }
+
   var heroSwipeGuard = 0;
   var slider = document.querySelector('[data-slider]');
 
@@ -80,11 +101,29 @@
     var focusPaused = false;
     var dots = [];
 
+    var heroPreloadTimer = null;
+
+    function scheduleNextSlidePreload() {
+      if (heroPreloadTimer) {
+        window.clearTimeout(heroPreloadTimer);
+      }
+      if (total < 2) {
+        return;
+      }
+      heroPreloadTimer = window.setTimeout(function () {
+        if (document.hidden || document.documentElement.classList.contains('lightbox-open')) {
+          return;
+        }
+        ensureHeroSlideImage(slides[(current + 1) % total]);
+      }, 4200);
+    }
+
     function captionOf(slide) {
       return (slide.getAttribute('data-caption') || '').trim();
     }
 
     function render() {
+      ensureHeroSlideImage(slides[current]);
       slides.forEach(function (slide, i) {
         var active = i === current;
         slide.classList.toggle('is-active', active);
@@ -102,6 +141,7 @@
     function goTo(index, manual) {
       current = ((index % total) + total) % total;
       render();
+      scheduleNextSlidePreload();
       if (manual) {
         restartAutoplay();
       }
@@ -274,6 +314,7 @@
     render();
     syncPauseButton();
     startAutoplay();
+    scheduleNextSlidePreload();
   }
 
   /* ---------- Галереи фото «О клубе» (на мобильном — лента с перелистыванием) ---------- */
@@ -581,7 +622,11 @@
       var img = item.querySelector('img');
       var cap = item.querySelector('figcaption');
       if (img) {
-        lbImg.src = img.currentSrc || img.src;
+        if (item.classList && item.classList.contains('hero-slide')) {
+          ensureHeroSlideImage(item);
+        }
+        var fullSrc = img.getAttribute('data-full') || img.getAttribute('data-src') || img.currentSrc || img.src;
+        lbImg.src = fullSrc || '';
         lbImg.alt = img.alt || '';
       }
       var capText = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : (item.getAttribute('data-caption') || '').trim();
@@ -954,7 +999,9 @@
         var fig = document.createElement('figure');
         fig.className = 'gallery-photo';
         var img = document.createElement('img');
-        img.src = String(item.file);
+        var preview = item.preview ? String(item.preview) : '';
+        var file = String(item.file);
+        img.src = preview || file;
         img.alt = item.alt ? String(item.alt) : '';
         var w = Number(item.width);
         var h = Number(item.height);
@@ -962,6 +1009,13 @@
           img.width = Math.round(w);
           img.height = Math.round(h);
         }
+        if (preview && isFinite(w) && w > 600) {
+          img.srcset = preview + ' 600w, ' + file + ' ' + Math.round(w) + 'w';
+          img.sizes = item.wide
+            ? '(max-width: 639.98px) 100vw, (max-width: 1023.98px) 66vw, 610px'
+            : '(max-width: 639.98px) 50vw, (max-width: 1023.98px) 33vw, 295px';
+        }
+        img.setAttribute('data-full', file);
         img.loading = 'lazy';
         img.decoding = 'async';
         fig.appendChild(img);

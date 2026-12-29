@@ -975,14 +975,26 @@ function ad_validate_photos($input, array $cfg, array &$errors, bool $checkFiles
         $wideRaw = isset($item['wide']) ? $item['wide'] : false;
         $wide = !empty($wideRaw) && $wideRaw !== '0' && $wideRaw !== 'false';
 
-        $outItems[] = array(
+        $preview = '';
+        $previewRaw = isset($item['preview']) && is_string($item['preview']) ? trim($item['preview']) : '';
+        if ($previewRaw !== '') {
+            $previewName = ad_photo_name_from_rel($previewRaw);
+            if ($previewName !== null && (!$checkFiles || is_file($galleryDir . '/' . $previewName))) {
+                $preview = 'assets/img/gallery/' . $previewName;
+            }
+        }
+        $row = array(
             'id' => $id,
             'file' => $file,
-            'width' => $width,
-            'height' => $height,
-            'alt' => $alt,
-            'wide' => $wide,
         );
+        if ($preview !== '') {
+            $row['preview'] = $preview;
+        }
+        $row['width'] = $width;
+        $row['height'] = $height;
+        $row['alt'] = $alt;
+        $row['wide'] = $wide;
+        $outItems[] = $row;
     }
 
     if ($errors) {
