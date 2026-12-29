@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunitosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=138">
+  <link rel="stylesheet" href="css/style.css?v=139">
   <style>
     /* Вариант 3: цвет иконок-маркеров #FFD866 — как у маркера-подсветки (переопределяет --icon-accent из css/style.css) */
     :root { --icon-accent: #FFD866; }
@@ -1116,6 +1116,17 @@
     </div>
   </footer>
 
+  <aside class="cookie-banner" data-cookie-banner role="region" aria-label="Уведомление о файлах cookie" hidden>
+    <div class="cookie-banner__head">
+      <span class="cookie-banner__ico" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M20.2 12.4A8.2 8.2 0 1 1 11.6 3.8a4.2 4.2 0 0 0 5.6 5.6 4.2 4.2 0 0 0 3 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="13.4" cy="15" r="1.2" fill="currentColor"/><circle cx="8.8" cy="14.6" r="1.2" fill="currentColor"/></svg>
+      </span>
+      <p class="cookie-banner__title">Файлы cookie</p>
+    </div>
+    <p class="cookie-banner__text">Сайт&nbsp;использует только технические cookie, которые нужны для&nbsp;его работы и&nbsp;защиты. Аналитических и&nbsp;рекламных cookie нет. Подробнее&nbsp;—&nbsp;в&nbsp;<a href="policy/">Политике конфиденциальности</a>.</p>
+    <button class="btn btn--primary cookie-banner__ok" type="button" data-cookie-ok>Понятно</button>
+  </aside>
+
   <div class="draft-chip" aria-hidden="true"><span></span>Черновик · Фото</div>
 
   <dialog class="lightbox" data-lightbox aria-label="Просмотр фотографий клуба">
@@ -1134,6 +1145,6 @@
     </button>
   </dialog>
 
-  <script src="js/main.js?v=22" defer></script>
+  <script src="js/main.js?v=23" defer></script>
 </body>
 </html>

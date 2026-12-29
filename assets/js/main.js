@@ -1060,4 +1060,41 @@
       showGalleryError();
     }
   }
+
+  /* ---------- Уведомление о файлах cookie ---------- */
+  var cookieBanner = document.querySelector('[data-cookie-banner]');
+  if (cookieBanner) {
+    var COOKIE_NOTICE_KEY = 'adrenalin_cookie_notice_v1';
+    var cookieNoticeSeen = null;
+    try {
+      cookieNoticeSeen = window.localStorage.getItem(COOKIE_NOTICE_KEY);
+    } catch (e) {
+      cookieNoticeSeen = null;
+    }
+    if (cookieNoticeSeen !== '1') {
+      cookieBanner.removeAttribute('hidden');
+    }
+    var cookieOk = cookieBanner.querySelector('[data-cookie-ok]');
+    if (cookieOk) {
+      cookieOk.addEventListener('click', function () {
+        try {
+          window.localStorage.setItem(COOKIE_NOTICE_KEY, '1');
+        } catch (e) {
+          /* приватный режим или localStorage недоступен — просто закроем на эту страницу */
+        }
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hideBanner = function () {
+          cookieBanner.setAttribute('hidden', '');
+          cookieBanner.classList.remove('is-leaving');
+        };
+        if (reduced) {
+          hideBanner();
+        } else {
+          cookieBanner.classList.add('is-leaving');
+          window.setTimeout(hideBanner, 220);
+        }
+      });
+    }
+  }
+
 })();
