@@ -1,0 +1,6 @@
+# Canonical host: www -> без www (HTTPS-редирект включается в панели хостинга)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://adrenalin-lasertag.ru%{REQUEST_URI} [R=301,L]
+</IfModule>

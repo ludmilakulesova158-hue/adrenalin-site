@@ -54,6 +54,23 @@
         ├── index.php, lib.php, assets/ …
 ```
 
+## Фактическая установка (29.12.2026)
+
+Сайт развёрнут на хостинге Reg.ru: домен `adrenalin-lasertag.ru`, хостинг «Хост-0» (`u3786184`), сервер `server79.hosting.reg.ru`, PHP 8.4.29 (FastCGI Apache), HTTPS Let's Encrypt (с автопродлением в ispmanager).
+
+```
+/var/www/u3786184/data/
+├── adrenalin-admin-storage/                 ← storage_dir (вне www, права 700)
+└── www/adrenalin-lasertag.ru/               ← корень сайта (аналог public_html)
+    ├── index.html, assets/, data/           ← сайт
+    ├── .htaccess                            ← www → без www
+    └── admin/                               ← админка
+        ├── config.php                       ← создан на хостинге, 600
+        └── index.php, lib.php, assets/ …
+```
+
+В `admin/config.php` на хостинге: `data_file` → `__DIR__ . '/../data/prices.json'`, `storage_dir` → `dirname(__DIR__, 3) . '/adrenalin-admin-storage'`, `site_url` → `'../'`, `site_anchor` → `'#prices'`. Файлы `admin/config.php` и `storage/` в репозиторий не коммитятся. Первичная настройка (создание администратора и редактора Юлии) выполняется на странице `https://adrenalin-lasertag.ru/admin/` («Первый запуск»).
+
 ## Установка на хостинг (Reg.ru)
 
 1. Загрузите файлы сайта в `public_html` — блок «Цены» уже в чистовике: в корне лежат
