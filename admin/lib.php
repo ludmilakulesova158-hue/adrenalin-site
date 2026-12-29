@@ -136,6 +136,7 @@ function ad_ensure_storage(array $cfg): void
     if (!is_file($dir . '/index.html')) {
         @file_put_contents($dir . '/index.html', '');
     }
+    ad_admin_migrate($cfg);
 }
 
 /* --------------------------------------------------------------------------
@@ -277,7 +278,7 @@ function ad_session_clear(): void
 }
 
 /* --------------------------------------------------------------------------
-   Пользователи (storage/users.json)
+   Вход в админку: одна учётная запись (storage/users.json, без ролей)
    -------------------------------------------------------------------------- */
 
 function ad_users_path(array $cfg): string
@@ -285,60 +286,129 @@ function ad_users_path(array $cfg): string
     return $cfg['storage_dir'] . '/users.json';
 }
 
-function ad_users(array $cfg): array
+/** Единственная учётная запись админки (логин всегда admin). */
+function ad_admin_account(array $cfg): ?array
 {
     $file = ad_users_path($cfg);
     if (!is_file($file)) {
-        return array();
+        return null;
     }
     $raw = @file_get_contents($file);
     if ($raw === false || $raw === '') {
-        return array();
+        return null;
     }
     $decoded = json_decode($raw, true);
     if (!is_array($decoded) || !isset($decoded['users']) || !is_array($decoded['users'])) {
-        return array();
+        return null;
     }
-    $out = array();
     foreach ($decoded['users'] as $u) {
-        if (is_array($u) && isset($u['id'], $u['login'], $u['password_hash'], $u['role'])) {
-            $out[] = $u;
-        }
-    }
-    return $out;
-}
-
-function ad_users_save(array $cfg, array $users): void
-{
-    $payload = array('users' => array_values($users));
-    $json = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    if ($json === false || !ad_atomic_write(ad_users_path($cfg), $json . "\n", 0600)) {
-        throw new AdError('Не удалось сохранить список пользователей.');
-    }
-}
-
-function ad_public_user(array $u): array
-{
-    return array(
-        'id' => (string)$u['id'],
-        'login' => (string)$u['login'],
-        'name' => isset($u['name']) ? (string)$u['name'] : (string)$u['login'],
-        'role' => (string)$u['role'],
-        'created_at' => isset($u['created_at']) ? (string)$u['created_at'] : '',
-    );
-}
-
-function ad_find_user(array $cfg, string $id): ?array
-{
-    foreach (ad_users($cfg) as $u) {
-        if ((string)$u['id'] === $id) {
+        if (is_array($u) && isset($u['id'], $u['login'], $u['password_hash']) && (string)$u['id'] !== '' && (string)$u['password_hash'] !== '') {
             return $u;
         }
     }
     return null;
 }
 
-function ad_current_user(array $cfg): ?array
+function ad_admin_save(array $cfg, array $account): void
+{
+    $payload = array('users' => array($account));
+    $json = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json === false || !ad_atomic_write(ad_users_path($cfg), $json . "\n", 0600)) {
+        throw new AdError('Не удалось сохранить данные входа.');
+    }
+}
+
+/**
+ * Старый файл с несколькими пользователями и ролями превращает в одну запись admin.
+ * Исходный users.json сохраняется рядом как users-backup-ГГГГММДД-ЧЧММСС-микросекунды.json.
+ * Пароль остаётся от учётной записи admin (если её нет — от первой с ролью admin / первой).
+ */
+function ad_admin_migrate(array $cfg): void
+{
+    $file = ad_users_path($cfg);
+    if (!is_file($file)) {
+        return;
+    }
+    $raw = @file_get_contents($file);
+    if ($raw === false || trim($raw) === '') {
+        return;
+    }
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded) || !isset($decoded['users']) || !is_array($decoded['users'])) {
+        return;
+    }
+    $accounts = array();
+    foreach ($decoded['users'] as $u) {
+        if (is_array($u) && isset($u['id'], $u['login'], $u['password_hash']) && (string)$u['password_hash'] !== '') {
+            $accounts[] = $u;
+        }
+    }
+    if (!$accounts) {
+        return;
+    }
+    $already = count($accounts) === 1
+        && strcasecmp((string)$accounts[0]['login'], 'admin') === 0
+        && !isset($accounts[0]['role'])
+        && !isset($accounts[0]['name']);
+    if ($already) {
+        return;
+    }
+    $pick = null;
+    foreach ($accounts as $u) {
+        if (strcasecmp((string)$u['login'], 'admin') === 0) {
+            $pick = $u;
+            break;
+        }
+    }
+    if (!$pick) {
+        foreach ($accounts as $u) {
+            if (isset($u['role']) && $u['role'] === 'admin') {
+                $pick = $u;
+                break;
+            }
+        }
+    }
+    if (!$pick) {
+        $pick = $accounts[0];
+    }
+
+    $mt = microtime(true);
+    $sec = (int)floor($mt);
+    $usec = min(999999, max(0, (int)round(($mt - $sec) * 1000000)));
+    $backupName = 'users-backup-' . date('Ymd-His', $sec) . '-' . sprintf('%06d', $usec) . '.json';
+    if (!ad_atomic_write($cfg['storage_dir'] . '/' . $backupName, $raw, 0600)) {
+        throw new AdError('Не удалось сохранить резервную копию пользователей перед упрощением входа.');
+    }
+
+    $now = date('c');
+    $account = array(
+        'id' => isset($pick['id']) && is_string($pick['id']) && $pick['id'] !== '' ? $pick['id'] : ('u_' . bin2hex(random_bytes(6))),
+        'login' => 'admin',
+        'password_hash' => (string)$pick['password_hash'],
+        'created_at' => isset($pick['created_at']) ? (string)$pick['created_at'] : $now,
+        'updated_at' => $now,
+    );
+    ad_admin_save($cfg, $account);
+    ad_log($cfg, $account, 'account', 'Учётные записи объединены в одну (логин admin); резервная копия: ' . $backupName);
+}
+
+function ad_login_matches(string $login): bool
+{
+    $login = trim($login);
+    if ($login === '') {
+        return false;
+    }
+    $lower = function_exists('mb_strtolower') ? mb_strtolower($login, 'UTF-8') : strtolower($login);
+    if ($lower === 'admin') {
+        return true;
+    }
+    if (!function_exists('mb_strtolower')) {
+        $lower = strtr($lower, array('А' => 'а', 'Д' => 'д', 'М' => 'м', 'И' => 'и', 'Н' => 'н'));
+    }
+    return $lower === 'админ';
+}
+
+function ad_current_admin(array $cfg): ?array
 {
     $uid = isset($_SESSION['uid']) ? (string)$_SESSION['uid'] : '';
     if ($uid === '') {
@@ -350,26 +420,21 @@ function ad_current_user(array $cfg): ?array
         ad_session_clear();
         return null;
     }
-    $user = ad_find_user($cfg, $uid);
-    if (!$user) {
+    $account = ad_admin_account($cfg);
+    if (!$account || (string)$account['id'] !== $uid) {
         ad_session_clear();
         return null;
     }
     $_SESSION['last'] = time();
-    return $user;
+    return $account;
 }
 
-function ad_login_session_start(array $user): void
+function ad_login_session_start(array $account): void
 {
     session_regenerate_id(true);
     $_SESSION['csrf'] = bin2hex(random_bytes(24));
-    $_SESSION['uid'] = (string)$user['id'];
+    $_SESSION['uid'] = (string)$account['id'];
     $_SESSION['last'] = time();
-}
-
-function ad_valid_login(string $login): bool
-{
-    return (bool)preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]{2,31}$/', $login);
 }
 
 function ad_password_problem(string $password): ?string
@@ -1355,7 +1420,7 @@ function ad_page_head(string $title, string $bodyClass = ''): void
 function ad_page_foot(bool $withScript = false): void
 {
     if ($withScript) {
-        echo '<script src="assets/admin.js?v=2" defer></script>' . "\n";
+        echo '<script src="assets/admin.js?v=3" defer></script>' . "\n";
     }
     echo '</body>' . "\n</html>\n";
 }

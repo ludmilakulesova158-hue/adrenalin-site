@@ -1,7 +1,7 @@
 <?php
 /**
- * Админка блока «Цены» — точка входа (PHP 7.4+).
- * Открывается на хостинге: https://домен/admin/
+ * Админка блоков «Цены» и «Фото» — точка входа (PHP 7.4+).
+ * Открывается на хостинге: https://домен/admin/. Вход: логин admin и общий пароль.
  */
 declare(strict_types=1);
 
@@ -36,9 +36,9 @@ if ($action !== '') {
     exit;
 }
 
-$users = ad_users($config);
+$account = ad_admin_account($config);
 
-if (!$users) {
+if (!$account) {
     if ($method === 'POST' && $form === 'setup') {
         ad_handle_setup($config);
         exit;
@@ -57,13 +57,13 @@ if ($method === 'POST' && $form === 'logout') {
     exit;
 }
 
-$user = ad_current_user($config);
-if (!$user) {
+$account = ad_current_admin($config);
+if (!$account) {
     ad_render_login($config);
     exit;
 }
 
-ad_render_app($config, $user);
+ad_render_app($config, $account);
 
 /* ==========================================================================
    Обработчики форм входа и первичной настройки
@@ -71,26 +71,16 @@ ad_render_app($config, $user);
 
 function ad_handle_setup(array $config): void
 {
-    if (ad_users($config)) {
+    if (ad_admin_account($config)) {
         ad_redirect('index.php');
     }
     $errors = array();
     if (!ad_check_csrf()) {
         $errors[] = 'Сессия истекла — обновите страницу и попробуйте ещё раз.';
     }
-    $name = ad_clean_text(isset($_POST['name']) ? $_POST['name'] : '');
-    $login = trim((string)(isset($_POST['login']) ? $_POST['login'] : ''));
     $password = (string)(isset($_POST['password']) ? $_POST['password'] : '');
     $password2 = (string)(isset($_POST['password2']) ? $_POST['password2'] : '');
 
-    if ($name === '') {
-        $errors[] = 'Укажите имя (например, «Юлия»).';
-    } elseif (ad_text_len($name) > 60) {
-        $errors[] = 'Имя длиннее 60 символов.';
-    }
-    if (!ad_valid_login($login)) {
-        $errors[] = 'Логин: 3–32 символа, латиница, цифры, точка, дефис или подчёркивание; начинается с буквы или цифры.';
-    }
     $problem = ad_password_problem($password);
     if ($problem !== null) {
         $errors[] = $problem;
@@ -100,28 +90,26 @@ function ad_handle_setup(array $config): void
     }
 
     if ($errors) {
-        ad_render_setup($config, $errors, $name, $login, 422);
+        ad_render_setup($config, $errors, 422);
         return;
     }
 
     $now = date('c');
-    $user = array(
+    $account = array(
         'id' => 'u_' . bin2hex(random_bytes(6)),
-        'login' => $login,
-        'name' => $name,
-        'role' => 'admin',
+        'login' => 'admin',
         'password_hash' => password_hash($password, PASSWORD_DEFAULT),
         'created_at' => $now,
         'updated_at' => $now,
     );
     try {
-        ad_users_save($config, array($user));
+        ad_admin_save($config, $account);
     } catch (AdError $e) {
-        ad_render_setup($config, array($e->getMessage()), $name, $login, 500);
+        ad_render_setup($config, array($e->getMessage()), 500);
         return;
     }
-    ad_log($config, $user, 'setup', 'Создан первый пользователь (администратор)');
-    ad_login_session_start($user);
+    ad_log($config, $account, 'setup', 'Создан пароль администратора (логин admin)');
+    ad_login_session_start($account);
     ad_redirect('index.php');
 }
 
@@ -133,45 +121,33 @@ function ad_handle_login(array $config): void
     }
     $login = trim((string)(isset($_POST['login']) ? $_POST['login'] : ''));
     $password = (string)(isset($_POST['password']) ? $_POST['password'] : '');
+    $throttleKey = 'admin';
 
-    $wait = ad_throttle_remaining($config, $login);
+    $wait = ad_throttle_remaining($config, $throttleKey);
     if ($wait > 0) {
         ad_render_login($config, 'Слишком много попыток входа. Попробуйте через ' . (int)ceil($wait / 60) . ' мин.', $login, 429);
         return;
     }
 
-    $user = null;
-    foreach (ad_users($config) as $row) {
-        if (strcasecmp((string)$row['login'], $login) === 0) {
-            $user = $row;
-            break;
-        }
-    }
-    if (!$user || !password_verify($password, (string)$user['password_hash'])) {
-        ad_throttle_fail($config, $login);
+    $account = ad_admin_account($config);
+    if (!ad_login_matches($login) || !$account || !password_verify($password, (string)$account['password_hash'])) {
+        ad_throttle_fail($config, $throttleKey);
         ad_render_login($config, 'Неверный логин или пароль.', $login, 401);
         return;
     }
 
-    if (password_needs_rehash((string)$user['password_hash'], PASSWORD_DEFAULT)) {
-        $all = ad_users($config);
-        foreach ($all as $i => $row) {
-            if ((string)$row['id'] === (string)$user['id']) {
-                $all[$i]['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
-                $all[$i]['updated_at'] = date('c');
-                $user = $all[$i];
-                break;
-            }
-        }
+    if (password_needs_rehash((string)$account['password_hash'], PASSWORD_DEFAULT)) {
+        $account['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+        $account['updated_at'] = date('c');
         try {
-            ad_users_save($config, $all);
+            ad_admin_save($config, $account);
         } catch (AdError $e) {
             // не критично: войти можно и со старым хешем
         }
     }
 
-    ad_throttle_clear($config, $login);
-    ad_login_session_start($user);
+    ad_throttle_clear($config, $throttleKey);
+    ad_login_session_start($account);
     ad_redirect('index.php');
 }
 
@@ -202,7 +178,7 @@ function ad_handle_logout(array $config): void
 
 function ad_handle_api(array $config, string $action, string $method): void
 {
-    $user = ad_current_user($config);
+    $user = ad_current_admin($config);
     if (!$user) {
         ad_json_out(array('ok' => false, 'error' => 'auth', 'message' => 'Сессия истекла. Войдите снова.'), 401);
     }
@@ -214,13 +190,6 @@ function ad_handle_api(array $config, string $action, string $method): void
             'photoBackups' => ad_list_photo_backups($config),
             'history' => ad_history($config),
         ));
-    }
-
-    if ($method === 'GET' && $action === 'users') {
-        if ($user['role'] !== 'admin') {
-            ad_json_out(array('ok' => false, 'error' => 'forbidden', 'message' => 'Недостаточно прав.'), 403);
-        }
-        ad_json_out(array('ok' => true, 'users' => array_map('ad_public_user', ad_users($config))));
     }
 
     if ($method !== 'POST') {
@@ -268,15 +237,6 @@ function ad_handle_api(array $config, string $action, string $method): void
             return;
         case 'change_password':
             ad_api_change_password($config, $user, $req);
-            return;
-        case 'user_add':
-            ad_api_user_add($config, $user, $req);
-            return;
-        case 'user_update':
-            ad_api_user_update($config, $user, $req);
-            return;
-        case 'user_delete':
-            ad_api_user_delete($config, $user, $req);
             return;
     }
     ad_json_out(array('ok' => false, 'error' => 'unknown', 'message' => 'Неизвестное действие.'), 404);
@@ -757,210 +717,29 @@ function ad_api_change_password(array $config, array $user, array $req): void
     if (password_verify($password, (string)$user['password_hash'])) {
         ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Новый пароль совпадает с текущим — придумайте другой.'), 422);
     }
-    $all = ad_users($config);
-    $found = false;
-    foreach ($all as $i => $row) {
-        if ((string)$row['id'] === (string)$user['id']) {
-            $all[$i]['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
-            $all[$i]['updated_at'] = date('c');
-            $found = true;
-            break;
-        }
-    }
-    if (!$found) {
-        ad_json_out(array('ok' => false, 'error' => 'not_found', 'message' => 'Пользователь не найден.'), 404);
-    }
+    $account = array(
+        'id' => (string)$user['id'],
+        'login' => 'admin',
+        'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+        'created_at' => isset($user['created_at']) ? (string)$user['created_at'] : date('c'),
+        'updated_at' => date('c'),
+    );
     try {
-        ad_users_save($config, $all);
+        ad_admin_save($config, $account);
     } catch (AdError $e) {
         ad_json_out(array('ok' => false, 'error' => 'write', 'message' => $e->getMessage()), 500);
     }
-    ad_log($config, $user, 'password', 'Смена своего пароля');
+    ad_log($config, $account, 'password', 'Смена пароля входа');
     session_regenerate_id(true);
     ad_json_out(array('ok' => true, 'message' => 'Пароль изменён.'));
-}
-
-function ad_api_user_add(array $config, array $user, array $req): void
-{
-    if ($user['role'] !== 'admin') {
-        ad_json_out(array('ok' => false, 'error' => 'forbidden', 'message' => 'Добавлять пользователей может только администратор.'), 403);
-    }
-    $name = ad_clean_text(isset($req['name']) ? $req['name'] : '');
-    $login = trim((string)(isset($req['login']) ? $req['login'] : ''));
-    $role = isset($req['role']) && $req['role'] === 'admin' ? 'admin' : 'editor';
-    $password = (string)(isset($req['password']) ? $req['password'] : '');
-    $errors = array();
-    if ($name === '' || ad_text_len($name) > 60) {
-        $errors[] = 'Укажите имя (до 60 символов).';
-    }
-    if (!ad_valid_login($login)) {
-        $errors[] = 'Логин: 3–32 символа, латиница, цифры, точка, дефис или подчёркивание.';
-    }
-    $problem = ad_password_problem($password);
-    if ($problem !== null) {
-        $errors[] = $problem;
-    }
-    $all = ad_users($config);
-    foreach ($all as $row) {
-        if (strcasecmp((string)$row['login'], $login) === 0) {
-            $errors[] = 'Такой логин уже занят.';
-            break;
-        }
-    }
-    if ($errors) {
-        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => implode(' ', $errors), 'errors' => $errors), 422);
-    }
-    $now = date('c');
-    $new = array(
-        'id' => 'u_' . bin2hex(random_bytes(6)),
-        'login' => $login,
-        'name' => $name,
-        'role' => $role,
-        'password_hash' => password_hash($password, PASSWORD_DEFAULT),
-        'created_at' => $now,
-        'updated_at' => $now,
-    );
-    $all[] = $new;
-    try {
-        ad_users_save($config, $all);
-    } catch (AdError $e) {
-        ad_json_out(array('ok' => false, 'error' => 'write', 'message' => $e->getMessage()), 500);
-    }
-    ad_log($config, $user, 'user_add', 'Добавлен пользователь «' . $login . '» (' . ($role === 'admin' ? 'администратор' : 'редактор') . ')');
-    ad_json_out(array('ok' => true, 'users' => array_map('ad_public_user', ad_users($config))));
-}
-
-function ad_api_user_update(array $config, array $user, array $req): void
-{
-    if ($user['role'] !== 'admin') {
-        ad_json_out(array('ok' => false, 'error' => 'forbidden', 'message' => 'Изменять пользователей может только администратор.'), 403);
-    }
-    $id = (string)(isset($req['id']) ? $req['id'] : '');
-    $all = ad_users($config);
-    $idx = -1;
-    foreach ($all as $i => $row) {
-        if ((string)$row['id'] === $id) {
-            $idx = $i;
-            break;
-        }
-    }
-    if ($idx < 0) {
-        ad_json_out(array('ok' => false, 'error' => 'not_found', 'message' => 'Пользователь не найден.'), 404);
-    }
-
-    $changes = array();
-    $target = $all[$idx];
-
-    if (array_key_exists('name', $req)) {
-        $name = ad_clean_text($req['name']);
-        if ($name === '' || ad_text_len($name) > 60) {
-            ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Укажите имя (до 60 символов).'), 422);
-        }
-        if ($name !== (string)$target['name']) {
-            $target['name'] = $name;
-            $changes[] = 'имя';
-        }
-    }
-
-    if (array_key_exists('role', $req)) {
-        $role = $req['role'] === 'admin' ? 'admin' : ($req['role'] === 'editor' ? 'editor' : '');
-        if ($role === '') {
-            ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Некорректная роль.'), 422);
-        }
-        if ($role !== (string)$target['role']) {
-            if ($target['role'] === 'admin' && $role !== 'admin') {
-                $admins = 0;
-                foreach ($all as $row) {
-                    if ($row['role'] === 'admin') {
-                        $admins++;
-                    }
-                }
-                if ($admins <= 1) {
-                    ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Нельзя снять права администратора у последнего администратора.'), 422);
-                }
-            }
-            $target['role'] = $role;
-            $changes[] = 'роль → ' . ($role === 'admin' ? 'администратор' : 'редактор');
-        }
-    }
-
-    if (array_key_exists('password', $req) && (string)$req['password'] !== '') {
-        $password = (string)$req['password'];
-        $problem = ad_password_problem($password);
-        if ($problem !== null) {
-            ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $problem), 422);
-        }
-        $target['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
-        $changes[] = 'новый пароль';
-    }
-
-    if (!$changes) {
-        ad_json_out(array('ok' => true, 'users' => array_map('ad_public_user', ad_users($config))));
-    }
-
-    $target['updated_at'] = date('c');
-    $all[$idx] = $target;
-    try {
-        ad_users_save($config, $all);
-    } catch (AdError $e) {
-        ad_json_out(array('ok' => false, 'error' => 'write', 'message' => $e->getMessage()), 500);
-    }
-    ad_log($config, $user, 'user_update', 'Пользователь «' . $target['login'] . '»: ' . implode(', ', $changes));
-    ad_json_out(array('ok' => true, 'users' => array_map('ad_public_user', ad_users($config))));
-}
-
-function ad_api_user_delete(array $config, array $user, array $req): void
-{
-    if ($user['role'] !== 'admin') {
-        ad_json_out(array('ok' => false, 'error' => 'forbidden', 'message' => 'Удалять пользователей может только администратор.'), 403);
-    }
-    $id = (string)(isset($req['id']) ? $req['id'] : '');
-    if ($id === (string)$user['id']) {
-        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Нельзя удалить собственную учётную запись.'), 422);
-    }
-    $all = ad_users($config);
-    $left = array();
-    $removed = null;
-    $admins = 0;
-    foreach ($all as $row) {
-        if ($row['role'] === 'admin') {
-            $admins++;
-        }
-    }
-    foreach ($all as $row) {
-        if ((string)$row['id'] === $id) {
-            $removed = $row;
-            continue;
-        }
-        $left[] = $row;
-    }
-    if (!$removed) {
-        ad_json_out(array('ok' => false, 'error' => 'not_found', 'message' => 'Пользователь не найден.'), 404);
-    }
-    if ($removed['role'] === 'admin' && $admins <= 1) {
-        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Нельзя удалить последнего администратора.'), 422);
-    }
-    try {
-        ad_users_save($config, $left);
-    } catch (AdError $e) {
-        ad_json_out(array('ok' => false, 'error' => 'write', 'message' => $e->getMessage()), 500);
-    }
-    ad_log($config, $user, 'user_delete', 'Удалён пользователь «' . $removed['login'] . '»');
-    ad_json_out(array('ok' => true, 'users' => array_map('ad_public_user', ad_users($config))));
-}
-
-/* ==========================================================================
-   Страницы
-   ========================================================================== */
-
-function ad_role_label(string $role): string
-{
-    return $role === 'admin' ? 'администратор' : 'редактор';
 }
 
 function ad_render_login(array $config, ?string $error = null, string $login = '', int $code = 200): void
 {
     http_response_code($code);
+    if ($login === '') {
+        $login = 'admin';
+    }
     ad_page_head('Вход в админку', 'auth-body');
     ?>
 <main class="auth-wrap">
@@ -977,6 +756,7 @@ function ad_render_login(array $config, ?string $error = null, string $login = '
       <label class="field">
         <span class="field__label">Логин</span>
         <input class="input" type="text" name="login" value="<?= ad_e($login) ?>" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        <span class="field__hint">admin (можно ввести и «админ»)</span>
       </label>
       <label class="field">
         <span class="field__label">Пароль</span>
@@ -984,7 +764,7 @@ function ad_render_login(array $config, ?string $error = null, string $login = '
       </label>
       <button class="btn btn--primary btn--block" type="submit">Войти</button>
     </form>
-    <p class="auth-note">Доступ только для сотрудников клуба. Если забыли пароль — попросите администратора сбросить его.</p>
+    <p class="auth-note">Доступ по общему логину и паролю. Пароль можно сменить после входа кнопкой «Пароль».</p>
   </section>
 </main>
     <?php
@@ -992,7 +772,7 @@ function ad_render_login(array $config, ?string $error = null, string $login = '
     exit;
 }
 
-function ad_render_setup(array $config, array $errors = array(), string $name = '', string $login = '', int $code = 200): void
+function ad_render_setup(array $config, array $errors = array(), int $code = 200): void
 {
     http_response_code($code);
     ad_page_head('Первичная настройка админки', 'auth-body');
@@ -1002,7 +782,7 @@ function ad_render_setup(array $config, array $errors = array(), string $name = 
     <div class="brand">Лазертаг-клуб «Адреналин»</div>
     <p class="auth-kicker">Админка · Цены и Фото</p>
     <h1 class="auth-title">Первый запуск</h1>
-    <p class="auth-text">Создайте учётную запись администратора. Потом в разделе «Пользователи» вы сможете добавить Юлию и других сотрудников.</p>
+    <p class="auth-text">Создайте пароль для входа в админку. Логин — <strong>admin</strong> (можно вводить и «админ»).</p>
     <?php foreach ($errors as $err): ?>
       <div class="alert alert--error" role="alert"><?= ad_e($err) ?></div>
     <?php endforeach; ?>
@@ -1010,24 +790,15 @@ function ad_render_setup(array $config, array $errors = array(), string $name = 
       <input type="hidden" name="form" value="setup">
       <?= ad_csrf_field() ?>
       <label class="field">
-        <span class="field__label">Имя</span>
-        <input class="input" type="text" name="name" value="<?= ad_e($name) ?>" maxlength="60" placeholder="Например, Александр" autocomplete="name" required autofocus>
-      </label>
-      <label class="field">
-        <span class="field__label">Логин</span>
-        <input class="input" type="text" name="login" value="<?= ad_e($login) ?>" maxlength="32" placeholder="admin" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-        <span class="field__hint">Латиница, цифры, точка, дефис или подчёркивание — от 3 до 32 символов.</span>
-      </label>
-      <label class="field">
         <span class="field__label">Пароль</span>
-        <input class="input" type="password" name="password" autocomplete="new-password" minlength="<?= AD_PASSWORD_MIN ?>" required>
+        <input class="input" type="password" name="password" autocomplete="new-password" minlength="<?= AD_PASSWORD_MIN ?>" required autofocus>
         <span class="field__hint">Не короче <?= AD_PASSWORD_MIN ?> символов. Не используйте простые пароли вроде «12345678».</span>
       </label>
       <label class="field">
         <span class="field__label">Пароль ещё раз</span>
         <input class="input" type="password" name="password2" autocomplete="new-password" minlength="<?= AD_PASSWORD_MIN ?>" required>
       </label>
-      <button class="btn btn--primary btn--block" type="submit">Создать администратора и войти</button>
+      <button class="btn btn--primary btn--block" type="submit">Создать пароль и войти</button>
     </form>
   </section>
 </main>
@@ -1040,10 +811,8 @@ function ad_render_app(array $config, array $user): void
 {
     $info = ad_read_prices($config);
     $photoInfo = ad_read_photos($config);
-    $isAdmin = $user['role'] === 'admin';
     $state = array(
         'csrf' => ad_csrf(),
-        'user' => ad_public_user($user),
         'doc' => $info['data'],
         'hash' => $info['hash'],
         'problem' => $info['error'],
@@ -1055,7 +824,6 @@ function ad_render_app(array $config, array $user): void
         'photoMtime' => $photoInfo['mtime'] > 0 ? date('c', $photoInfo['mtime']) : '',
         'photoBackups' => ad_list_photo_backups($config),
         'history' => ad_history($config),
-        'users' => $isAdmin ? array_map('ad_public_user', ad_users($config)) : array(),
         'limits' => array(
             'cards' => $config['max_cards'],
             'features' => $config['max_features'],
@@ -1081,7 +849,6 @@ function ad_render_app(array $config, array $user): void
       </div>
     </div>
     <div class="topbar__actions">
-      <span class="who"><?= ad_e($user['name']) ?> <span class="who__role"><?= ad_e(ad_role_label((string)$user['role'])) ?></span></span>
       <a class="btn btn--ghost btn--sm" href="<?= ad_e($state['siteUrl']) ?>" target="_blank" rel="noopener">Открыть сайт ↗</a>
       <button class="btn btn--ghost btn--sm" type="button" data-open-password>Пароль</button>
       <form method="post" action="index.php" class="logout-form">
@@ -1098,9 +865,6 @@ function ad_render_app(array $config, array $user): void
     <button class="tab is-active" type="button" role="tab" id="tabbtn-prices" aria-controls="tab-prices" aria-selected="true" data-tab="prices">Цены</button>
     <button class="tab" type="button" role="tab" id="tabbtn-photos" aria-controls="tab-photos" aria-selected="false" data-tab="photos">Фото</button>
     <button class="tab" type="button" role="tab" id="tabbtn-backups" aria-controls="tab-backups" aria-selected="false" data-tab="backups">Бэкапы</button>
-    <?php if ($isAdmin): ?>
-    <button class="tab" type="button" role="tab" id="tabbtn-users" aria-controls="tab-users" aria-selected="false" data-tab="users">Пользователи</button>
-    <?php endif; ?>
     <button class="tab" type="button" role="tab" id="tabbtn-help" aria-controls="tab-help" aria-selected="false" data-tab="help">Помощь</button>
   </div>
 </nav>
@@ -1149,46 +913,10 @@ function ad_render_app(array $config, array $user): void
 
     <div class="pane-head pane-head--spaced">
       <h2 class="pane-title">Журнал изменений</h2>
-      <p class="pane-text">Последние 40 событий: кто и когда сохранял цены и фото, менял пользователей или пароли.</p>
+      <p class="pane-text">Последние 40 событий: когда сохраняли цены и фото и когда меняли пароль входа.</p>
     </div>
     <div id="history-list" class="list"></div>
   </section>
-
-  <?php if ($isAdmin): ?>
-  <section class="tabpane" id="tab-users" role="tabpanel" aria-labelledby="tabbtn-users" hidden>
-    <div class="pane-head">
-      <h2 class="pane-title">Пользователи админки</h2>
-      <p class="pane-text">Администратор может всё; редактор — менять цены и фото, возвращать версии и смотреть журнал. Пароли хранятся только в виде хешей.</p>
-    </div>
-    <div id="users-list" class="list"></div>
-
-    <div class="panel">
-      <h3 class="panel__title">Добавить пользователя</h3>
-      <form id="user-add-form" class="user-add" novalidate>
-        <label class="field">
-          <span class="field__label">Имя</span>
-          <input class="input" type="text" name="name" maxlength="60" placeholder="Например, Юлия" autocomplete="off" required>
-        </label>
-        <label class="field">
-          <span class="field__label">Логин</span>
-          <input class="input" type="text" name="login" maxlength="32" placeholder="yulia" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-        </label>
-        <label class="field">
-          <span class="field__label">Роль</span>
-          <select class="input" name="role">
-            <option value="editor">Редактор</option>
-            <option value="admin">Администратор</option>
-          </select>
-        </label>
-        <label class="field">
-          <span class="field__label">Пароль</span>
-          <input class="input" type="password" name="password" minlength="<?= AD_PASSWORD_MIN ?>" placeholder="Минимум 8 символов" autocomplete="new-password" required>
-        </label>
-        <button class="btn btn--primary" type="submit">Добавить</button>
-      </form>
-    </div>
-  </section>
-  <?php endif; ?>
 
   <section class="tabpane" id="tab-help" role="tabpanel" aria-labelledby="tabbtn-help" hidden>
     <article class="help">
@@ -1230,7 +958,7 @@ function ad_render_app(array $config, array $user): void
         <li><strong>Фото не загрузилось</strong> — проверьте формат (JPG, PNG или WebP) и размер (до <?= (int)round($config['photo_max_bytes'] / 1048576) ?> МБ). Очень маленькие фото (меньше 200×200) не принимаются.</li>
         <li><strong>«Сессия истекла»</strong> — войдите заново (сессия живёт 4 часа без активности).</li>
         <li><strong>Нужно сменить пароль</strong> — кнопка «Пароль» вверху справа.</li>
-        <li><strong>Ничего не помогает</strong> — напишите администратору; цены и фото в это время продолжают работать на сайте.</li>
+        <li><strong>Ничего не помогает</strong> — напишите разработчику; цены и фото в это время продолжают работать на сайте.</li>
       </ul>
     </article>
   </section>
@@ -1258,6 +986,6 @@ function ad_render_app(array $config, array $user): void
 
 <script>window.__ADMIN__ = <?= json_encode($state, $jsonFlags) ?>;</script>
     <?php
-    echo '<script src="assets/admin.js?v=2" defer></script>' . "\n";
+    echo '<script src="assets/admin.js?v=3" defer></script>' . "\n";
     echo '</body>' . "\n</html>\n";
 }

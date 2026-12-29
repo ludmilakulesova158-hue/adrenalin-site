@@ -5,7 +5,6 @@
   if (!boot) { return; }
 
   var csrf = boot.csrf || '';
-  var me = boot.user || {};
   var limits = boot.limits || { cards: 12, features: 30 };
   var siteUrl = boot.siteUrl || '../';
   var doc = null;
@@ -14,7 +13,6 @@
   var baseline = '';
   var backups = boot.backups || [];
   var historyRows = boot.history || [];
-  var users = boot.users || [];
   var photoDoc = boot.photoDoc ? normalizePhotos(boot.photoDoc) : null;
   var photoHash = boot.photoHash || '';
   var photoProblem = boot.photoProblem || null;
@@ -35,6 +33,7 @@
     restore: 'Восстановление версии',
     setup: 'Первый запуск',
     password: 'Смена пароля',
+    account: 'Настройка входа',
     user_add: 'Новый пользователь',
     user_update: 'Изменение пользователя',
     user_delete: 'Удаление пользователя',
@@ -862,36 +861,7 @@
     }).join('');
   }
 
-  /* ------------------------------------------------------------------ users */
-
-  function roleLabel(role) { return role === 'admin' ? 'Администратор' : 'Редактор'; }
-
-  function renderUsers() {
-    var box = $('#users-list');
-    if (!box) { return; }
-    box.innerHTML = users.map(function (u) {
-      var self = String(u.id) === String(me.id);
-      var isAdmin = u.role === 'admin';
-      return '<div class="row" data-user="' + esc(u.id) + '">' +
-        '<div class="row__main">' +
-          '<div class="row__title">' + esc(u.name) + (self ? ' <span class="pill pill--you">это вы</span>' : '') + '</div>' +
-          '<div class="row__sub">Логин: <span class="mono">' + esc(u.login) + '</span> · <span class="pill pill--' + (isAdmin ? 'admin' : 'editor') + '">' + roleLabel(u.role) + '</span>' +
-          (u.created_at ? ' · создан ' + esc(fmtDateTime(u.created_at)) : '') + '</div>' +
-        '</div>' +
-        '<div class="row__actions">' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-user-pass="' + esc(u.id) + '">Сбросить пароль</button>' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-user-role="' + esc(u.id) + '" data-role="' + (isAdmin ? 'editor' : 'admin') + '">' + (isAdmin ? 'Сделать редактором' : 'Сделать администратором') + '</button>' +
-          (self ? '' : '<button type="button" class="btn btn--danger-ghost btn--sm" data-user-del="' + esc(u.id) + '">Удалить</button>') +
-        '</div>' +
-      '</div>';
-    }).join('');
-  }
-
-  function findUser(id) {
-    var found = null;
-    users.forEach(function (u) { if (String(u.id) === String(id)) { found = u; } });
-    return found;
-  }
+  /* -------------------------------------------------------------- password */
 
   function openSelfPasswordDialog() {
     var form = document.createElement('form');
@@ -946,136 +916,6 @@
           } }
       ]
     });
-  }
-
-  function openUserPasswordDialog(target) {
-    var form = document.createElement('form');
-    form.className = 'dlg__form';
-    form.noValidate = true;
-    form.innerHTML =
-      '<p class="dlg__text">Новый пароль для <strong>' + esc(target.name) + '</strong> (логин <span class="mono">' + esc(target.login) + '</span>).</p>' +
-      '<label class="field"><span class="field__label">Новый пароль</span>' +
-      '<input class="input" type="password" name="p1" autocomplete="new-password" minlength="8" required>' +
-      '<span class="field__hint">Не короче 8 символов. Передайте пароль сотруднику лично.</span></label>' +
-      '<label class="field"><span class="field__label">Пароль ещё раз</span>' +
-      '<input class="input" type="password" name="p2" autocomplete="new-password" minlength="8" required></label>' +
-      '<p class="dlg__error" data-err role="alert" hidden></p>';
-    form.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
-        e.preventDefault();
-        var primary = $('#dlg-actions .btn--primary');
-        if (primary) { primary.click(); }
-      }
-    });
-
-    showDialog({
-      title: 'Сбросить пароль',
-      body: form,
-      closeValue: false,
-      actions: [
-        { label: 'Отмена', value: false, cls: 'btn--ghost' },
-        { label: 'Сохранить пароль', cls: 'btn--primary', onClick: function (e, finish) {
-            var err = form.querySelector('[data-err]');
-            var showErr = function (msg) { err.textContent = msg; err.hidden = false; };
-            err.hidden = true;
-            var p1 = form.elements.p1.value;
-            var p2 = form.elements.p2.value;
-            if (p1.length < 8) { showErr('Пароль должен быть не короче 8 символов.'); return; }
-            if (p1 !== p2) { showErr('Пароли не совпадают.'); return; }
-            apiPost('user_update', { id: target.id, password: p1 }).then(function (res) {
-              if (res.ok) {
-                users = res.users || users;
-                renderUsers();
-                refreshMeta();
-                toast('Пароль для «' + target.name + '» изменён.', 'ok');
-                finish(true);
-              } else if (res.error === 'auth' || res.error === 'csrf' || res.error === 'conflict') {
-                finish(false);
-                handleApiError(res);
-              } else {
-                showErr(res.message || 'Не удалось сохранить пароль.');
-              }
-            }).catch(function () { showErr('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'); });
-          } }
-      ]
-    });
-  }
-
-  function bindUsersEvents() {
-    var list = $('#users-list');
-    if (list) {
-      list.addEventListener('click', function (e) {
-        var t = e.target;
-        var btn = t.closest ? t.closest('button') : null;
-        if (!btn) { return; }
-        var passId = btn.getAttribute('data-user-pass');
-        var roleId = btn.getAttribute('data-user-role');
-        var delId = btn.getAttribute('data-user-del');
-        if (passId) {
-          var u = findUser(passId);
-          if (u) { openUserPasswordDialog(u); }
-          return;
-        }
-        if (roleId) {
-          var u2 = findUser(roleId);
-          if (!u2) { return; }
-          var newRole = btn.getAttribute('data-role');
-          apiPost('user_update', { id: roleId, role: newRole }).then(function (res) {
-            if (!res.ok) { handleApiError(res); return; }
-            users = res.users || users;
-            renderUsers();
-            refreshMeta();
-            toast('Роль пользователя «' + u2.name + '» изменена: ' + roleLabel(newRole).toLowerCase() + '.', 'ok');
-          }).catch(networkError);
-          return;
-        }
-        if (delId) {
-          var u3 = findUser(delId);
-          if (!u3) { return; }
-          confirmDialog('Удалить пользователя?', 'Учётная запись «' + u3.name + '» (логин ' + u3.login + ') будет удалена. Войти под ней больше не получится.', 'Удалить', true)
-            .then(function (ok) {
-              if (!ok) { return; }
-              apiPost('user_delete', { id: delId }).then(function (res) {
-                if (!res.ok) { handleApiError(res); return; }
-                users = res.users || users;
-                renderUsers();
-                refreshMeta();
-                toast('Пользователь «' + u3.name + '» удалён.', 'ok');
-              }).catch(networkError);
-            });
-        }
-      });
-    }
-
-    var addForm = $('#user-add-form');
-    if (addForm) {
-      addForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var fd = new FormData(addForm);
-        var payload = {
-          name: String(fd.get('name') || '').trim(),
-          login: String(fd.get('login') || '').trim(),
-          role: String(fd.get('role') || 'editor') === 'admin' ? 'admin' : 'editor',
-          password: String(fd.get('password') || '')
-        };
-        var errs = [];
-        if (!payload.name) { errs.push('Укажите имя.'); }
-        if (!/^[A-Za-z0-9][A-Za-z0-9._-]{2,31}$/.test(payload.login)) { errs.push('Логин: 3–32 символа, латиница, цифры, точка, дефис или подчёркивание (начинается с буквы или цифры).'); }
-        if (payload.password.length < 8) { errs.push('Пароль должен быть не короче 8 символов.'); }
-        if (errs.length) { messageDialog('Проверьте поля', errs); return; }
-        var submitBtn = addForm.querySelector('button[type="submit"]');
-        if (submitBtn) { submitBtn.disabled = true; }
-        apiPost('user_add', payload).then(function (res) {
-          if (submitBtn) { submitBtn.disabled = false; }
-          if (!res.ok) { handleApiError(res); return; }
-          users = res.users || users;
-          renderUsers();
-          addForm.reset();
-          refreshMeta();
-          toast('Пользователь «' + payload.name + '» добавлен.', 'ok');
-        }).catch(function () { if (submitBtn) { submitBtn.disabled = false; } networkError(); });
-      });
-    }
   }
 
   /* ------------------------------------------------------------------ photos */
@@ -1492,7 +1332,6 @@
 
   function switchTab(name) {
     var allowed = ['prices', 'photos', 'backups', 'help'];
-    if ($('#tab-users')) { allowed.push('users'); }
     if (allowed.indexOf(name) === -1) { name = 'prices'; }
     currentTab = name;
     $all('.tab').forEach(function (tab) {
@@ -1544,7 +1383,6 @@
       });
     }
 
-    bindUsersEvents();
     bindPhotosEvents();
 
     document.addEventListener('keydown', function (e) {
@@ -1581,7 +1419,6 @@
       if (cur0) { cur0.value = '₽'; cur0.disabled = true; }
       renderBackups();
       renderHistory();
-      renderUsers();
       renderPhotoBackups();
       renderPhotos();
       showProblem();
@@ -1603,7 +1440,6 @@
     renderCards();
     renderBackups();
     renderHistory();
-    renderUsers();
     renderPhotoBackups();
     renderPhotos();
     if (photoProblem === 'corrupt' || photoProblem === 'unreadable') { showPhotoProblem(); }
