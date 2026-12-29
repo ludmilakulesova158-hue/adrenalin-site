@@ -2909,6 +2909,20 @@ html.lightbox-open {
   margin: 0;
 }
 
+a.site-footer__policy {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 248, 233, 0.4);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a.site-footer__policy:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
 @media (max-width: 767.98px) {
   .site-footer {
     padding-top: 28px;

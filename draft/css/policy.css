@@ -1,0 +1,359 @@
+/* Страница «Политика конфиденциальности» (черновик) */
+
+.policy-page {
+  background: var(--sand-50);
+}
+
+/* ---------- Шапка ---------- */
+
+.policy-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 253, 248, 0.94);
+  border-bottom: 1px solid rgba(0, 49, 83, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.policy-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+}
+
+.policy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 49, 83, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.policy-back:hover {
+  background: var(--sand-50);
+  border-color: rgba(0, 49, 83, 0.28);
+}
+
+.policy-back svg {
+  flex: none;
+}
+
+/* ---------- Заголовок страницы ---------- */
+
+.policy-hero {
+  padding: clamp(26px, 3.4vw, 48px) 0 clamp(18px, 2.2vw, 28px);
+}
+
+.policy-eyebrow {
+  margin: 0 0 10px;
+  color: var(--green-700);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.policy-title {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.05rem + 2.3vw, 3rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.policy-meta {
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.policy-meta time {
+  font-weight: 700;
+}
+
+/* ---------- Сетка: содержание + документ ---------- */
+
+.policy {
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+
+.policy__layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+
+.policy-toc {
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: 84px;
+  padding: 18px 14px 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 49, 83, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 20px 38px -30px rgba(42, 70, 32, 0.45);
+}
+
+.policy-toc__title {
+  margin: 0 0 8px;
+  padding: 0 8px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.policy-toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy-toc__link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.policy-toc__link:hover {
+  background: var(--sand-50);
+  color: var(--navy);
+}
+
+.policy-doc {
+  grid-column: 4 / -1;
+  min-width: 0;
+  padding: clamp(20px, 2.8vw, 40px);
+  background: #fff;
+  border: 1px solid rgba(0, 49, 83, 0.08);
+  border-radius: 26px;
+  box-shadow: 0 32px 64px -44px rgba(42, 70, 32, 0.5);
+}
+
+.policy-section {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(0, 49, 83, 0.09);
+  scroll-margin-top: 80px;
+}
+
+.policy-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.policy-h2 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.24rem, 1.05rem + 0.65vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.policy-h3 {
+  margin: 20px 0 8px;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.policy-section p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.policy-section p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-section a {
+  color: var(--navy);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 49, 83, 0.35);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.policy-section a:hover {
+  text-decoration-color: currentColor;
+}
+
+.policy-section strong {
+  font-weight: 700;
+}
+
+.policy-note {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--sand-50);
+}
+
+.policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.policy-list:last-child {
+  margin-bottom: 0;
+}
+
+.policy-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-text);
+  line-height: 1.4;
+}
+
+.policy-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-600);
+  transform: translateY(-50%);
+}
+
+.policy-list strong {
+  font-weight: 700;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 1023.98px) {
+  .policy__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .policy-toc {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  .policy-toc__title {
+    margin-bottom: 6px;
+  }
+
+  .policy-toc__list {
+    flex-direction: row;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .policy-toc__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .policy-toc__list li {
+    flex: none;
+  }
+
+  .policy-toc__link {
+    padding: 8px 12px;
+    border: 1px solid rgba(0, 49, 83, 0.1);
+    border-radius: 999px;
+    background: var(--sand-50);
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .policy-doc {
+    width: 100%;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .policy-header .brand__text {
+    display: none;
+  }
+
+  .policy-header__inner {
+    min-height: 56px;
+  }
+
+  .policy-back {
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+
+  .policy-doc {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .policy-section {
+    margin-top: 22px;
+    padding-top: 22px;
+  }
+
+  .policy-h3 {
+    margin-top: 16px;
+  }
+}
