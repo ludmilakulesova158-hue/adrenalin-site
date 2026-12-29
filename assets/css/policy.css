@@ -57,17 +57,6 @@
   padding: clamp(26px, 3.4vw, 48px) 0 clamp(18px, 2.2vw, 28px);
 }
 
-.policy-eyebrow {
-  margin: 0 0 10px;
-  color: var(--green-700);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .policy-title {
   max-width: 24ch;
   margin: 0;
@@ -78,18 +67,6 @@
   line-height: 1.06;
   letter-spacing: -0.03em;
   text-wrap: balance;
-}
-
-.policy-meta {
-  margin: 14px 0 0;
-  color: var(--ink);
-  font-size: var(--text-body);
-  font-weight: var(--weight-text);
-  line-height: 1.4;
-}
-
-.policy-meta time {
-  font-weight: 700;
 }
 
 /* ---------- Сетка: содержание + документ ---------- */
