@@ -26,6 +26,13 @@ if (!class_exists('AdError')) {
 const AD_MAX_BODY = 262144;          // 256 КБ на запрос сохранения
 const AD_PASSWORD_MIN = 8;
 const AD_PASSWORD_MAX = 72;
+const AD_PHOTO_MAX_ALT = 200;
+const AD_PHOTO_MAX_PIXELS = 50000000;
+const AD_PHOTO_QUALITY = 82;
+const AD_PHOTO_VERTICAL_W = 900;
+const AD_PHOTO_VERTICAL_H = 1200;
+const AD_PHOTO_WIDE_W = 1200;
+const AD_PHOTO_WIDE_H = 900;
 
 /* --------------------------------------------------------------------------
    Конфигурация и служебные пути
@@ -42,6 +49,10 @@ function ad_defaults(): array
         'session_idle_minutes' => 240,
         'max_cards' => 12,
         'max_features' => 30,
+        'photos_file' => '',
+        'photos_dir' => '',
+        'max_photos' => 60,
+        'photo_max_bytes' => 20971520,
         'backups_keep' => 30,
         'login_max_failures' => 5,
         'login_lock_minutes' => 10,
@@ -81,10 +92,20 @@ function ad_config(): ?array
     }
     $cfg['data_file'] = ad_abs_path($cfg['data_file']);
     $cfg['storage_dir'] = ad_abs_path($cfg['storage_dir']);
+    if (!is_string($cfg['photos_file']) || trim($cfg['photos_file']) === '') {
+        $cfg['photos_file'] = dirname($cfg['data_file']) . '/photos.json';
+    }
+    $cfg['photos_file'] = ad_abs_path($cfg['photos_file']);
+    if (!is_string($cfg['photos_dir']) || trim($cfg['photos_dir']) === '') {
+        $cfg['photos_dir'] = dirname($cfg['data_file']) . '/../assets/img/gallery';
+    }
+    $cfg['photos_dir'] = ad_abs_path($cfg['photos_dir']);
     $cfg['site_url'] = is_string($cfg['site_url']) ? $cfg['site_url'] : '../';
     $cfg['site_anchor'] = is_string($cfg['site_anchor']) ? $cfg['site_anchor'] : '';
     $cfg['max_cards'] = max(1, (int)$cfg['max_cards']);
     $cfg['max_features'] = max(1, (int)$cfg['max_features']);
+    $cfg['max_photos'] = max(1, (int)$cfg['max_photos']);
+    $cfg['photo_max_bytes'] = max(1048576, (int)$cfg['photo_max_bytes']);
     $cfg['backups_keep'] = max(1, (int)$cfg['backups_keep']);
     $cfg['session_idle_minutes'] = max(5, (int)$cfg['session_idle_minutes']);
     $cfg['login_max_failures'] = max(1, (int)$cfg['login_max_failures']);
@@ -96,7 +117,7 @@ function ad_config(): ?array
 function ad_ensure_storage(array $cfg): void
 {
     $dir = $cfg['storage_dir'];
-    foreach (array($dir, $dir . '/backups') as $d) {
+    foreach (array($dir, $dir . '/backups', $dir . '/backups/photos') as $d) {
         if (!is_dir($d)) {
             @mkdir($d, 0700, true);
         }
@@ -824,6 +845,477 @@ function ad_empty_document(): array
 }
 
 /* --------------------------------------------------------------------------
+   Блок «Наши фото»: файл photos.json, галерея WebP, бэкапы, журнал
+   -------------------------------------------------------------------------- */
+
+function ad_photo_name_from_rel(string $rel): ?string
+{
+    if (preg_match('~^assets/img/gallery/([a-z0-9][a-z0-9._-]{0,60}\.webp)$~', $rel, $m) !== 1) {
+        return null;
+    }
+    return $m[1];
+}
+
+function ad_photos_gallery_dir(array $cfg): string
+{
+    return rtrim(str_replace('\\', '/', (string)$cfg['photos_dir']), '/');
+}
+
+function ad_photos_backup_dir(array $cfg): string
+{
+    return ad_backups_dir($cfg) . '/photos';
+}
+
+function ad_photo_abs(array $cfg, string $rel): ?string
+{
+    $name = ad_photo_name_from_rel($rel);
+    if ($name === null) {
+        return null;
+    }
+    return ad_photos_gallery_dir($cfg) . '/' . $name;
+}
+
+function ad_read_photos(array $cfg): array
+{
+    $file = $cfg['photos_file'];
+    if (!is_file($file)) {
+        return array('ok' => true, 'data' => null, 'raw' => '', 'hash' => '', 'mtime' => 0, 'error' => 'missing');
+    }
+    $raw = @file_get_contents($file);
+    if ($raw === false) {
+        return array('ok' => false, 'data' => null, 'raw' => '', 'hash' => '', 'mtime' => 0, 'error' => 'unreadable');
+    }
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded) || !isset($decoded['items']) || !is_array($decoded['items'])) {
+        return array('ok' => false, 'data' => null, 'raw' => $raw, 'hash' => hash('sha256', $raw), 'mtime' => (int)@filemtime($file), 'error' => 'corrupt');
+    }
+    return array('ok' => true, 'data' => $decoded, 'raw' => $raw, 'hash' => hash('sha256', $raw), 'mtime' => (int)@filemtime($file), 'error' => null);
+}
+
+function ad_encode_photos(array $data): string
+{
+    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json === false) {
+        throw new AdError('Не удалось закодировать данные фото в JSON.');
+    }
+    return str_replace("\r\n", "\n", $json) . "\n";
+}
+
+/**
+ * Проверяет и нормализует photos.json. $checkFiles=false — для проверки резервной копии,
+ * файлы которой могут быть ещё не восстановлены в галерею.
+ */
+function ad_validate_photos($input, array $cfg, array &$errors, bool $checkFiles = true): ?array
+{
+    $errors = array();
+    if (!is_array($input)) {
+        $errors[] = 'Некорректный формат данных фото.';
+        return null;
+    }
+    $items = isset($input['items']) && is_array($input['items']) ? array_values($input['items']) : null;
+    if ($items === null) {
+        $errors[] = 'Список фото отсутствует.';
+        return null;
+    }
+    if (count($items) < 1) {
+        $errors[] = 'В галерее должно остаться хотя бы одно фото.';
+    }
+    if (count($items) > $cfg['max_photos']) {
+        $errors[] = 'Слишком много фото: максимум ' . $cfg['max_photos'] . '.';
+    }
+
+    $outItems = array();
+    $usedIds = array();
+    $galleryDir = ad_photos_gallery_dir($cfg);
+
+    foreach ($items as $i => $item) {
+        $n = $i + 1;
+        if (!is_array($item)) {
+            $errors[] = 'Фото ' . $n . ': некорректные данные.';
+            continue;
+        }
+
+        $oldId = isset($item['id']) && is_string($item['id']) ? $item['id'] : '';
+        $id = preg_match('/^[a-z0-9][a-z0-9_-]{0,39}$/', $oldId) === 1 ? $oldId : ('photo-' . bin2hex(random_bytes(4)));
+        $base = $id;
+        $k = 2;
+        while (isset($usedIds[$id])) {
+            $id = $base . '-' . $k;
+            $k++;
+        }
+        $usedIds[$id] = true;
+
+        $fileRaw = isset($item['file']) && is_string($item['file']) ? trim($item['file']) : '';
+        $name = ad_photo_name_from_rel($fileRaw);
+        $file = '';
+        if ($name === null) {
+            $errors[] = 'Фото ' . $n . ': недопустимый путь к файлу.';
+        } else {
+            $file = 'assets/img/gallery/' . $name;
+            if ($checkFiles && !is_file($galleryDir . '/' . $name)) {
+                $errors[] = 'Фото ' . $n . ': файл ' . $name . ' не найден в галерее.';
+            }
+        }
+
+        $width = isset($item['width']) ? (int)$item['width'] : 0;
+        $height = isset($item['height']) ? (int)$item['height'] : 0;
+        if ($width < 1 || $height < 1 || $width > 10000 || $height > 10000) {
+            $errors[] = 'Фото ' . $n . ': некорректные размеры изображения.';
+            $width = max(0, $width);
+            $height = max(0, $height);
+        }
+
+        $alt = ad_clean_text(isset($item['alt']) ? $item['alt'] : '');
+        if ($alt === '') {
+            $errors[] = 'Фото ' . $n . ': добавьте описание (alt).';
+        } elseif (ad_text_len($alt) > AD_PHOTO_MAX_ALT) {
+            $errors[] = 'Фото ' . $n . ': описание длиннее ' . AD_PHOTO_MAX_ALT . ' символов.';
+        }
+
+        $wideRaw = isset($item['wide']) ? $item['wide'] : false;
+        $wide = !empty($wideRaw) && $wideRaw !== '0' && $wideRaw !== 'false';
+
+        $outItems[] = array(
+            'id' => $id,
+            'file' => $file,
+            'width' => $width,
+            'height' => $height,
+            'alt' => $alt,
+            'wide' => $wide,
+        );
+    }
+
+    if ($errors) {
+        return null;
+    }
+    return array('items' => $outItems);
+}
+
+function ad_list_photo_backups(array $cfg): array
+{
+    $dir = ad_backups_dir($cfg);
+    $out = array();
+    if (!is_dir($dir)) {
+        return $out;
+    }
+    $files = @glob($dir . '/photos-*.json');
+    if (!is_array($files)) {
+        return $out;
+    }
+    foreach ($files as $path) {
+        if (!is_file($path)) {
+            continue;
+        }
+        $mtime = (int)@filemtime($path);
+        $out[] = array(
+            'name' => basename($path),
+            'size' => (int)@filesize($path),
+            'mtime' => $mtime,
+            'at' => date('c', $mtime),
+        );
+    }
+    usort($out, static function ($a, $b) {
+        if ($a['mtime'] === $b['mtime']) {
+            return strcmp($b['name'], $a['name']);
+        }
+        return $b['mtime'] <=> $a['mtime'];
+    });
+    return $out;
+}
+
+function ad_prune_photo_backups(array $cfg): void
+{
+    $list = ad_list_photo_backups($cfg);
+    $keep = (int)$cfg['backups_keep'];
+    if (count($list) <= $keep) {
+        return;
+    }
+    foreach (array_slice($list, $keep) as $row) {
+        @unlink(ad_backups_dir($cfg) . '/' . $row['name']);
+    }
+}
+
+function ad_make_photos_backup(array $cfg, string $raw): string
+{
+    $mt = microtime(true);
+    $sec = (int)floor($mt);
+    $usec = min(999999, max(0, (int)round(($mt - $sec) * 1000000)));
+    $name = 'photos-' . date('Ymd-His', $sec) . '-' . sprintf('%06d', $usec) . '.json';
+    if (!ad_atomic_write(ad_backups_dir($cfg) . '/' . $name, $raw, 0600)) {
+        throw new AdError('Не удалось создать резервную копию файла фото.');
+    }
+    return $name;
+}
+
+/** Переносит старый файл фото в storage/backups/photos/ и возвращает путь к копии. */
+function ad_photo_move_to_backup(array $cfg, string $absPath, string $name): string
+{
+    $dir = ad_photos_backup_dir($cfg);
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    if (!is_dir($dir) || !is_writable($dir)) {
+        throw new AdError('Папка резервных копий фото недоступна для записи.');
+    }
+    $mt = microtime(true);
+    $sec = (int)floor($mt);
+    $usec = min(999999, max(0, (int)round(($mt - $sec) * 1000000)));
+    $dest = $dir . '/photo-' . date('Ymd-His', $sec) . '-' . sprintf('%06d', $usec) . '-' . $name;
+    if (!@rename($absPath, $dest)) {
+        if (!@copy($absPath, $dest) || !@unlink($absPath)) {
+            throw new AdError('Не удалось сохранить резервную копию файла ' . $name . '.');
+        }
+    }
+    @chmod($dest, 0600);
+    return $dest;
+}
+
+/** Восстанавливает файл фото из storage/backups/photos/ (самый свежий бэкап). */
+function ad_photo_restore_file(array $cfg, string $name): bool
+{
+    $abs = ad_photos_gallery_dir($cfg) . '/' . $name;
+    if (is_file($abs)) {
+        return true;
+    }
+    $cands = @glob(ad_photos_backup_dir($cfg) . '/photo-*-' . $name);
+    if (!is_array($cands) || !$cands) {
+        return false;
+    }
+    rsort($cands);
+    if (!@copy($cands[0], $abs)) {
+        return false;
+    }
+    @chmod($abs, 0644);
+    return true;
+}
+
+function ad_new_photo_name(array $cfg): string
+{
+    $dir = ad_photos_gallery_dir($cfg);
+    for ($i = 0; $i < 20; $i++) {
+        $name = 'gallery-' . bin2hex(random_bytes(4)) . '.webp';
+        if (!is_file($dir . '/' . $name)) {
+            return $name;
+        }
+    }
+    throw new AdError('Не удалось подобрать имя для нового файла фото.');
+}
+
+function ad_new_photo_id(array $items): string
+{
+    $used = array();
+    foreach ($items as $it) {
+        if (isset($it['id'])) {
+            $used[(string)$it['id']] = true;
+        }
+    }
+    for ($i = 0; $i < 20; $i++) {
+        $id = 'photo-' . bin2hex(random_bytes(4));
+        if (!isset($used[$id])) {
+            return $id;
+        }
+    }
+    throw new AdError('Не удалось подобрать id для нового фото.');
+}
+
+/**
+ * Транзакция для изменений в photos.json: блокировка, проверка версии, бэкап JSON,
+ * откат файловых операций при ошибке. $mutator меняет $data и при необходимости файлы,
+ * добавляя функции отката в $undo.
+ * @throws AdConflict|AdError
+ */
+function ad_photos_transact(array $cfg, array $user, string $baseHash, string $action, string $note, callable $mutator): array
+{
+    $lockFile = $cfg['storage_dir'] . '/photos.lock';
+    $lock = @fopen($lockFile, 'c');
+    if (!$lock) {
+        throw new AdError('Не удалось открыть файл блокировки. Проверьте права на папку данных.');
+    }
+    $undo = array();
+    try {
+        if (!flock($lock, LOCK_EX)) {
+            throw new AdError('Не удалось заблокировать файл фото. Попробуйте ещё раз.');
+        }
+        $info = ad_read_photos($cfg);
+        if ($info['error'] === 'missing') {
+            throw new AdError('Файл фото ещё не создан.');
+        }
+        if ($info['error'] === 'unreadable') {
+            throw new AdError('Не удалось прочитать файл фото.');
+        }
+        if ($info['error'] === 'corrupt') {
+            throw new AdError('Файл фото повреждён — обратитесь к администратору.');
+        }
+        $currentRaw = (string)$info['raw'];
+        $currentHash = (string)$info['hash'];
+        if ($currentHash !== $baseHash) {
+            $conflict = new AdConflict('Файл фото уже изменился.');
+            $conflict->currentHash = $currentHash;
+            $conflict->mtime = (int)$info['mtime'];
+            throw $conflict;
+        }
+
+        $data = $info['data'];
+        $mutator($data, $undo);
+        $errors = array();
+        $norm = ad_validate_photos($data, $cfg, $errors, true);
+        if ($norm === null || $errors) {
+            throw new AdError(implode(' ', $errors ? $errors : array('Проверьте данные фото.')));
+        }
+
+        $dir = dirname($cfg['photos_file']);
+        if (!is_dir($dir) || !is_writable($dir)) {
+            throw new AdError('Папка для файла фото недоступна для записи: ' . $dir);
+        }
+        $backup = ad_make_photos_backup($cfg, $currentRaw);
+        $out = ad_encode_photos($norm);
+        if (!ad_atomic_write($cfg['photos_file'], $out, 0644)) {
+            throw new AdError('Не удалось сохранить файл фото. Проверьте права на запись.');
+        }
+        $newHash = hash('sha256', $out);
+        if ($note === '') {
+            $note = 'Фото: ' . count($norm['items']);
+        }
+        ad_log($cfg, $user, $action, $note);
+        ad_prune_photo_backups($cfg);
+        return array('hash' => $newHash, 'data' => $norm, 'backup' => $backup);
+    } catch (Throwable $e) {
+        foreach (array_reverse($undo) as $fn) {
+            try {
+                $fn();
+            } catch (Throwable $ignore) {
+            }
+        }
+        throw $e;
+    } finally {
+        @flock($lock, LOCK_UN);
+        @fclose($lock);
+    }
+}
+
+/**
+ * Проверяет загруженный файл, поворачивает по EXIF, обрезает по центру под нужный формат
+ * и сохраняет временный WebP в папке галереи.
+ * @throws AdError
+ */
+function ad_photo_process_upload(array $cfg, string $tmpPath, bool $wide): array
+{
+    if ($tmpPath === '' || !is_file($tmpPath)) {
+        throw new AdError('Файл не загружен.');
+    }
+    $size = @filesize($tmpPath);
+    if ($size === false || $size <= 0) {
+        throw new AdError('Загруженный файл пустой.');
+    }
+    if ($size > $cfg['photo_max_bytes']) {
+        throw new AdError('Файл больше ' . (int)round($cfg['photo_max_bytes'] / 1048576) . ' МБ.');
+    }
+    if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) {
+        throw new AdError('На хостинге недоступна обработка изображений (PHP GD/WebP).');
+    }
+    $bytes = @file_get_contents($tmpPath);
+    if ($bytes === false) {
+        throw new AdError('Не удалось прочитать загруженный файл.');
+    }
+    $mime = '';
+    if (function_exists('finfo_open')) {
+        $fi = @finfo_open(FILEINFO_MIME_TYPE);
+        if ($fi) {
+            $mime = (string)@finfo_buffer($fi, $bytes);
+            @finfo_close($fi);
+        }
+    }
+    $allowedMime = array('image/jpeg', 'image/pjpeg', 'image/png', 'image/webp');
+    if ($mime !== '' && !in_array($mime, $allowedMime, true)) {
+        throw new AdError('Поддерживаются только JPG, PNG и WebP.');
+    }
+    $info = @getimagesizefromstring($bytes);
+    if (!$info || empty($info[0]) || empty($info[1]) || empty($info[2])) {
+        throw new AdError('Не удалось распознать изображение. Поддерживаются JPG, PNG и WebP.');
+    }
+    $type = (int)$info[2];
+    if (!in_array($type, array(IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP), true)) {
+        throw new AdError('Поддерживаются только JPG, PNG и WebP.');
+    }
+    $srcW = (int)$info[0];
+    $srcH = (int)$info[1];
+    if ($srcW < 200 || $srcH < 200) {
+        throw new AdError('Фото слишком маленькое — нужно не меньше 200×200 пикселей.');
+    }
+    if ($srcW * $srcH > AD_PHOTO_MAX_PIXELS) {
+        throw new AdError('Слишком большая фотография (больше 50 Мп).');
+    }
+    $img = @imagecreatefromstring($bytes);
+    if (!$img) {
+        throw new AdError('Не удалось открыть изображение.');
+    }
+    if ($type === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
+        $exif = @exif_read_data($tmpPath);
+        if (is_array($exif) && !empty($exif['Orientation'])) {
+            $orientation = (int)$exif['Orientation'];
+            $deg = 0;
+            if ($orientation === 3) {
+                $deg = 180;
+            } elseif ($orientation === 6) {
+                $deg = -90;
+            } elseif ($orientation === 8) {
+                $deg = 90;
+            }
+            if ($deg !== 0) {
+                $rot = @imagerotate($img, $deg, 0);
+                if ($rot) {
+                    imagedestroy($img);
+                    $img = $rot;
+                }
+            }
+        }
+    }
+
+    $sw = imagesx($img);
+    $sh = imagesy($img);
+    $tw = $wide ? AD_PHOTO_WIDE_W : AD_PHOTO_VERTICAL_W;
+    $th = $wide ? AD_PHOTO_WIDE_H : AD_PHOTO_VERTICAL_H;
+    $srcRatio = $sw / max(1, $sh);
+    $dstRatio = $tw / $th;
+    if ($srcRatio > $dstRatio) {
+        $cropH = $sh;
+        $cropW = max(1, (int)round($sh * $dstRatio));
+    } else {
+        $cropW = $sw;
+        $cropH = max(1, (int)round($sw / $dstRatio));
+    }
+    $cropW = max(1, min($sw, $cropW));
+    $cropH = max(1, min($sh, $cropH));
+    $sx = (int)floor(($sw - $cropW) / 2);
+    $sy = (int)floor(($sh - $cropH) / 2);
+
+    $dst = @imagecreatetruecolor($tw, $th);
+    if (!$dst) {
+        imagedestroy($img);
+        throw new AdError('Не удалось обработать изображение.');
+    }
+    $white = imagecolorallocate($dst, 255, 255, 255);
+    imagefilledrectangle($dst, 0, 0, $tw - 1, $th - 1, $white);
+    imagecopyresampled($dst, $img, 0, 0, $sx, $sy, $tw, $th, $cropW, $cropH);
+    imagedestroy($img);
+
+    $dir = ad_photos_gallery_dir($cfg);
+    if (!is_dir($dir) || !is_writable($dir)) {
+        imagedestroy($dst);
+        throw new AdError('Папка галереи недоступна для записи: ' . $dir);
+    }
+    $tmpOut = $dir . '/.tmp-photo-' . bin2hex(random_bytes(8)) . '.webp';
+    $ok = @imagewebp($dst, $tmpOut, AD_PHOTO_QUALITY);
+    imagedestroy($dst);
+    if (!$ok || !is_file($tmpOut) || (int)@filesize($tmpOut) <= 0) {
+        @unlink($tmpOut);
+        throw new AdError('Не удалось сохранить фото в WebP.');
+    }
+    @chmod($tmpOut, 0644);
+    return array('tmp' => $tmpOut, 'width' => $tw, 'height' => $th);
+}
+
+/* --------------------------------------------------------------------------
    HTML-страницы (вход, первичная настройка, установка)
    -------------------------------------------------------------------------- */
 
@@ -843,7 +1335,7 @@ function ad_page_head(string $title, string $bodyClass = ''): void
     echo '<meta name="robots" content="noindex, nofollow">' . "\n";
     echo '<title>' . ad_e($title) . '</title>' . "\n";
     echo '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Ccircle cx=\'16\' cy=\'16\' r=\'15\' fill=\'%23003153\'/%3E%3Ccircle cx=\'16\' cy=\'16\' r=\'6\' fill=\'%23FFD866\'/%3E%3C/svg%3E">' . "\n";
-    echo '<link rel="stylesheet" href="assets/admin.css?v=1">' . "\n";
+    echo '<link rel="stylesheet" href="assets/admin.css?v=2">' . "\n";
     echo '</head>' . "\n";
     echo '<body class="' . ad_e($bodyClass) . '">' . "\n";
 }
@@ -851,7 +1343,7 @@ function ad_page_head(string $title, string $bodyClass = ''): void
 function ad_page_foot(bool $withScript = false): void
 {
     if ($withScript) {
-        echo '<script src="assets/admin.js?v=1" defer></script>' . "\n";
+        echo '<script src="assets/admin.js?v=2" defer></script>' . "\n";
     }
     echo '</body>' . "\n</html>\n";
 }

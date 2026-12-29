@@ -1,0 +1,20 @@
+# В папке фото запрещено исполнять скрипты и показывать список файлов
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+<IfModule mod_mime.c>
+  RemoveHandler .php .phtml .phar .pl .py .cgi .sh
+</IfModule>
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

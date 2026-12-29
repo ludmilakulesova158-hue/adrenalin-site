@@ -43,6 +43,15 @@ return array(
     'max_cards' => 12,
     'max_features' => 30,
 
+    // Блок «Наши фото». По умолчанию берутся файлы рядом с prices.json:
+    // photos_file = папка prices.json + /photos.json,
+    // photos_dir  = папка prices.json + /../assets/img/gallery.
+    // При необходимости можно указать явно:
+    // 'photos_file' => dirname(__DIR__) . '/data/photos.json',
+    // 'photos_dir' => dirname(__DIR__) . '/assets/img/gallery',
+    'max_photos' => 60,
+    'photo_max_bytes' => 20 * 1024 * 1024,
+
     // Сколько последних резервных копий хранить.
     'backups_keep' => 30,
 

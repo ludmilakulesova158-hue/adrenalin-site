@@ -15,6 +15,14 @@
   var backups = boot.backups || [];
   var historyRows = boot.history || [];
   var users = boot.users || [];
+  var photoDoc = boot.photoDoc ? normalizePhotos(boot.photoDoc) : null;
+  var photoHash = boot.photoHash || '';
+  var photoProblem = boot.photoProblem || null;
+  var photoBackups = boot.photoBackups || [];
+  var photoMaxItems = (boot.limits && boot.limits.photos) || 60;
+  var photoMaxBytes = (boot.limits && boot.limits.photoMaxBytes) || 20971520;
+  var photoMaxAlt = (boot.limits && boot.limits.photoMaxAlt) || 200;
+  var siteRoot = boot.siteRoot || '../';
   var editorBlocked = false;
   var busy = false;
   var currentTab = 'prices';
@@ -29,7 +37,13 @@
     password: 'Смена пароля',
     user_add: 'Новый пользователь',
     user_update: 'Изменение пользователя',
-    user_delete: 'Удаление пользователя'
+    user_delete: 'Удаление пользователя',
+    photo_add: 'Добавление фото',
+    photo_replace: 'Замена фото',
+    photo_update: 'Изменение фото',
+    photo_move: 'Порядок фото',
+    photo_delete: 'Удаление фото',
+    photo_restore: 'Восстановление фото'
   };
 
   /* ------------------------------------------------------------------ utils */
@@ -91,6 +105,24 @@
           discountLabel: String(it.discountLabel === null || it.discountLabel === undefined ? '' : it.discountLabel),
           theme: it.theme === 'navy' || it.theme === 'sky' ? it.theme : 'sun',
           features: Array.isArray(it.features) ? it.features.map(function (f) { return String(f === null || f === undefined ? '' : f); }) : []
+        };
+      })
+    };
+  }
+
+  function normalizePhotos(d) {
+    if (!d || typeof d !== 'object') { return null; }
+    var items = Array.isArray(d.items) ? d.items : [];
+    return {
+      items: items.map(function (it, i) {
+        it = it && typeof it === 'object' ? it : {};
+        return {
+          id: typeof it.id === 'string' && it.id ? it.id : 'photo-' + (i + 1),
+          file: String(it.file === null || it.file === undefined ? '' : it.file),
+          width: Number(it.width) || 0,
+          height: Number(it.height) || 0,
+          alt: String(it.alt === null || it.alt === undefined ? '' : it.alt),
+          wide: !!it.wide
         };
       })
     };
@@ -175,6 +207,15 @@
     return fetch('index.php?action=' + encodeURIComponent(action), {
       credentials: 'same-origin',
       headers: { 'Accept': 'application/json' }
+    }).then(parseResponse);
+  }
+
+  function apiUploadPhoto(formData) {
+    return fetch('index.php?action=photo_upload', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json', 'X-CSRF-Token': csrf },
+      body: formData
     }).then(parseResponse);
   }
 
@@ -291,11 +332,14 @@
       return;
     }
     if (res.error === 'conflict') {
+      var isPhotos = res.target === 'photos';
       var wrap = document.createElement('div');
-      wrap.appendChild(makeText('p', 'dlg__text', res.message || 'Файл цен уже изменился.'));
-      wrap.appendChild(makeText('p', 'dlg__text dlg__text--muted', 'Несохранённые правки в этой вкладке не запишутся. Если они важны — скопируйте текст себе перед обновлением.'));
+      wrap.appendChild(makeText('p', 'dlg__text', res.message || (isPhotos ? 'Файл фото уже изменился.' : 'Файл цен уже изменился.')));
+      wrap.appendChild(makeText('p', 'dlg__text dlg__text--muted', isPhotos
+        ? 'Обновите страницу, чтобы загрузить свежие данные, и повторите действие.'
+        : 'Несохранённые правки в этой вкладке не запишутся. Если они важны — скопируйте текст себе перед обновлением.'));
       showDialog({
-        title: 'Цены уже изменились',
+        title: isPhotos ? 'Фото уже изменились' : 'Цены уже изменились',
         body: wrap,
         closeValue: null,
         actions: [
@@ -736,8 +780,10 @@
     return apiGet('meta').then(function (res) {
       if (!res.ok) { return; }
       backups = res.backups || [];
+      photoBackups = res.photoBackups || [];
       historyRows = res.history || [];
       renderBackups();
+      renderPhotoBackups();
       renderHistory();
     }).catch(function () { /* тихо: метаданные обновятся при следующем действии */ });
   }
@@ -1032,10 +1078,420 @@
     }
   }
 
+  /* ------------------------------------------------------------------ photos */
+
+  function photoExcerpt(text) {
+    var s = String(text || '').trim();
+    if (s.length > 60) { s = s.slice(0, 60).replace(/\s+\S*$/, '') + '…'; }
+    return s || 'без описания';
+  }
+
+  function photoCardHtml(it, i, total) {
+    var src = siteRoot + it.file;
+    var fileName = String(it.file || '').split('/').pop();
+    var hasPrev = i > 0;
+    var hasNext = i < total - 1;
+    return '<article class="ph-card" data-id="' + esc(it.id) + '" data-i="' + i + '">' +
+      '<div class="ph-card__thumb' + (it.wide ? ' ph-card__thumb--wide' : '') + '">' +
+        '<img src="' + esc(src) + '" alt="" loading="lazy">' +
+        '<span class="ph-card__num">' + (i + 1) + '</span>' +
+      '</div>' +
+      '<div class="ph-card__body">' +
+        '<div class="ph-card__top">' +
+          '<span class="ph-card__file mono">' + esc(fileName) + '</span>' +
+          '<span class="ph-card__moves">' +
+            '<button class="iconbtn" type="button" data-photo-move="-1" aria-label="Переместить выше" title="Выше"' + (hasPrev ? '' : ' disabled') + '>↑</button>' +
+            '<button class="iconbtn" type="button" data-photo-move="1" aria-label="Переместить ниже" title="Ниже"' + (hasNext ? '' : ' disabled') + '>↓</button>' +
+          '</span>' +
+        '</div>' +
+        '<label class="field">' +
+          '<span class="field__label">Описание (alt)</span>' +
+          '<textarea class="input" rows="2" maxlength="' + photoMaxAlt + '" data-photo-alt>' + esc(it.alt) + '</textarea>' +
+        '</label>' +
+        '<label class="ph-check"><input type="checkbox" data-photo-wide' + (it.wide ? ' checked' : '') + '><span>Широкая плитка (2 колонки)</span></label>' +
+        '<div class="ph-card__actions">' +
+          '<button class="btn btn--primary btn--sm" type="button" data-photo-save disabled>Сохранить</button>' +
+          '<button class="btn btn--ghost btn--sm" type="button" data-photo-replace>Заменить</button>' +
+          '<button class="btn btn--danger-ghost btn--sm" type="button" data-photo-del' + (total <= 1 ? ' disabled' : '') + '>Удалить</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderPhotos(focusSel) {
+    var box = $('#photos-list');
+    if (!box) { return; }
+    if (!photoDoc || photoProblem === 'corrupt' || photoProblem === 'unreadable') {
+      box.innerHTML = '';
+    } else {
+      box.innerHTML = photoDoc.items.map(function (it, i) { return photoCardHtml(it, i, photoDoc.items.length); }).join('');
+      $all('[data-photo-alt]', box).forEach(autoGrow);
+    }
+    var addBtn = $('#add-photo');
+    var count = photoDoc ? photoDoc.items.length : 0;
+    if (addBtn) { addBtn.disabled = busy || !photoDoc || count >= photoMaxItems || photoProblem === 'corrupt' || photoProblem === 'unreadable'; }
+    var note = $('#photos-count');
+    if (note) { note.textContent = 'Фото: ' + count + ' из ' + photoMaxItems + ' (максимум)'; }
+    if (focusSel) {
+      var target = $(focusSel);
+      if (target) {
+        target.focus();
+        if (target.scrollIntoView) { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }
+    }
+  }
+
+  function photoCardState(card, item) {
+    var ta = $('[data-photo-alt]', card);
+    var wide = $('[data-photo-wide]', card);
+    var altNow = ta ? String(ta.value || '').trim() : item.alt;
+    var wideNow = wide ? !!wide.checked : !!item.wide;
+    return { alt: altNow, wide: wideNow, dirty: altNow !== item.alt || wideNow !== !!item.wide };
+  }
+
+  function refreshPhotoCard(card, item) {
+    var st = photoCardState(card, item);
+    var btn = $('[data-photo-save]', card);
+    if (btn) { btn.disabled = busy || !st.dirty; }
+    card.classList.toggle('is-dirty', st.dirty);
+  }
+
+  function hasDirtyPhotoEdits() {
+    var dirty = false;
+    if (!photoDoc || photoProblem === 'corrupt' || photoProblem === 'unreadable') { return false; }
+    $all('.ph-card', $('#photos-list')).forEach(function (card) {
+      var i = Number(card.getAttribute('data-i'));
+      var item = photoDoc.items[i];
+      if (item && photoCardState(card, item).dirty) { dirty = true; }
+    });
+    return dirty;
+  }
+
+  function applyPhotoData(res) {
+    if (!res || !res.ok) { return; }
+    photoDoc = normalizePhotos(res.data);
+    photoHash = res.hash || '';
+    photoProblem = null;
+    var pane = $('#tab-photos');
+    if (pane) { pane.classList.remove('is-blocked'); }
+    var slot = $('#photos-problem-slot');
+    if (slot) { slot.innerHTML = ''; }
+    renderPhotos();
+    refreshMeta();
+  }
+
+  function savePhotoMeta(card, i) {
+    if (busy) { return; }
+    var item = photoDoc.items[i];
+    if (!item) { return; }
+    var st = photoCardState(card, item);
+    if (!st.dirty) { return; }
+    if (!st.alt) {
+      messageDialog('Проверьте описание', ['Описание не может быть пустым — напишите, что на фото.'], 'Понятно');
+      var ta0 = $('[data-photo-alt]', card);
+      if (ta0) { ta0.focus(); }
+      return;
+    }
+    if (st.alt.length > photoMaxAlt) {
+      messageDialog('Проверьте описание', ['Описание длиннее ' + photoMaxAlt + ' символов.'], 'Понятно');
+      return;
+    }
+    setBusy(true);
+    apiPost('photo_update', { baseHash: photoHash, id: item.id, alt: st.alt, wide: st.wide }).then(function (res) {
+      setBusy(false);
+      if (!res.ok) { handleApiError(res); return; }
+      applyPhotoData(res);
+      toast('Описание и формат плитки сохранены.', 'ok');
+      renderPhotos();
+    }).catch(function () { setBusy(false); networkError(); });
+  }
+
+  function movePhoto(card, i, dir) {
+    if (busy) { return; }
+    var item = photoDoc.items[i];
+    if (!item) { return; }
+    if (photoCardState(card, item).dirty) {
+      toast('Сначала сохраните изменения в описании этого фото.', 'error');
+      return;
+    }
+    setBusy(true);
+    apiPost('photo_move', { baseHash: photoHash, id: item.id, dir: dir }).then(function (res) {
+      setBusy(false);
+      if (!res.ok) { handleApiError(res); return; }
+      applyPhotoData(res);
+      toast('Порядок фото изменён.', 'ok');
+      renderPhotos('.ph-card[data-id="' + item.id + '"] [data-photo-move="' + dir + '"]');
+    }).catch(function () { setBusy(false); networkError(); });
+  }
+
+  function deletePhoto(card, i) {
+    if (busy) { return; }
+    var item = photoDoc.items[i];
+    if (!item) { return; }
+    if (photoCardState(card, item).dirty) {
+      toast('Сначала сохраните изменения в описании этого фото.', 'error');
+      return;
+    }
+    if (photoDoc.items.length <= 1) {
+      toast('В галерее должно остаться хотя бы одно фото.', 'error');
+      return;
+    }
+    confirmDialog(
+      'Удалить фото?',
+      'Фото «' + photoExcerpt(item.alt) + '» будет удалено из галереи. Файл и файл photos.json сохранятся в резервных копиях — их можно вернуть во вкладке «Бэкапы».',
+      'Удалить',
+      true
+    ).then(function (ok) {
+      if (!ok) { return; }
+      setBusy(true);
+      apiPost('photo_delete', { baseHash: photoHash, id: item.id }).then(function (res) {
+        setBusy(false);
+        if (!res.ok) { handleApiError(res); return; }
+        applyPhotoData(res);
+        toast('Фото удалено. Вернуть можно во вкладке «Бэкапы».', 'ok');
+        renderPhotos();
+      }).catch(function () { setBusy(false); networkError(); });
+    });
+  }
+
+  function openPhotoDialog(mode, item) {
+    if (busy) { return; }
+    var isReplace = mode === 'replace' && item;
+    var form = document.createElement('form');
+    form.className = 'dlg__form';
+    form.noValidate = true;
+    form.innerHTML =
+      '<p class="dlg__text">' + (isReplace
+        ? 'Новое фото заменит файл в галерее. Старый файл сохранится в резервной копии.'
+        : 'Фото добавится в конец галереи. Сохранится в WebP и обрежется по центру под выбранный формат.') + '</p>' +
+      '<label class="field"><span class="field__label">Файл фото</span>' +
+        '<input class="input dlg__file" type="file" name="file" accept="image/jpeg,image/png,image/webp" required>' +
+        '<span class="field__hint">JPG, PNG или WebP до ' + Math.round(photoMaxBytes / 1048576) + ' МБ. Вертикальное фото — 900×1200, широкое — 1200×900.</span>' +
+      '</label>' +
+      '<label class="field"><span class="field__label">Описание (alt)</span>' +
+        '<textarea class="input" name="alt" rows="2" maxlength="' + photoMaxAlt + '" required placeholder="Что на фото — для незрячих и поисковиков">' + esc(isReplace ? item.alt : '') + '</textarea>' +
+      '</label>' +
+      '<label class="ph-check"><input type="checkbox" name="wide"' + (isReplace && item.wide ? ' checked' : '') + '><span>Широкая плитка (2 колонки, 4:3)</span></label>' +
+      '<p class="dlg__error" data-err role="alert" hidden></p>';
+
+    showDialog({
+      title: isReplace ? 'Заменить фото' : 'Добавить фото',
+      body: form,
+      closeValue: false,
+      actions: [
+        { label: 'Отмена', value: false, cls: 'btn--ghost' },
+        { label: isReplace ? 'Заменить' : 'Добавить', cls: 'btn--primary', onClick: function (e, finish) {
+            var err = form.querySelector('[data-err]');
+            var showErr = function (msg) { err.textContent = msg; err.hidden = false; };
+            err.hidden = true;
+            var fileEl = form.elements.file;
+            var altEl = form.elements.alt;
+            var wideEl = form.elements.wide;
+            var alt = String(altEl.value || '').trim();
+            var file = fileEl.files && fileEl.files[0];
+            if (!file) { showErr('Выберите файл фото.'); return; }
+            if (file.size > photoMaxBytes) { showErr('Файл больше ' + Math.round(photoMaxBytes / 1048576) + ' МБ.'); return; }
+            if (!alt) { showErr('Добавьте описание фото (alt).'); return; }
+            if (alt.length > photoMaxAlt) { showErr('Описание длиннее ' + photoMaxAlt + ' символов.'); return; }
+            var fd = new FormData();
+            fd.append('mode', isReplace ? 'replace' : 'add');
+            if (isReplace) { fd.append('id', item.id); }
+            fd.append('baseHash', photoHash);
+            fd.append('alt', alt);
+            fd.append('wide', wideEl.checked ? '1' : '0');
+            fd.append('file', file);
+            var buttons = $all('#dlg-actions .btn');
+            var primary = $('#dlg-actions .btn--primary');
+            var oldLabel = primary ? primary.textContent : '';
+            buttons.forEach(function (b) { b.disabled = true; });
+            if (primary) { primary.textContent = 'Загружаем…'; }
+            apiUploadPhoto(fd).then(function (res) {
+              buttons.forEach(function (b) { b.disabled = false; });
+              if (primary) { primary.textContent = oldLabel; }
+              if (res.ok) {
+                applyPhotoData(res);
+                finish(true);
+                toast(isReplace ? 'Фото заменено. Старый файл — в резервных копиях.' : 'Фото добавлено в галерею.', 'ok');
+                renderPhotos();
+              } else if (res.error === 'auth' || res.error === 'csrf' || res.error === 'conflict') {
+                finish(false);
+                handleApiError(res);
+              } else {
+                var msg = (res.errors && res.errors.length) ? res.errors.join(' ') : (res.message || 'Не удалось загрузить фото.');
+                showErr(msg);
+              }
+            }).catch(function () {
+              buttons.forEach(function (b) { b.disabled = false; });
+              if (primary) { primary.textContent = oldLabel; }
+              showErr('Нет связи с сервером. Проверьте подключение к интернету и попробуйте ещё раз.');
+            });
+          } }
+      ]
+    });
+  }
+
+  function renderPhotoBackups() {
+    var box = $('#photo-backups-list');
+    if (!box) { return; }
+    if (!photoBackups.length) {
+      box.innerHTML = '<p class="empty">Резервных копий фото пока нет — они появятся после первого изменения галереи.</p>';
+      return;
+    }
+    box.innerHTML = photoBackups.map(function (b) {
+      return '<div class="row">' +
+        '<div class="row__main"><div class="row__title">' + esc(fmtDateTime(b.at)) + '</div>' +
+        '<div class="row__sub">' + esc(fmtSize(b.size)) + ' · <span class="mono">' + esc(b.name) + '</span></div></div>' +
+        '<div class="row__actions"><button type="button" class="btn btn--ghost btn--sm" data-photo-restore="' + esc(b.name) + '">Вернуть</button></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function restorePhotoBackup(file) {
+    if (busy) { return; }
+    var b = null;
+    photoBackups.forEach(function (row) { if (row.name === file) { b = row; } });
+    if (!b) { toast('Резервная копия не найдена — обновите страницу.', 'error'); return; }
+    confirmDialog(
+      'Вернуть версию фото?',
+      'Галерея будет заменена версией от ' + fmtDateTime(b.at) + '. Текущая версия перед этим сохранится в резервную копию, недостающие файлы восстановятся из резервных копий.',
+      'Вернуть',
+      false
+    ).then(function (ok) {
+      if (!ok) { return; }
+      setBusy(true);
+      apiPost('photo_restore', { baseHash: photoHash, file: file }).then(function (res) {
+        setBusy(false);
+        if (!res.ok) { handleApiError(res); return; }
+        applyPhotoData(res);
+        toast('Версия фото от ' + fmtDateTime(b.at) + ' восстановлена.', 'ok');
+        renderPhotos();
+        switchTab('photos');
+      }).catch(function () { setBusy(false); networkError(); });
+    });
+  }
+
+  function showPhotoProblem() {
+    var slot = $('#photos-problem-slot');
+    if (!slot) { return; }
+    var wrap = document.createElement('div');
+    wrap.className = 'problem';
+    wrap.appendChild(makeText('h2', 'problem__title', 'Файл фото повреждён или недоступен для чтения'));
+    wrap.appendChild(makeText('p', 'problem__text', 'Админка не показывает редактор галереи, чтобы случайно не затереть файл. Пока файл в таком состоянии, блок «Наши фото» на сайте может показывать сообщение об ошибке.'));
+    if (photoBackups.length) {
+      wrap.appendChild(makeText('p', 'problem__text', 'Верните одну из резервных копий — текущий файл перед этим тоже сохранится в бэкап:'));
+      var list = document.createElement('div');
+      list.className = 'problem__list';
+      photoBackups.slice(0, 8).forEach(function (b) {
+        var row = document.createElement('div');
+        row.className = 'problem__row';
+        row.appendChild(makeText('span', 'problem__when', fmtDateTime(b.at) + ' · ' + fmtSize(b.size)));
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn--primary btn--sm';
+        btn.setAttribute('data-photo-restore', b.name);
+        btn.textContent = 'Вернуть';
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+      wrap.appendChild(list);
+    } else {
+      wrap.appendChild(makeText('p', 'problem__text', 'Резервных копий пока нет. Загрузите исправленный файл photos.json на хостинг или обратитесь к разработчику.'));
+    }
+    slot.innerHTML = '';
+    slot.appendChild(wrap);
+    var pane = $('#tab-photos');
+    if (pane) { pane.classList.add('is-blocked'); }
+  }
+
+  function showPhotoMissingNotice() {
+    var slot = $('#photos-problem-slot');
+    if (!slot) { return; }
+    slot.innerHTML = '<div class="alert alert--warn" role="status">Файл фото ещё не создан. Проверьте, что на хостинге есть data/photos.json и папка assets/img/gallery.</div>';
+  }
+
+  function bindPhotosEvents() {
+    var list = $('#photos-list');
+    if (list) {
+      list.addEventListener('input', function (e) {
+        var t = e.target;
+        if (!t || !t.getAttribute) { return; }
+        var card = t.closest ? t.closest('.ph-card') : null;
+        if (!card || !photoDoc) { return; }
+        if (t.hasAttribute('data-photo-alt')) { autoGrow(t); }
+        var i = Number(card.getAttribute('data-i'));
+        if (photoDoc.items[i]) { refreshPhotoCard(card, photoDoc.items[i]); }
+      });
+      list.addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t || !t.getAttribute) { return; }
+        var card = t.closest ? t.closest('.ph-card') : null;
+        if (!card || !photoDoc) { return; }
+        var i = Number(card.getAttribute('data-i'));
+        if (photoDoc.items[i]) { refreshPhotoCard(card, photoDoc.items[i]); }
+      });
+      list.addEventListener('click', function (e) {
+        var t = e.target;
+        var btn = t && t.closest ? t.closest('button') : null;
+        if (!btn || !photoDoc) { return; }
+        var card = btn.closest('.ph-card');
+        if (!card) { return; }
+        var i = Number(card.getAttribute('data-i'));
+        var item = photoDoc.items[i];
+        if (!item) { return; }
+        if (btn.hasAttribute('data-photo-move')) {
+          movePhoto(card, i, Number(btn.getAttribute('data-photo-move')));
+        } else if (btn.hasAttribute('data-photo-save')) {
+          savePhotoMeta(card, i);
+        } else if (btn.hasAttribute('data-photo-replace')) {
+          if (photoCardState(card, item).dirty) { toast('Сначала сохраните изменения в описании этого фото.', 'error'); return; }
+          openPhotoDialog('replace', item);
+        } else if (btn.hasAttribute('data-photo-del')) {
+          deletePhoto(card, i);
+        }
+      });
+      list.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || e.shiftKey) { return; }
+        var t = e.target;
+        if (!t || !t.hasAttribute || !t.hasAttribute('data-photo-alt')) { return; }
+        e.preventDefault();
+        var card = t.closest('.ph-card');
+        if (card && photoDoc) { savePhotoMeta(card, Number(card.getAttribute('data-i'))); }
+      });
+    }
+
+    var addBtn = $('#add-photo');
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        if (!photoDoc || photoProblem === 'corrupt' || photoProblem === 'unreadable') { return; }
+        if (photoDoc.items.length >= photoMaxItems) {
+          toast('Достигнут лимит: ' + photoMaxItems + ' фото.', 'error');
+          return;
+        }
+        openPhotoDialog('add', null);
+      });
+    }
+
+    var slot = $('#photos-problem-slot');
+    if (slot) {
+      slot.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-photo-restore]') : null;
+        if (btn) { restorePhotoBackup(btn.getAttribute('data-photo-restore')); }
+      });
+    }
+
+    var pbox = $('#photo-backups-list');
+    if (pbox) {
+      pbox.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-photo-restore]') : null;
+        if (btn) { restorePhotoBackup(btn.getAttribute('data-photo-restore')); }
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------- tabs */
 
   function switchTab(name) {
-    var allowed = ['prices', 'backups', 'help'];
+    var allowed = ['prices', 'photos', 'backups', 'help'];
     if ($('#tab-users')) { allowed.push('users'); }
     if (allowed.indexOf(name) === -1) { name = 'prices'; }
     currentTab = name;
@@ -1047,6 +1503,9 @@
     $all('.tabpane').forEach(function (pane) {
       pane.hidden = pane.id !== 'tab-' + name;
     });
+    if (name === 'photos') {
+      $all('[data-photo-alt]', $('#photos-list')).forEach(autoGrow);
+    }
     var bar = $('#savebar');
     if (bar) { bar.hidden = name !== 'prices'; }
   }
@@ -1086,6 +1545,7 @@
     }
 
     bindUsersEvents();
+    bindPhotosEvents();
 
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 's' || e.key === 'S' || e.key === 'ы')) {
@@ -1097,7 +1557,7 @@
     });
 
     window.addEventListener('beforeunload', function (e) {
-      if (!allowLeave && isDirty()) {
+      if (!allowLeave && (isDirty() || hasDirtyPhotoEdits())) {
         e.preventDefault();
         e.returnValue = '';
         return '';
@@ -1122,7 +1582,11 @@
       renderBackups();
       renderHistory();
       renderUsers();
+      renderPhotoBackups();
+      renderPhotos();
       showProblem();
+      if (photoProblem === 'corrupt' || photoProblem === 'unreadable') { showPhotoProblem(); }
+      else if (!photoDoc) { showPhotoMissingNotice(); }
       refreshDirty();
       switchTab('prices');
       return;
@@ -1140,6 +1604,10 @@
     renderBackups();
     renderHistory();
     renderUsers();
+    renderPhotoBackups();
+    renderPhotos();
+    if (photoProblem === 'corrupt' || photoProblem === 'unreadable') { showPhotoProblem(); }
+    else if (!photoDoc) { showPhotoMissingNotice(); }
     refreshDirty();
     switchTab('prices');
   }

@@ -12,7 +12,7 @@ if (!$config) {
     ad_render_page_message(
         'Админка не настроена',
         'На хостинге скопируйте файл <code>admin/config.example.php</code> в <code>admin/config.php</code> '
-        . 'и укажите в нём путь к файлу цен. На GitHub Pages админка не работает — ей нужен PHP-хостинг.',
+        . 'и укажите в нём путь к файлам цен и фото. На GitHub Pages админка не работает — ей нужен PHP-хостинг.',
         503
     );
 }
@@ -211,6 +211,7 @@ function ad_handle_api(array $config, string $action, string $method): void
         ad_json_out(array(
             'ok' => true,
             'backups' => ad_list_backups($config),
+            'photoBackups' => ad_list_photo_backups($config),
             'history' => ad_history($config),
         ));
     }
@@ -227,6 +228,11 @@ function ad_handle_api(array $config, string $action, string $method): void
     }
     if (!ad_check_csrf()) {
         ad_json_out(array('ok' => false, 'error' => 'csrf', 'message' => 'Сессия устарела. Обновите страницу и повторите действие.'), 403);
+    }
+
+    if ($action === 'photo_upload') {
+        ad_api_photo_upload($config, $user);
+        return;
     }
 
     $body = file_get_contents('php://input');
@@ -247,6 +253,18 @@ function ad_handle_api(array $config, string $action, string $method): void
             return;
         case 'restore':
             ad_api_restore($config, $user, $req);
+            return;
+        case 'photo_update':
+            ad_api_photo_update($config, $user, $req);
+            return;
+        case 'photo_move':
+            ad_api_photo_move($config, $user, $req);
+            return;
+        case 'photo_delete':
+            ad_api_photo_delete($config, $user, $req);
+            return;
+        case 'photo_restore':
+            ad_api_photo_restore($config, $user, $req);
             return;
         case 'change_password':
             ad_api_change_password($config, $user, $req);
@@ -354,6 +372,374 @@ function ad_api_restore(array $config, array $user, array $req): void
         'data' => $data,
         'savedAt' => date('c'),
     ));
+}
+
+function ad_photo_conflict_message(AdConflict $e): string
+{
+    $when = $e->mtime > 0 ? ' (' . date('d.m.Y H:i', $e->mtime) . ')' : '';
+    return 'Файл фото уже изменился' . $when . '. Обновите страницу, чтобы загрузить свежие данные, и повторите действие.';
+}
+
+function ad_photo_excerpt(string $text): string
+{
+    $text = ad_clean_text($text);
+    if (ad_text_len($text) > 48) {
+        if (preg_match_all('/./us', $text, $m) && !empty($m[0])) {
+            $chars = array_slice($m[0], 0, 48);
+            $text = rtrim((string)preg_replace('/\s+\S*$/u', '', implode('', $chars))) . '…';
+        }
+    }
+    return $text;
+}
+
+function ad_photo_find_index(array $items, string $id): int
+{
+    foreach ($items as $i => $it) {
+        if (isset($it['id']) && (string)$it['id'] === $id) {
+            return (int)$i;
+        }
+    }
+    return -1;
+}
+
+function ad_api_photo_upload(array $config, array $user): void
+{
+    $baseHash = isset($_POST['baseHash']) ? (string)$_POST['baseHash'] : '';
+    $mode = isset($_POST['mode']) && $_POST['mode'] === 'replace' ? 'replace' : 'add';
+    $id = isset($_POST['id']) ? (string)$_POST['id'] : '';
+    $alt = ad_clean_text(isset($_POST['alt']) ? $_POST['alt'] : '');
+    $wideRaw = isset($_POST['wide']) ? $_POST['wide'] : '0';
+    $wide = !empty($wideRaw) && $wideRaw !== '0' && $wideRaw !== 'false';
+
+    $errors = array();
+    if ($alt === '') {
+        $errors[] = 'Добавьте описание фото (alt) — оно нужно для доступности.';
+    } elseif (ad_text_len($alt) > AD_PHOTO_MAX_ALT) {
+        $errors[] = 'Описание длиннее ' . AD_PHOTO_MAX_ALT . ' символов.';
+    }
+    $fileErr = '';
+    if (!isset($_FILES['file']) || !is_array($_FILES['file'])) {
+        $fileErr = 'Выберите файл фото.';
+    } else {
+        $f = $_FILES['file'];
+        $code = isset($f['error']) ? (int)$f['error'] : UPLOAD_ERR_NO_FILE;
+        if ($code === UPLOAD_ERR_NO_FILE) {
+            $fileErr = 'Выберите файл фото.';
+        } elseif ($code === UPLOAD_ERR_INI_SIZE || $code === UPLOAD_ERR_FORM_SIZE) {
+            $fileErr = 'Файл больше допустимого размера.';
+        } elseif ($code !== UPLOAD_ERR_OK) {
+            $fileErr = 'Не удалось загрузить файл (код ' . $code . '). Попробуйте ещё раз.';
+        } elseif (empty($f['tmp_name']) || !is_uploaded_file((string)$f['tmp_name'])) {
+            $fileErr = 'Некорректная загрузка файла.';
+        }
+    }
+    if ($fileErr !== '') {
+        $errors[] = $fileErr;
+    }
+    if ($errors) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => implode(' ', $errors), 'errors' => $errors), 422);
+    }
+
+    try {
+        $proc = ad_photo_process_upload($config, (string)$_FILES['file']['tmp_name'], $wide);
+    } catch (AdError $e) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $e->getMessage(), 'errors' => array($e->getMessage())), 422);
+    }
+    $tmpOut = $proc['tmp'];
+
+    try {
+        $country = ad_photos_gallery_dir($config);
+        if (!is_dir($country) || !is_writable($country)) {
+            throw new AdError('Папка галереи недоступна для записи: ' . $country);
+        }
+        if ($mode === 'add') {
+            $finalName = ad_new_photo_name($config);
+            $rel = 'assets/img/gallery/' . $finalName;
+            $dest = $country . '/' . $finalName;
+            $res = ad_photos_transact(
+                $config,
+                $user,
+                $baseHash,
+                'photo_add',
+                'Добавлено фото: ' . ad_photo_excerpt($alt),
+                function (array &$data, array &$undo) use ($config, $tmpOut, $dest, $rel, $proc, $alt, $wide) {
+                    if (count($data['items']) >= $config['max_photos']) {
+                        throw new AdError('Достигнут лимит: ' . $config['max_photos'] . ' фото.');
+                    }
+                    if (!@rename($tmpOut, $dest)) {
+                        throw new AdError('Не удалось сохранить файл фото в галерее.');
+                    }
+                    @chmod($dest, 0644);
+                    $undo[] = function () use ($dest) {
+                        if (is_file($dest)) {
+                            @unlink($dest);
+                        }
+                    };
+                    $data['items'][] = array(
+                        'id' => ad_new_photo_id($data['items']),
+                        'file' => $rel,
+                        'width' => (int)$proc['width'],
+                        'height' => (int)$proc['height'],
+                        'alt' => $alt,
+                        'wide' => $wide,
+                    );
+                }
+            );
+            $tmpOut = '';
+        } else {
+            $finalName = ad_new_photo_name($config);
+            $rel = 'assets/img/gallery/' . $finalName;
+            $dest = $country . '/' . $finalName;
+            $res = ad_photos_transact(
+                $config,
+                $user,
+                $baseHash,
+                'photo_replace',
+                'Замена фото: ' . ad_photo_excerpt($alt),
+                function (array &$data, array &$undo) use ($config, $id, $tmpOut, $dest, $rel, $proc, $alt, $wide) {
+                    $idx = ad_photo_find_index($data['items'], $id);
+                    if ($idx < 0) {
+                        throw new AdError('Фото не найдено — обновите страницу и повторите действие.');
+                    }
+                    $oldRel = isset($data['items'][$idx]['file']) ? (string)$data['items'][$idx]['file'] : '';
+                    $oldName = ad_photo_name_from_rel($oldRel);
+                    $oldAbs = $oldName !== null ? ad_photos_gallery_dir($config) . '/' . $oldName : '';
+                    if ($oldName !== null && is_file($oldAbs)) {
+                        $bk = ad_photo_move_to_backup($config, $oldAbs, $oldName);
+                        $undo[] = function () use ($bk, $oldAbs) {
+                            if (is_file($bk) && !is_file($oldAbs)) {
+                                @rename($bk, $oldAbs);
+                            }
+                        };
+                    }
+                    if (!@rename($tmpOut, $dest)) {
+                        throw new AdError('Не удалось сохранить файл фото в галерее.');
+                    }
+                    @chmod($dest, 0644);
+                    $undo[] = function () use ($dest) {
+                        if (is_file($dest)) {
+                            @unlink($dest);
+                        }
+                    };
+                    $data['items'][$idx]['file'] = $rel;
+                    $data['items'][$idx]['width'] = (int)$proc['width'];
+                    $data['items'][$idx]['height'] = (int)$proc['height'];
+                    $data['items'][$idx]['alt'] = $alt;
+                    $data['items'][$idx]['wide'] = $wide;
+                }
+            );
+            $tmpOut = '';
+        }
+    } catch (AdConflict $e) {
+        if ($tmpOut !== '' && is_file($tmpOut)) {
+            @unlink($tmpOut);
+        }
+        ad_json_out(array(
+            'ok' => false,
+            'error' => 'conflict',
+            'target' => 'photos',
+            'message' => ad_photo_conflict_message($e),
+            'hash' => $e->currentHash,
+        ), 409);
+    } catch (AdError $e) {
+        if ($tmpOut !== '' && is_file($tmpOut)) {
+            @unlink($tmpOut);
+        }
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $e->getMessage(), 'errors' => array($e->getMessage())), 422);
+    }
+    ad_json_out(array(
+        'ok' => true,
+        'hash' => $res['hash'],
+        'data' => $res['data'],
+        'savedAt' => date('c'),
+    ));
+}
+
+function ad_api_photo_update(array $config, array $user, array $req): void
+{
+    $baseHash = isset($req['baseHash']) && is_string($req['baseHash']) ? $req['baseHash'] : '';
+    $id = isset($req['id']) && is_string($req['id']) ? $req['id'] : '';
+    $hasAlt = array_key_exists('alt', $req);
+    $hasWide = array_key_exists('wide', $req);
+    if ($id === '' || (!$hasAlt && !$hasWide)) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Некорректный запрос.', 'errors' => array('Некорректный запрос.')), 422);
+    }
+    $alt = $hasAlt ? ad_clean_text($req['alt']) : '';
+    $wide = $hasWide ? (!empty($req['wide']) && $req['wide'] !== '0' && $req['wide'] !== 'false') : false;
+    try {
+        $res = ad_photos_transact(
+            $config,
+            $user,
+            $baseHash,
+            'photo_update',
+            'Изменено описание/формат фото',
+            function (array &$data, array &$undo) use ($id, $hasAlt, $hasWide, $alt, $wide) {
+                $idx = ad_photo_find_index($data['items'], $id);
+                if ($idx < 0) {
+                    throw new AdError('Фото не найдено — обновите страницу и повторите действие.');
+                }
+                if ($hasAlt) {
+                    $data['items'][$idx]['alt'] = $alt;
+                }
+                if ($hasWide) {
+                    $data['items'][$idx]['wide'] = $wide;
+                }
+            }
+        );
+    } catch (AdConflict $e) {
+        ad_json_out(array('ok' => false, 'error' => 'conflict', 'target' => 'photos', 'message' => ad_photo_conflict_message($e), 'hash' => $e->currentHash), 409);
+    } catch (AdError $e) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $e->getMessage(), 'errors' => array($e->getMessage())), 422);
+    }
+    ad_json_out(array('ok' => true, 'hash' => $res['hash'], 'data' => $res['data'], 'savedAt' => date('c')));
+}
+
+function ad_api_photo_move(array $config, array $user, array $req): void
+{
+    $baseHash = isset($req['baseHash']) && is_string($req['baseHash']) ? $req['baseHash'] : '';
+    $id = isset($req['id']) && is_string($req['id']) ? $req['id'] : '';
+    $dir = isset($req['dir']) ? (int)$req['dir'] : 0;
+    if ($id === '' || ($dir !== -1 && $dir !== 1)) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Некорректный запрос перемещения.'), 422);
+    }
+    try {
+        $res = ad_photos_transact(
+            $config,
+            $user,
+            $baseHash,
+            'photo_move',
+            'Порядок фото',
+            function (array &$data, array &$undo) use ($id, $dir) {
+                $idx = ad_photo_find_index($data['items'], $id);
+                $to = $idx + $dir;
+                if ($idx < 0 || $to < 0 || $to >= count($data['items'])) {
+                    throw new AdError('Фото уже на краю списка — обновите страницу.');
+                }
+                $tmp = $data['items'][$idx];
+                $data['items'][$idx] = $data['items'][$to];
+                $data['items'][$to] = $tmp;
+            }
+        );
+    } catch (AdConflict $e) {
+        ad_json_out(array('ok' => false, 'error' => 'conflict', 'target' => 'photos', 'message' => ad_photo_conflict_message($e), 'hash' => $e->currentHash), 409);
+    } catch (AdError $e) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $e->getMessage(), 'errors' => array($e->getMessage())), 422);
+    }
+    ad_json_out(array('ok' => true, 'hash' => $res['hash'], 'data' => $res['data'], 'savedAt' => date('c')));
+}
+
+function ad_api_photo_delete(array $config, array $user, array $req): void
+{
+    $baseHash = isset($req['baseHash']) && is_string($req['baseHash']) ? $req['baseHash'] : '';
+    $id = isset($req['id']) && is_string($req['id']) ? $req['id'] : '';
+    if ($id === '') {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Некорректный запрос.'), 422);
+    }
+    try {
+        $res = ad_photos_transact(
+            $config,
+            $user,
+            $baseHash,
+            'photo_delete',
+            'Удалено фото',
+            function (array &$data, array &$undo) use ($config, $id) {
+                if (count($data['items']) <= 1) {
+                    throw new AdError('В галерее должно остаться хотя бы одно фото.');
+                }
+                $idx = ad_photo_find_index($data['items'], $id);
+                if ($idx < 0) {
+                    throw new AdError('Фото не найдено — обновите страницу и повторите действие.');
+                }
+                $oldRel = isset($data['items'][$idx]['file']) ? (string)$data['items'][$idx]['file'] : '';
+                $oldName = ad_photo_name_from_rel($oldRel);
+                if ($oldName !== null) {
+                    $oldAbs = ad_photos_gallery_dir($config) . '/' . $oldName;
+                    if (is_file($oldAbs)) {
+                        $bk = ad_photo_move_to_backup($config, $oldAbs, $oldName);
+                        $undo[] = function () use ($bk, $oldAbs) {
+                            if (is_file($bk) && !is_file($oldAbs)) {
+                                @rename($bk, $oldAbs);
+                            }
+                        };
+                    }
+                }
+                array_splice($data['items'], $idx, 1);
+            }
+        );
+    } catch (AdConflict $e) {
+        ad_json_out(array('ok' => false, 'error' => 'conflict', 'target' => 'photos', 'message' => ad_photo_conflict_message($e), 'hash' => $e->currentHash), 409);
+    } catch (AdError $e) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $e->getMessage(), 'errors' => array($e->getMessage())), 422);
+    }
+    ad_json_out(array('ok' => true, 'hash' => $res['hash'], 'data' => $res['data'], 'savedAt' => date('c')));
+}
+
+function ad_api_photo_restore(array $config, array $user, array $req): void
+{
+    $file = isset($req['file']) && is_string($req['file']) ? $req['file'] : '';
+    $baseHash = isset($req['baseHash']) && is_string($req['baseHash']) ? $req['baseHash'] : '';
+    if (!preg_match('/^photos-[A-Za-z0-9._-]+\.json$/', $file)) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => 'Некорректное имя резервной копии.'), 422);
+    }
+    $path = ad_backups_dir($config) . '/' . $file;
+    if (!is_file($path)) {
+        ad_json_out(array('ok' => false, 'error' => 'not_found', 'message' => 'Резервная копия не найдена.'), 404);
+    }
+    $raw = @file_get_contents($path);
+    if ($raw === false) {
+        ad_json_out(array('ok' => false, 'error' => 'read', 'message' => 'Не удалось прочитать резервную копию.'), 500);
+    }
+    $decoded = json_decode($raw, true);
+    $errors = array();
+    $bkData = ad_validate_photos($decoded, $config, $errors, false);
+    if ($bkData === null || $errors) {
+        ad_json_out(array(
+            'ok' => false,
+            'error' => 'validation',
+            'message' => 'Резервная копия не проходит проверку и не может быть восстановлена.',
+            'errors' => $errors,
+        ), 422);
+    }
+    try {
+        $res = ad_photos_transact(
+            $config,
+            $user,
+            $baseHash,
+            'photo_restore',
+            'Версия фото от ' . date('d.m.Y H:i', (int)@filemtime($path)) . ' (' . $file . ')',
+            function (array &$data, array &$undo) use ($config, $bkData) {
+                foreach ($bkData['items'] as $it) {
+                    $name = ad_photo_name_from_rel((string)$it['file']);
+                    if ($name === null) {
+                        throw new AdError('В резервной копии некорректный путь к файлу фото.');
+                    }
+                    $abs = ad_photos_gallery_dir($config) . '/' . $name;
+                    if (!is_file($abs)) {
+                        $cands = @glob(ad_photos_backup_dir($config) . '/photo-*-' . $name);
+                        if (!is_array($cands) || !$cands) {
+                            throw new AdError('Не найден файл ' . $name . ' в резервных копиях фото.');
+                        }
+                        rsort($cands);
+                        if (!@copy($cands[0], $abs)) {
+                            throw new AdError('Не удалось восстановить файл ' . $name . '.');
+                        }
+                        @chmod($abs, 0644);
+                        $undo[] = function () use ($abs) {
+                            if (is_file($abs)) {
+                                @unlink($abs);
+                            }
+                        };
+                    }
+                }
+                $data = $bkData;
+            }
+        );
+    } catch (AdConflict $e) {
+        ad_json_out(array('ok' => false, 'error' => 'conflict', 'target' => 'photos', 'message' => ad_photo_conflict_message($e), 'hash' => $e->currentHash), 409);
+    } catch (AdError $e) {
+        ad_json_out(array('ok' => false, 'error' => 'validation', 'message' => $e->getMessage(), 'errors' => array($e->getMessage())), 422);
+    }
+    ad_json_out(array('ok' => true, 'hash' => $res['hash'], 'data' => $res['data'], 'savedAt' => date('c')));
 }
 
 function ad_api_change_password(array $config, array $user, array $req): void
@@ -579,7 +965,7 @@ function ad_render_login(array $config, ?string $error = null, string $login = '
 <main class="auth-wrap">
   <section class="auth-card">
     <div class="brand">Лазертаг-клуб «Адреналин»</div>
-    <p class="auth-kicker">Админка · Цены</p>
+    <p class="auth-kicker">Админка · Цены и Фото</p>
     <h1 class="auth-title">Вход</h1>
     <?php if ($error !== null && $error !== ''): ?>
       <div class="alert alert--error" role="alert"><?= ad_e($error) ?></div>
@@ -613,7 +999,7 @@ function ad_render_setup(array $config, array $errors = array(), string $name = 
 <main class="auth-wrap">
   <section class="auth-card auth-card--wide">
     <div class="brand">Лазертаг-клуб «Адреналин»</div>
-    <p class="auth-kicker">Админка · Цены</p>
+    <p class="auth-kicker">Админка · Цены и Фото</p>
     <h1 class="auth-title">Первый запуск</h1>
     <p class="auth-text">Создайте учётную запись администратора. Потом в разделе «Пользователи» вы сможете добавить Юлию и других сотрудников.</p>
     <?php foreach ($errors as $err): ?>
@@ -652,6 +1038,7 @@ function ad_render_setup(array $config, array $errors = array(), string $name = 
 function ad_render_app(array $config, array $user): void
 {
     $info = ad_read_prices($config);
+    $photoInfo = ad_read_photos($config);
     $isAdmin = $user['role'] === 'admin';
     $state = array(
         'csrf' => ad_csrf(),
@@ -661,15 +1048,27 @@ function ad_render_app(array $config, array $user): void
         'problem' => $info['error'],
         'mtime' => $info['mtime'] > 0 ? date('c', $info['mtime']) : '',
         'backups' => ad_list_backups($config),
+        'photoDoc' => $photoInfo['data'],
+        'photoHash' => $photoInfo['hash'],
+        'photoProblem' => $photoInfo['error'],
+        'photoMtime' => $photoInfo['mtime'] > 0 ? date('c', $photoInfo['mtime']) : '',
+        'photoBackups' => ad_list_photo_backups($config),
         'history' => ad_history($config),
         'users' => $isAdmin ? array_map('ad_public_user', ad_users($config)) : array(),
-        'limits' => array('cards' => $config['max_cards'], 'features' => $config['max_features']),
+        'limits' => array(
+            'cards' => $config['max_cards'],
+            'features' => $config['max_features'],
+            'photos' => $config['max_photos'],
+            'photoMaxBytes' => $config['photo_max_bytes'],
+            'photoMaxAlt' => AD_PHOTO_MAX_ALT,
+        ),
         'siteUrl' => $config['site_url'] . $config['site_anchor'],
+        'siteRoot' => $config['site_url'],
         'emptyDoc' => ad_empty_document(),
     );
     $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
 
-    ad_page_head('Админка · Цены — Адреналин', 'app-body');
+    ad_page_head('Админка · Цены и Фото — Адреналин', 'app-body');
     ?>
 <header class="topbar">
   <div class="topbar__inner">
@@ -677,7 +1076,7 @@ function ad_render_app(array $config, array $user): void
       <span class="brand-dot" aria-hidden="true"></span>
       <div>
         <div class="topbar__title">Адреналин · Админка</div>
-        <div class="topbar__sub">Блок «Цены»</div>
+        <div class="topbar__sub">Блоки «Цены» и «Фото»</div>
       </div>
     </div>
     <div class="topbar__actions">
@@ -696,6 +1095,7 @@ function ad_render_app(array $config, array $user): void
 <nav class="tabs" aria-label="Разделы админки">
   <div class="tabs__inner" role="tablist">
     <button class="tab is-active" type="button" role="tab" id="tabbtn-prices" aria-controls="tab-prices" aria-selected="true" data-tab="prices">Цены</button>
+    <button class="tab" type="button" role="tab" id="tabbtn-photos" aria-controls="tab-photos" aria-selected="false" data-tab="photos">Фото</button>
     <button class="tab" type="button" role="tab" id="tabbtn-backups" aria-controls="tab-backups" aria-selected="false" data-tab="backups">Бэкапы</button>
     <?php if ($isAdmin): ?>
     <button class="tab" type="button" role="tab" id="tabbtn-users" aria-controls="tab-users" aria-selected="false" data-tab="users">Пользователи</button>
@@ -721,16 +1121,34 @@ function ad_render_app(array $config, array $user): void
     </div>
   </section>
 
+  <section class="tabpane" id="tab-photos" role="tabpanel" aria-labelledby="tabbtn-photos" hidden>
+    <div id="photos-problem-slot"></div>
+    <div class="editor-top photo-editor">
+      <p class="editor-hint">Загружайте фото, меняйте порядок, описание и формат плитки. Изменения сохраняются сразу — обновите страницу сайта и проверьте галерею.</p>
+      <button class="btn btn--soft" type="button" id="add-photo">+ Добавить фото</button>
+    </div>
+    <div id="photos-list" class="photos-grid"></div>
+    <div class="photos-foot photo-editor">
+      <span class="cards-foot__note" id="photos-count"></span>
+    </div>
+  </section>
+
   <section class="tabpane" id="tab-backups" role="tabpanel" aria-labelledby="tabbtn-backups" hidden>
     <div class="pane-head">
-      <h2 class="pane-title">Резервные копии</h2>
+      <h2 class="pane-title">Резервные копии цен</h2>
       <p class="pane-text">Перед каждым сохранением админка сама копирует предыдущую версию цен. Если что-то пошло не так — верните нужную версию кнопкой «Вернуть».</p>
     </div>
     <div id="backups-list" class="list"></div>
 
     <div class="pane-head pane-head--spaced">
+      <h2 class="pane-title">Резервные копии фото</h2>
+      <p class="pane-text">Перед каждым изменением галереи админка копирует и файл фото, и изображение. Верните нужную версию кнопкой «Вернуть» — файлы восстановятся из резервных копий.</p>
+    </div>
+    <div id="photo-backups-list" class="list"></div>
+
+    <div class="pane-head pane-head--spaced">
       <h2 class="pane-title">Журнал изменений</h2>
-      <p class="pane-text">Последние 40 событий: кто и когда сохранял цены, менял пользователей или пароли.</p>
+      <p class="pane-text">Последние 40 событий: кто и когда сохранял цены и фото, менял пользователей или пароли.</p>
     </div>
     <div id="history-list" class="list"></div>
   </section>
@@ -739,7 +1157,7 @@ function ad_render_app(array $config, array $user): void
   <section class="tabpane" id="tab-users" role="tabpanel" aria-labelledby="tabbtn-users" hidden>
     <div class="pane-head">
       <h2 class="pane-title">Пользователи админки</h2>
-      <p class="pane-text">Администратор может всё; редактор — менять цены и возвращать версии. Пароли хранятся только в виде хешей.</p>
+      <p class="pane-text">Администратор может всё; редактор — менять цены и фото, возвращать версии и смотреть журнал. Пароли хранятся только в виде хешей.</p>
     </div>
     <div id="users-list" class="list"></div>
 
@@ -795,12 +1213,23 @@ function ad_render_app(array $config, array $user): void
         <dt>В стоимость входит</dt><dd>Список пунктов с галочками внутри карточки.</dd>
       </dl>
 
+      <h2 class="pane-title help__part">Как работать с фото</h2>
+      <ol class="help__steps">
+        <li>Откройте вкладку <strong>«Фото»</strong>. Карточки идут в том же порядке, что и в блоке «Наши фото» на сайте.</li>
+        <li><strong>«+ Добавить фото»</strong> — выберите файл JPG, PNG или WebP до <?= (int)round($config['photo_max_bytes'] / 1048576) ?> МБ, напишите описание и отметьте «Широкая плитка», если фото горизонтальное (займёт 2 колонки).</li>
+        <li>Фото само сожмётся в WebP: вертикальное — 900×1200, широкое — 1200×900; лишнее обрежется по центру. Поверните фото заранее, если нужно.</li>
+        <li>Стрелками ↑ ↓ меняйте порядок карточек. Описание и «Широкая плитка» сохраняются кнопкой <strong>«Сохранить изменения»</strong> в карточке.</li>
+        <li><strong>«Заменить»</strong> — новое фото на месте старого, <strong>«Удалить»</strong> — убрать из галереи. Старые файлы сохраняются в резервных копиях.</li>
+        <li>Ошиблись — откройте вкладку <strong>«Бэкапы»</strong>, раздел «Резервные копии фото», и нажмите «Вернуть». Одновременно можно хранить до <?= (int)$config['max_photos'] ?> фото.</li>
+      </ol>
+
       <h3 class="help__sub">Если что-то пошло не так</h3>
       <ul class="help__list">
-        <li><strong>«Файл цен уже изменился»</strong> — кто-то сохранил цены в другой вкладке или вы сами открыли админку в двух окнах. Нажмите «Обновить страницу» и внесите правки заново.</li>
+        <li><strong>«Файл цен уже изменился» / «Файл фото уже изменился»</strong> — кто-то сохранил изменения в другой вкладке или вы сами открыли админку в двух окнах. Нажмите «Обновить страницу» и повторите действие.</li>
+        <li><strong>Фото не загрузилось</strong> — проверьте формат (JPG, PNG или WebP) и размер (до <?= (int)round($config['photo_max_bytes'] / 1048576) ?> МБ). Очень маленькие фото (меньше 200×200) не принимаются.</li>
         <li><strong>«Сессия истекла»</strong> — войдите заново (сессия живёт 4 часа без активности).</li>
         <li><strong>Нужно сменить пароль</strong> — кнопка «Пароль» вверху справа.</li>
-        <li><strong>Ничего не помогает</strong> — напишите администратору; цены в это время продолжают работать на сайте.</li>
+        <li><strong>Ничего не помогает</strong> — напишите администратору; цены и фото в это время продолжают работать на сайте.</li>
       </ul>
     </article>
   </section>
@@ -828,6 +1257,6 @@ function ad_render_app(array $config, array $user): void
 
 <script>window.__ADMIN__ = <?= json_encode($state, $jsonFlags) ?>;</script>
     <?php
-    echo '<script src="assets/admin.js?v=1" defer></script>' . "\n";
+    echo '<script src="assets/admin.js?v=2" defer></script>' . "\n";
     echo '</body>' . "\n</html>\n";
 }
