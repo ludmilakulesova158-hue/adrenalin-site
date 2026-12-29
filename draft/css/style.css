@@ -4952,10 +4952,17 @@ a.site-footer__policy:hover {
     right: 0;
     bottom: 0;
     left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head ok"
+      "text ok";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
     width: auto;
     max-width: none;
-    gap: 5px;
-    padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
     border-right: 0;
     border-bottom: 0;
     border-left: 0;
@@ -4964,6 +4971,7 @@ a.site-footer__policy:hover {
   }
 
   .cookie-banner__head {
+    grid-area: head;
     gap: 6px;
   }
 
@@ -4982,12 +4990,16 @@ a.site-footer__policy:hover {
   }
 
   .cookie-banner__text {
+    grid-area: text;
+    min-width: 0;
     font-size: 0.74rem;
     line-height: 1.28;
   }
 
   .cookie-banner__ok {
-    align-self: flex-start;
+    grid-area: ok;
+    align-self: center;
+    justify-self: end;
     min-height: 40px;
     padding: 6px 14px;
     font-size: 0.78rem;
@@ -4995,8 +5007,7 @@ a.site-footer__policy:hover {
 
   .page--draft .cookie-banner {
     bottom: calc(58px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: 9px;
-    border-radius: 16px 16px 0 0;
+    padding-bottom: 8px;
   }
 }
 
