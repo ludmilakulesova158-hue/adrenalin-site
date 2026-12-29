@@ -4942,6 +4942,34 @@ a.site-footer__policy:hover {
   box-shadow: none;
 }
 
+.cookie-banner__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(0, 49, 83, 0.42);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cookie-banner__close:hover {
+  color: var(--navy);
+  background: rgba(0, 49, 83, 0.06);
+}
+
+.cookie-banner__close:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+  color: var(--navy);
+}
+
 .page--draft .cookie-banner {
   bottom: calc(64px + env(safe-area-inset-bottom, 0px));
 }
@@ -5002,6 +5030,18 @@ a.site-footer__policy:hover {
     min-height: 40px;
     padding: 6px 14px;
     font-size: 0.78rem;
+  }
+
+  .cookie-banner__close {
+    top: 1px;
+    right: 4px;
+    width: 24px;
+    height: 22px;
+  }
+
+  .cookie-banner__close svg {
+    width: 14px;
+    height: 14px;
   }
 
   .page--draft .cookie-banner {

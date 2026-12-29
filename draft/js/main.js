@@ -1130,27 +1130,28 @@
     if (cookieNoticeSeen !== '1') {
       cookieBanner.removeAttribute('hidden');
     }
-    var cookieOk = cookieBanner.querySelector('[data-cookie-ok]');
-    if (cookieOk) {
-      cookieOk.addEventListener('click', function () {
-        try {
-          window.localStorage.setItem(COOKIE_NOTICE_KEY, '1');
-        } catch (e) {
-          /* приватный режим или localStorage недоступен — просто закроем на эту страницу */
-        }
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hideBanner = function () {
-          cookieBanner.setAttribute('hidden', '');
-          cookieBanner.classList.remove('is-leaving');
-        };
-        if (reduced) {
-          hideBanner();
-        } else {
-          cookieBanner.classList.add('is-leaving');
-          window.setTimeout(hideBanner, 220);
-        }
-      });
-    }
+    var cookieDismiss = function () {
+      try {
+        window.localStorage.setItem(COOKIE_NOTICE_KEY, '1');
+      } catch (e) {
+        /* приватный режим или localStorage недоступен — просто закроем на эту страницу */
+      }
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hideBanner = function () {
+        cookieBanner.setAttribute('hidden', '');
+        cookieBanner.classList.remove('is-leaving');
+      };
+      if (reduced) {
+        hideBanner();
+      } else {
+        cookieBanner.classList.add('is-leaving');
+        window.setTimeout(hideBanner, 220);
+      }
+    };
+    var cookieButtons = cookieBanner.querySelectorAll('[data-cookie-ok], [data-cookie-close]');
+    Array.prototype.forEach.call(cookieButtons, function (btn) {
+      btn.addEventListener('click', cookieDismiss);
+    });
   }
 
 })();
