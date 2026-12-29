@@ -4920,6 +4920,7 @@ a.site-footer__policy:hover {
   line-height: 1.4;
 }
 
+
 .cookie-banner__text a {
   color: var(--navy);
   text-decoration: underline;
@@ -4947,15 +4948,46 @@ a.site-footer__policy:hover {
 
 @media (max-width: 599.98px) {
   .cookie-banner {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    width: calc(100vw - 24px);
-    padding: 16px;
-    border-radius: 20px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: min(224px, calc(100vw - 20px));
+    gap: 5px;
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+
+  .cookie-banner__head {
+    gap: 6px;
+  }
+
+  .cookie-banner__ico {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cookie-banner__ico svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .cookie-banner__title {
+    font-size: 0.82rem;
+  }
+
+  .cookie-banner__text {
+    font-size: 0.74rem;
+    line-height: 1.28;
+  }
+
+  .cookie-banner__ok {
+    align-self: flex-start;
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
   }
 
   .page--draft .cookie-banner {
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
   }
 }
 
