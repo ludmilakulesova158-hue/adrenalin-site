@@ -704,11 +704,13 @@
       return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
     };
     /* Типографика для текстов из JSON: короткие слова и тире не остаются в конце строки
-       (те же правила, что в _tools/nbsp.py; данные в JSON не меняются) */
+       и привязываются к следующему слову (данные в JSON не меняются).
+       Односимвольные предлоги справа к предыдущему слову не приклеиваем: иначе в узких
+       карточках получаются длинные неразрывные цепочки вроде «игры с инструктажем и перерывами»,
+       которые не переносятся и вылезают за край карточки. */
     var typoShort = {};
     'в на с к у о об от до по из за для при про через без между над под перед около после кроме и или а но не что как же ли бы то со во ко ни'
       .split(' ').forEach(function (w) { typoShort[w] = true; });
-    var typoOne = { 'в': true, 'с': true, 'к': true, 'у': true, 'о': true, 'и': true, 'а': true };
     var typoNorm = function (word) {
       return word
         .replace(/^[«»„“"'(\[]+/, '')
@@ -727,8 +729,7 @@
       for (var i = 1; i < parts.length - 1; i++) {
         if (parts[i] === ' ' && !isSpace(parts[i - 1]) && !isSpace(parts[i + 1])) {
           var left = typoNorm(parts[i - 1]);
-          var right = typoNorm(parts[i + 1]);
-          if (typoShort[left] || left === '—' || typoOne[right]) {
+          if (typoShort[left] || left === '—') {
             parts[i] = '\u00a0';
           }
         }
@@ -832,6 +833,7 @@
         card.appendChild(list);
         pricesGrid.appendChild(card);
       });
+      pricesGrid.setAttribute('data-count', String(pricesGrid.children.length));
       if (items.length) {
         pricesRoot.classList.remove('is-empty');
       } else {
