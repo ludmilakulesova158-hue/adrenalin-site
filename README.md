@@ -25,7 +25,7 @@
 /
 ├─ index.html              # чистовик: шапка + главный экран + «О клубе» + «Форматы» + «Квесты» + «Отзывы» + «Ответы на вопросы» + минимальный подвал с реквизитами, без черновых плашек
 ├─ assets/
-│  ├─ brand/               # логотип (PNG 128/256/512, SVG-архив)
+│  ├─ brand/               # логотип (PNG 128/256/512, SVG-архив), favicon-32.png, apple-touch-icon.png
 │  ├─ css/{fonts,style}.css
 │  ├─ js/main.js           # меню (волна+scrollspy) + слайдер + галереи «О клубе» + лента отзывов + лайтбокс
 │  ├─ fonts/               # Rubik + Nunito Sans (woff2, кириллица + латиница)
@@ -39,6 +39,7 @@
 │  ├─ css/{fonts,style,brand}.css
 │  ├─ js/main.js           # меню (волна+scrollspy) + слайдер + галереи «О клубе» + лента отзывов + лайтбокс
 │  └─ assets/{brand,fonts,img}/
+├─ favicon.ico             # favicon из логотипа-эмблемы (16/32/48)
 ├─ policy/index.html       # «Политика конфиденциальности» (опубликована 29.12.2026: https://adrenalin-lasertag.ru/policy/)
 ├─ assets/css/policy.css   # стили страницы политики (подключены только на /policy/)
 ├─ admin/                  # PHP-админка блоков «Цены» и «Фото» (загружается на хостинг как есть, без config.php и storage/)
