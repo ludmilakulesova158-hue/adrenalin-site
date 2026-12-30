@@ -1,2 +1,30 @@
-User-agent: *
+# robots.txt — лазертаг-клуб «Адреналин»
+# Поисковые роботы и AI-краулеры допускаются; служебные разделы закрыты.
+
+User-agent: Yandex
+User-agent: Googlebot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: YandexAdditional
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /draft/
+
+User-agent: Bytespider
 Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /draft/
+
+Sitemap: https://adrenalin-lasertag.ru/sitemap.xml
